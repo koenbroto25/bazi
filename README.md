@@ -11,7 +11,7 @@ This beta is application usability/technical testing only. It is **not** a forma
 
 ## Status
 
-The participant UX iteration now includes five-item questionnaire pages, live answered-count progress, missing-answer guidance, a complete review step with section-level editing, an optional birth-data branch, and clearer result/deletion controls. Automated checks cover the new flow and synchronized static assets. Do not deploy to Vercel or invite real participants until local Neon verification, browser/device QA, privacy/security checks and the product-owner acceptance gate are complete.
+The participant UX iteration now includes five-item questionnaire pages, live answered-count progress, missing-answer guidance, a complete review step with section-level editing, an optional birth-data branch, and clearer result/deletion controls. Automated checks cover the new flow and synchronized static assets. Do not publish to GitHub Pages or invite participants until the static-only versus protected-backend architecture, local Neon verification, browser/device QA, privacy/security checks, research governance, and product-owner acceptance gates are complete.
 
 ## Participant experience
 
@@ -24,7 +24,7 @@ The encrypted beta submission bundle stores Big Five outputs and, when separatel
 ## Stack
 
 - Static HTML/CSS/JavaScript participant UI.
-- Node.js 22 API handlers (Vercel Functions compatible).
+- Node.js 22 API handlers (protected backend required; hosting provider not selected).
 - Neon PostgreSQL through `@neondatabase/serverless`.
 - `@openfate/bazi-engine@2.2.0`.
 - `iztro@2.7.1`.
@@ -68,7 +68,7 @@ For local persistent testing:
 5. Set `ALLOW_IN_MEMORY_DEV=false` when using Neon. Keep secrets only in local `.env` or the hosting provider's protected environment settings.
 6. Run `npm run db:verify` to confirm connectivity and the expected table without reading or writing participant data.
 
-The schema migration is `db/migrations/0001_initial.sql`. Do not create preview branches or reuse any other application's Neon project. The Vercel environment is not configured and production deployment remains deferred.
+The schema migration is `db/migrations/0001_initial.sql`. Do not create preview branches or reuse any other application's Neon project. The GitHub Pages publishing workflow is not configured. The full application backend host remains unselected and deployment remains deferred.
 
 ## Participant and data rules
 
