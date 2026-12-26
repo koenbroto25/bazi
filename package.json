@@ -12,7 +12,8 @@
     "start": "node server.js",
     "test": "node --test",
     "test:engines": "node --test tests/engines.test.js",
-    "check": "node --test"
+    "check": "node --test",
+    "db:verify": "node --env-file-if-exists=.env scripts/verify-neon.js"
   },
   "dependencies": {
     "@neondatabase/serverless": "1.2.2",
