@@ -9,6 +9,10 @@
 
 > This is a research and engineering reference. It is not a claim that BaZi has scientifically established predictive accuracy, and it does not authorize production implementation before the research gates below are completed.
 
+## Application roadmap
+
+The current product-first delivery plan is maintained separately in [APP_ROADMAP.md](APP_ROADMAP.md). It covers the participant experience, open-source dependency and engine audit, application architecture, Big Five questionnaire and scoring, BaZi/Zi Wei backend calculation, privacy/security, QA, adult volunteer beta, product acceptance, and the later handover to formal research. The research protocol remains preserved and is not activated by the application roadmap.
+
 ## Research protocol
 
 The empirical study protocol for comparing IPIP-BFM-50 Big Five scores with independently calculated BaZi and Zi Wei Dou Shu chart features is maintained in [RESEARCH_PROTOCOL_BAZI_ZIWEI_BIG_FIVE.md](RESEARCH_PROTOCOL_BAZI_ZIWEI_BIG_FIVE.md). The protocol defines the research questions, hypotheses, construct and feature definitions, instrument selection, consent and privacy safeguards, sampling, preregistration, statistical models, holdout validation, and reporting gates. It is a draft and does not authorize recruitment before independent scientific and ethics review.
