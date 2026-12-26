@@ -6,69 +6,85 @@
 **Repository:** https://github.com/koenbroto25/bazi  
 **Target branch:** main  
 **Canonical path:** docs/APP_ROADMAP.md  
-**Relationship to research documents:** This roadmap governs product design, application development, and beta testing. The research protocol remains preserved as a separate document and is not activated by this roadmap.
+**Relationship to research documents:** This roadmap operationalizes docs/RESEARCH_PROTOCOL_BAZI_ZIWEI_BIG_FIVE.md (BZI-RP-001) into application workstreams. It does not amend, approve, preregister, or activate the protocol. Research collection remains blocked until the required adult research leadership, expert review, ethics determination/approval, privacy governance, and separate authorization are in place.
 
 ---
 
 ## 1. Product direction
 
-Build a free, responsive web application that provides participants with a modern personality assessment and, with transparent consent, calculates BaZi and Zi Wei Dou Shu charts in the backend for a future comparative research study.
+Build BaZi Intelligence as a research-enabling platform that can collect, calculate, validate, compare, and report three independent output domains:
 
-The immediate goal is to build a complete, dependable application and test the application experience with a small group of adult volunteers. Formal research, statistical hypothesis testing, and use of beta data as research data come later, after the product has passed acceptance testing and the appropriate scientific and ethics reviews have been completed.
+1. **Big Five / IPIP-BFM-50:** self-report personality outcomes measured independently from birth-chart calculations.
+2. **BaZi:** deterministic, versioned chart calculations and a frozen set of operational research features.
+3. **Zi Wei Dou Shu:** deterministic, versioned chart calculations and a frozen set of operational research features.
 
-**Current priority: product first, research activation later.**
+The product must be capable of supporting the questions and analysis specified in docs/RESEARCH_PROTOCOL_BAZI_ZIWEI_BIG_FIVE.md, especially RQ1–RQ6 and models M0–M5. Its purpose is not to assert that the systems are valid, but to make their hypotheses testable and their results reproducible, including null or negative findings.
 
-The application must not present unvalidated BaZi or Zi Wei interpretations as psychological facts. The initial product provides the modern personality assessment result to the participant. The birth-chart computations are a separate, disclosed backend component prepared for later research analysis.
+**Current engineering priority: research-protocol traceability and platform completeness. Research activation remains deferred.**
+
+The software may be built and tested with synthetic data while research governance is prepared. No real research participant recruitment, research data collection, confirmatory analysis, or public research claim is authorized by this roadmap. The protocol remains a draft until qualified reviewers and the appropriate ethics body/institution complete their review.
 
 ### 1.1 Product proposition
 
-- Free, accessible Big Five personality assessment in Bahasa Indonesia.
-- Clear explanation of the five measured dimensions and their limitations.
-- Optional/consented birth information collected only for the disclosed BaZi/Zi Wei comparison purpose.
-- Deterministic BaZi and Zi Wei chart computation in the backend.
-- Privacy-by-design separation between questionnaire responses, birth data, chart features, and account/contact data.
-- Operational dashboard to monitor application health and data quality, not to make personal judgments.
-- Research-ready export only after governance and ethics requirements are met.
+- A transparent Bahasa Indonesia participant experience with the exact, versioned IPIP-BFM-50 item set and documented scoring provenance.
+- Separate, consent-scoped birth data processing for BaZi and Zi Wei Dou Shu.
+- Reproducible chart calculation, independent engine status, convention profiles, time-quality metadata, and structured features.
+- A versioned feature registry that distinguishes currently implemented engine output from candidate research variables that still need source review and operational definitions.
+- A research dataset pipeline using coded participant IDs, controlled access, data-quality flags, dataset versioning, and provenance.
+- A Statistical Analysis Engine that implements the pre-specified comparisons M0–M5, psychometric evaluation, inference, sensitivity analysis, internal validation, and holdout/external replication as approved.
+- A Research Intelligence Dashboard that reports RQ1–RQ6, effect estimates, uncertainty, model comparisons, and limitations without overstating evidence.
+- Participant results and research analysis kept as separate product surfaces and permissions.
+- Secure, governed export only after the protocol, ethics, privacy, and institutional authorization gates are satisfied.
 
 ### 1.2 What the application is not
 
-The initial release is not:
-- a clinical psychological assessment or diagnosis;
-- a hiring, school-admission, relationship-compatibility, or credit-scoring tool;
+The application is not:
+- a clinical psychological assessment, diagnosis, or mental-health screening tool;
+- a hiring, school-admission, relationship-compatibility, credit-scoring, or eligibility tool;
 - a medical, financial, or business fortune-telling service;
 - proof that BaZi or Zi Wei predicts personality;
-- an AI chatbot that invents chart calculations;
-- a formal research study merely because beta users complete the test.
+- an LLM-based scorer or a model that invents chart facts;
+- a causal study: the proposed cross-sectional design estimates associations and out-of-sample prediction, not causation;
+- a substitute for a research ethics committee, PI, psychometrician, statistician, traditional-systems reviewer, privacy lead, or legal adviser;
+- a formal research study merely because the software is available or someone submits a test.
 
-## 2. Two separate tracks
+## 2. Product delivery and research governance tracks
 
-Keep the workstreams separate so product QA does not get confused with scientific evidence.
+The software and the human research operation are related but must remain distinct. Engineering should be aligned to the protocol from the beginning; collection and analysis of real research data must remain gated.
 
-### Track A — Application delivery (current)
+### Track A — Research-platform engineering (current)
 
-1. Product and user-flow specification.
-2. Open-source dependency and engine audit.
-3. Application architecture and data model.
-4. Questionnaire, scoring, and participant results.
-5. Birth-data and chart-calculation backend.
-6. Privacy, consent, access controls, and administration.
-7. Automated QA, security, and accessibility.
-8. Alpha and volunteer beta testing.
-9. Product acceptance and release candidate.
+1. Protocol-to-product traceability for every RQ, hypothesis, variable, model, and output.
+2. Instrument provenance, item-key audit, and psychometric quality pipeline.
+3. Demographic, context, birth-time source, and birth-time uncertainty data capture designed around the protocol.
+4. Chart engine audit, convention locking, feature dictionaries, and golden/conformance fixtures.
+5. Versioned research data model and secure coded-dataset builder.
+6. Statistical Analysis Engine for M0–M5 and RQ1–RQ6.
+7. Validation, sensitivity, reproducibility, and reporting pipeline.
+8. Research dashboard and protocol-aligned report generation.
+9. Application, database, privacy, security, accessibility, and operational QA.
+10. Hosting architecture that separates static frontend from protected backend services.
 
-### Track B — Formal research (later)
+### Track B — Scientific and ethics readiness (parallel preparation; not research activation)
 
-The research protocol already exists in the repository and must remain preserved. It is not being executed now.
+1. Literature review and evidence-gap assessment.
+2. Independent psychometric review of the selected IPIP-BFM-50 version, translation, response anchors, and scoring.
+3. Independent review of BaZi and Zi Wei sources, schools, rules, feature definitions, and calculation conventions.
+4. Statistical consultation to lock estimands, candidate predictor parameters, SESOI, power/sample-size analysis, missing-data rules, and validation design.
+5. Appointment of an eligible adult Principal Investigator and qualified collaborators.
+6. Final research protocol, preregistration package, participant information, consent, data-management plan, and privacy impact assessment where required.
+7. Institutional/committee ethics review or determination, followed by documented approval before recruitment.
+8. Separate written authorization for pilot and confirmatory research phases.
 
-Formal research begins only after:
-- the application is accepted as a product;
-- the instrument and chart engines are locked and documented;
-- a responsible adult principal investigator and competent research collaborators are appointed;
-- the required institutional ethics review/approval or determination is obtained;
-- consent, privacy, data retention, recruitment, and analysis plans are finalized;
-- a separate decision authorizes formal recruitment and research data collection.
+### Track C — Controlled study operation (future; disabled until authorized)
 
-Do not silently convert application testers into research participants.
+1. Approved usability/pilot workflow with its own purpose and consent.
+2. Approved confirmatory recruitment and one-time data collection.
+3. Dataset lock, blinded/role-separated analysis, and preregistered execution.
+4. External validation or independent replication.
+5. Aggregate reporting, publication, and controlled release of reproducibility materials.
+
+**Hard boundary:** product testing, usability volunteers, and formal research participants are not interchangeable populations. Data from one phase must not silently be re-labelled or pooled into another.
 
 ## 3. Intended participant experience
 
@@ -209,9 +225,13 @@ If a candidate fails license or reliability review, do not use it. Write an adap
 6. **Zi Wei adapter:** invokes the chosen deterministic engine and records the full chart metadata.
 7. **Feature extraction layer:** exports structured, versioned features from each chart; does not interpret or predict.
 8. **Consent and privacy service:** records consent versions, scope, timestamp, withdrawals, access, correction, and deletion requests.
-9. **Admin operations:** health, exceptions, completeness, duplicate flags, and error queues.
-10. **Audit/logging:** security events and processing provenance with sensitive values redacted.
-11. **Future research export:** gated export of pseudonymized data after formal authorization; disabled by default.
+9. **Research feature registry:** versioned definitions, domains, allowed values, derivation rules, missingness, source citations, and approval state for every candidate feature.
+10. **Research dataset builder:** joins independently produced outcomes and predictors only through a random coded participant key; produces versioned, validated analysis tables.
+11. **Statistical Analysis Engine:** runs the locked analysis plan, including psychometric evaluation, M0–M5, inference, multiplicity correction, validation, and sensitivity checks.
+12. **Research reporting:** produces RQ1–RQ6 outputs, model-comparison tables, uncertainty intervals, analysis provenance, and deviations.
+13. **Admin operations:** health, exceptions, completeness, duplicate flags, consent state, and error queues; aggregate-first.
+14. **Audit/logging:** security events and processing provenance with sensitive values redacted.
+15. **Governed research export:** controlled export of coded data only after formal authorization; disabled by default.
 
 ### 6.2 Separation of data domains
 
@@ -230,17 +250,18 @@ Use a random participant key. Keep the identity-to-participant-key mapping in a 
 
 ### 6.3 Processing sequence
 
-Participant input  
-→ Consent verification  
-→ Questionnaire response capture  
-→ Big Five scoring  
-→ Birth-data normalization  
-→ BaZi calculation and validation  
-→ Zi Wei calculation and validation  
-→ Separated storage and provenance record  
-→ Participant Big Five result
+Participant information and consent  
+→ instrument responses captured independently  
+→ Big Five scoring and instrument provenance  
+→ birth/context input and quality metadata  
+→ BaZi calculation and feature extraction (versioned)  
+→ Zi Wei calculation and feature extraction (versioned)  
+→ separated storage and validation of each domain  
+→ coded research dataset assembly (only after an approved research gate)  
+→ locked statistical analysis M0–M5  
+→ RQ1–RQ6 results, uncertainty, sensitivity, and reproducibility report.
 
-The chart engines must not receive questionnaire answers. The scoring engine must not receive chart outputs. The initial participant report uses only the questionnaire results.
+The chart engines must not receive questionnaire answers. The scoring engine must not receive chart outputs. During a confirmatory collection phase, chart interpretations must not be shown before the Big Five questionnaire is complete; the protocol's primary analysis must use structured features, not post-hoc narratives. Participant-facing explanatory content must never change the stored item scores or chart features.
 
 ### 6.4 No LLM in the scoring path
 
@@ -839,3 +860,108 @@ See docs/DATABASE_DATA_MODEL.md for the detailed data dictionary and release bou
 - Privacy page markup and styles now use the new participant design system and clearly state that automated cleanup is not active before deployment.
 - A Vercel project has not yet been created or connected to Git. No deployment was triggered.
 
+
+
+---
+
+## 20. Research-protocol alignment and revised delivery plan — 27 December 2026
+
+**Decision:** BZI-RP-001 is now the governing research question source for engineering traceability. This is a product/engineering alignment decision only. It is not scientific approval, ethics approval, preregistration, or permission to recruit.
+
+### 20.1 Required application outputs
+
+The completed platform must support the following outputs:
+
+| Output family | Required deliverable | Must not be confused with |
+|---|---|---|
+| Big Five instrument | Item-level response provenance, five continuous trait scores, score direction, version, psychometric diagnostics | Diagnosis, normed percentile, or participant rank |
+| BaZi | Raw chart facts plus approved derived research features, convention provenance, chart-quality flags | A verified personality profile or future prediction |
+| Zi Wei Dou Shu | Raw chart facts plus approved derived research features, convention provenance, chart-quality flags | A verified personality profile or future prediction |
+| Cross-system research | Coded feature/outcome analysis, M0–M5 comparison, effect estimates, uncertainty, validation, sensitivity | A subjective "match score" or AI consensus |
+| Research governance | Consent/version state, approvals, dataset lineage/hash, role access, audit/deviation log | Ordinary product analytics or beta submissions |
+
+### 20.2 Workstream R0–R8
+
+These research-platform workstreams supersede the older assumption that research-facing software can wait until after product completion. They do **not** supersede the human governance gates in BZI-RP-001.
+
+| Workstream | Engineering/research preparation | Required deliverables | Exit criteria |
+|---|---|---|---|
+| R0 — Protocol traceability | Map every RQ, H0/H1, variable, feature, method, and report to the app, tests, and documents | RESEARCH_TRACEABILITY_MATRIX.md; traceability IDs; decision log | No research question lacks a defined data source, method, output, and unresolved-decision label |
+| R1 — Instrument and participant data | Lock item version; capture approved demographic/context variables and source/uncertainty of birth time; maintain separate consent scopes | RESEARCH_DATA_DICTIONARY.md; instrument QA; consent field map | Every protocol variable has a definition, permitted values, missingness rule, collection purpose, and data owner |
+| R2 — Chart feature engineering | Audit selected engine outputs; create BaZi and Zi Wei feature dictionaries; define feature operations and convention provenance | CHART_FEATURE_DICTIONARY.md; convention QA plan; golden fixtures | Every candidate feature is classified as implemented, derived, unsupported, or awaiting expert approval; no unapproved feature enters confirmatory analysis |
+| R3 — Data model and dataset builder | Design coded participant linkage, separated domains, validation, dataset versioning, and immutable lineage | Research data schema, data dictionary, dataset build specification, hash manifest | Synthetic end-to-end dataset can be rebuilt deterministically and checked without exposing identity or secrets |
+| R4 — Statistical Analysis Engine | Implement the approved statistical analysis plan, M0–M5, five continuous outcomes, psychometric diagnostics, multiplicity control, and uncertainty reporting | STATISTICAL_ANALYSIS_PLAN.md; versioned analysis code and synthetic test cases | Each RQ has reproducible synthetic reference tests; statistical choices are locked by qualified review before confirmatory use |
+| R5 — Validation and sensitivity | Implement resampling/nested validation, holdout or external replication path, birth-time/convention sensitivity, and leakage controls | Validation report schema, sensitivity report schema, reproducibility manifest | No holdout leakage; all preprocessing/tuning stays inside training folds; sensitivity variants are predeclared |
+| R6 — Research Intelligence Dashboard | Build aggregated RQ1–RQ6 views, M0–M5 tables, feature stability, uncertainty, and null/inconclusive result displays | Dashboard specification, RQ report templates, export-controlled aggregate views | The dashboard distinguishes confirmatory, exploratory, null, inconclusive, and untested outputs |
+| R7 — Governance, pilot, and readiness | Implement approval state machine, role/access model, audit, withdrawal/deletion lineage, and pilot readiness controls | RESEARCH_DATA_GOVERNANCE.md; DPIA/data-management inputs; pilot checklist | Adult PI and expert reviewers appointed; applicable ethics determination/approval and data governance accepted before any study recruitment |
+| R8 — Confirmatory analysis and replication support | Dataset lock, analysis run record, preregistered execution, deviation report, external validation/replication support | Locked dataset manifest, analysis release, report pack, replication package | Only authorized dataset and frozen analysis plan can enter confirmatory workflow; outputs can be independently reproduced |
+
+### 20.3 Relationship between R0–R8 and existing APP-00–APP-09
+
+- APP-00–APP-08 remain the product engineering and release-readiness lifecycle.
+- APP-09 remains the separate handover to formal research preparation and authorization.
+- R0–R8 define the research requirements the application must be capable of supporting.
+- Engineering implementation of R0–R8 can use synthetic fixtures before ethics approval.
+- R7/R8 must remain disabled for real participant data until the PI, experts, ethics body/institution, and data-governance owner authorize the relevant phase.
+- A completed app module does not mean the corresponding scientific question has been answered.
+
+### 20.4 RQ-to-module acceptance summary
+
+| Protocol question | Minimum software capability |
+|---|---|
+| RQ1 — BaZi incremental value | M1 vs M2 for each of five Big Five outcomes, with out-of-sample performance and uncertainty |
+| RQ2 — Zi Wei incremental value | M1 vs M3 for each outcome, with out-of-sample performance and uncertainty |
+| RQ3 — Combined value | M2/M3 vs M4; assess incremental value of the combination without selecting the best model on holdout |
+| RQ4 — Stable features | Predeclared feature definitions, coefficient/importance stability, bootstrap/resampling uncertainty, multiplicity control |
+| RQ5 — Birth-time and convention sensitivity | Predeclared confidence groups, boundary flags, alternative conventions, and sensitivity comparisons |
+| RQ6 — Instrument quality | Item/key audit, trait reliability (omega and/or alpha), factor-structure checks, and measurement-invariance feasibility |
+
+### 20.5 Hosting architecture decision — GitHub Pages preference
+
+The current hosting preference is GitHub Pages. The repository currently contains static HTML/CSS/JavaScript plus Node API handlers that calculate charts, encrypt submissions, access Neon, process deletion requests, and perform scheduled cleanup.
+
+GitHub Pages can serve static assets but cannot execute the existing Node API handlers or protect server-only database/encryption secrets. Therefore:
+
+- GitHub Pages may be used for a static, synthetic-data demonstration after the frontend is made compatible with a repository subpath.
+- GitHub Pages alone cannot operate the full research application, persist protected submissions to Neon, execute BaZi/Zi Wei server-side, or run protected deletion/retention endpoints.
+- Never move DATABASE_URL, encryption keys, deletion HMAC secrets, or other privileged credentials to browser JavaScript.
+- The full research platform requires a separately approved backend/compute and controlled database architecture. The backend provider is not selected by this roadmap.
+- No GitHub Pages publishing action, domain configuration, backend migration, or deployment is authorized by this documentation update.
+
+### 20.6 Current verified state at this revision
+
+- Canonical repository: koenbroto25/bazi, branch main only.
+- Current base commit before this documentation update: f03a4ec1b50fcdad46b63c801de84eba55a8c47e.
+- Latest verified GitHub Actions run before this update: run #72, success, 31 tests passed, 0 failed, 0 skipped.
+- Dedicated Neon project schema and indexes were previously inspected read-only; the current table row count was 0 at the latest inspection.
+- Chart outputs are calculated and encrypted in the backend, but only Big Five scores are currently shown in the participant result view.
+- No RQ1–RQ6 statistical analysis module, coded research dataset builder, formal research report, or research feature-freeze workflow is implemented.
+- Local npm run db:verify, full local end-to-end test against Neon, manual browser/device QA, and independent scientific/ethics review remain open.
+- No production deployment or formal participant recruitment has been performed or authorized.
+
+### 20.7 Research integrity rules
+
+1. Keep Big Five scoring, BaZi calculation, and Zi Wei calculation independent.
+2. Freeze candidate features and conventions before opening outcome data for confirmatory analysis.
+3. Do not use participant-facing chart narratives as primary variables or outcomes.
+4. Do not use LLM outputs to score, select, transform, or label the primary analysis features.
+5. Do not select birth-time variants, schools, feature weights, exclusions, or models because they improve observed Big Five fit.
+6. Keep exploratory analyses labelled exploratory and validate new hypotheses on independent data.
+7. Report positive, null, negative, and inconclusive findings.
+8. Keep the holdout set untouched until the model and preprocessing are frozen.
+9. Do not claim causal effects from the cross-sectional design.
+10. Do not infer individual suitability, diagnosis, future outcomes, or personal destiny from research models.
+
+### 20.8 Companion research documents
+
+The following documents form the supporting specification set for BZI-RP-001:
+
+- [Research traceability matrix](RESEARCH_TRACEABILITY_MATRIX.md)
+- [Research data dictionary](RESEARCH_DATA_DICTIONARY.md)
+- [Chart feature dictionary](CHART_FEATURE_DICTIONARY.md)
+- [Statistical analysis plan](STATISTICAL_ANALYSIS_PLAN.md)
+- [Chart convention and conformance QA plan](CHART_CONVENTION_QA_PLAN.md)
+- [Research data governance plan](RESEARCH_DATA_GOVERNANCE.md)
+- [Literature and evidence review](RESEARCH_LITERATURE_REVIEW.md)
+
+These are engineering/research-planning documents. They must be reviewed and frozen by qualified personnel before preregistration or formal study use. In case of conflict, the approved version of BZI-RP-001 and any later approved amendment govern the study.
