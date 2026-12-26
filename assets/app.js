@@ -49,10 +49,7 @@ function renderQuestionPage() {
     const card = document.createElement("fieldset");
     card.className = "question-card";
     const legend = document.createElement("legend");
-    legend.className = "question-card-legend";
-    const title = document.createElement("h3");
-    title.textContent = `${item.id}. ${item.text}`;
-    legend.append(title);
+    legend.textContent = `${item.id}. ${item.text}`;
     card.append(legend);
 
     const options = document.createElement("div");
@@ -170,7 +167,7 @@ async function submitAssessment(birthData = null) {
 }
 
 async function init() {
-  const response = await fetch("/items.json", { cache: "no-store" });
+  const response = await fetch("/public/items.json", { cache: "no-store" });
   if (!response.ok) throw new Error("Instrumen tidak dapat dimuat.");
   state.items = await response.json();
   if (state.items.length !== 50) throw new Error("Jumlah item instrumen tidak sesuai.");
