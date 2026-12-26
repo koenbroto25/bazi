@@ -1180,3 +1180,17 @@ The city/area input closes only the missing data-collection field. It must not b
 - CI run **#94** for `931d209` passed: **36/36 tests, 0 failed, 0 skipped**. This includes all birth-location, API, HTTP, chart-engine, deletion and CI guard tests through that commit.
 - The consent-version/text alignment in this section is the next commit and must receive its own CI result before it is marked verified.
 
+
+
+### 22.12 Current verified state — 27 December 2026
+
+This section supersedes the earlier snapshot in 22.8.
+
+- Current application/consent source commit: `2f7639e704ea6902b7561b5f40a0ead84eed932b`.
+- CI run **#95** for that commit passed: **36 tests passed, 0 failed, 0 skipped** ([GitHub Actions](https://github.com/koenbroto25/bazi/actions/runs/52017050396)).
+- The passed suite covers chart feature extraction, Big Five scoring, consent and adult-gate validation, birth-location normalization, both chart-consent pathways, API response privacy, HTTP assessment/deletion, cross-origin rejection, production-without-storage behavior, encryption-key validation, Neon verification-script syntax, synchronized assets and required-file guards.
+- CI history remains transparent: #92 failed while older fixtures did not yet provide the newly required location; #93 failed on a test-only regex escaping issue; #94 and #95 passed after those corrections.
+- Current branch policy remains a single `main` branch. No Neon Production mutation, hosting selection, deployment, or public Pages publication was performed.
+- The next active gates are still P0 local laptop runtime, P0 private Neon verification, and P0 real browser walkthrough. P1 safe resume, location/time-zone normalization, participant access/export/correction route, admin/audit workspace, duplicate/support workflow, operational rate limits and backup/restore, adult product-volunteer rounds, and owner acceptance remain open as specified above.
+- Research R0–R8 remain deferred until explicit product-owner acceptance. No research-specific threshold or protocol item may block the application gates.
+
