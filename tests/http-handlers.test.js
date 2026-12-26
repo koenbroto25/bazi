@@ -76,3 +76,28 @@ test("assessment endpoint calculates both charts only after separate chart conse
   assert.equal(result.personality.scores.extraversion.rawScore, 30);
   assert.equal(result.timeBoundarySensitive, false);
 });
+
+
+test("assessment response exposes separate status for both chart engines", async () => {
+  const res = createResponse();
+  await handleAssessment({
+    method: "POST",
+    headers: { host: "localhost:3000", "content-type": "application/json" },
+    body: {
+      adultConfirmed: true,
+      personalityConsent: true,
+      birthChartConsent: true,
+      instrumentVersion: "IPIP-BFM-50-ID-v1",
+      answers: createAnswers(3),
+      birthData: {
+        date: "1991-10-18",
+        time: "08:30",
+        timezone: "Asia/Jakarta",
+        gender: "female",
+        timeConfidence: "exact_record"
+      }
+    }
+  }, res);
+  assert.equal(res.statusCode, 201);
+  assert.deepEqual(res.json().chartEngineStatus, { bazi: "calculated", ziwei: "calculated" });
+});

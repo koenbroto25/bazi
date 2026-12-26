@@ -19,6 +19,8 @@ The participant interface uses a restrained contemporary editorial style: forest
 
 See [Participant UX Specification](docs/PARTICIPANT_UX_SPEC.md) for the journey, accessibility requirements and acceptance checklist.
 
+The encrypted beta submission bundle stores Big Five outputs and, when separately consented, both BaZi and Zi Wei chart features with independent engine statuses and version provenance. See [Database Data Model](docs/DATABASE_DATA_MODEL.md) for the exact payload contract and current scope.
+
 ## Stack
 
 - Static HTML/CSS/JavaScript participant UI.

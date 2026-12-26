@@ -243,8 +243,12 @@ function renderResults(data) {
     }
   } else if (data.chartStatus === "failed") {
     chartStatus.classList.add("warning");
+    const engineLabels = { calculated: "berhasil", failed: "gagal", not_requested: "tidak diminta" };
+    const engineStatus = data.chartEngineStatus || {};
+    const baziStatus = engineLabels[engineStatus.bazi] || "tidak diketahui";
+    const ziweiStatus = engineLabels[engineStatus.ziwei] || "tidak diketahui";
     chartStatus.textContent =
-      "Skor Big Five berhasil dihitung, tetapi salah satu proses chart mengalami kendala. Status chart tidak dinyatakan berhasil.";
+      "Skor Big Five berhasil dihitung. Status chart: BaZi " + baziStatus + "; Zi Wei Dou Shu " + ziweiStatus + ". Hasil dari engine yang berhasil tetap disimpan secara terenkripsi.";
   } else {
     chartStatus.textContent =
       "Anda memilih tes Big Five saja. Data kelahiran tidak dikirim dan chart tradisional tidak dihitung.";

@@ -27,3 +27,26 @@ test("chart calculation is deterministic for the same civil birth input", () => 
   const second = calculateCharts(fixture);
   assert.deepEqual(first, second);
 });
+
+
+test("one chart engine failure does not discard the other engine result", () => {
+  const result = calculateCharts(fixture, {
+    baziCalculator() { throw new Error("synthetic BaZi failure"); },
+    ziweiCalculator() { return { palaces: [{ name: "synthetic palace" }] }; }
+  });
+  assert.deepEqual(result.engineStatus, { bazi: "failed", ziwei: "calculated" });
+  assert.equal(result.bazi, null);
+  assert.deepEqual(result.ziwei, { palaces: [{ name: "synthetic palace" }] });
+  assert.deepEqual(result.engineVersions, ENGINE_VERSIONS);
+  assert.deepEqual(result.conventionProfiles, CONVENTION_PROFILES);
+});
+
+test("both chart engine failures are recorded independently without throwing", () => {
+  const result = calculateCharts(fixture, {
+    baziCalculator() { throw new Error("synthetic BaZi failure"); },
+    ziweiCalculator() { throw new Error("synthetic Zi Wei failure"); }
+  });
+  assert.deepEqual(result.engineStatus, { bazi: "failed", ziwei: "failed" });
+  assert.equal(result.bazi, null);
+  assert.equal(result.ziwei, null);
+});
