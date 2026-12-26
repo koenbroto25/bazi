@@ -100,6 +100,7 @@ GitHub Pages is the preferred option for publishing a static frontend, but the f
 ## Project operating documents
 
 - [Application roadmap](docs/APP_ROADMAP.md)
+- [Windows + Neon verification runbook](docs/WINDOWS_NEON_VERIFICATION_RUNBOOK.md)
 - [Research protocol BZI-RP-001](docs/RESEARCH_PROTOCOL_BAZI_ZIWEI_BIG_FIVE.md)
 - [Research traceability matrix](docs/RESEARCH_TRACEABILITY_MATRIX.md)
 - [Research data dictionary](docs/RESEARCH_DATA_DICTIONARY.md)
