@@ -712,3 +712,42 @@ The first engineering sequence should be:
 **Next active task:** APP-00 — create the product requirements and acceptance criteria, followed by APP-01 — open-source and engine audit.
 
 **Current project phase:** application planning. Formal research is deferred.
+
+
+## 16. Current implementation status (27 December 2026)
+
+The following items have been implemented on branch `main`. Status means code/schema has been committed; it does not mean production or volunteer-beta acceptance has been granted.
+
+| Workstream | Current status | Evidence |
+|---|---|---|
+| APP-00 — Product direction and user flow | Initial scope and participant journey implemented; full product-owner acceptance remains open | `README.md`, `public/index.html`, `public/privacy.html` |
+| APP-01 — Open-source engine selection | Initial candidates selected and pinned; upstream audit/fixtures remain ongoing | `docs/ENGINE_SELECTION_AND_CONVENTIONS.md`, `package.json` |
+| APP-02 — Frontend/API foundation | Vanilla responsive frontend, Node API handlers, CI, Vercel static output configured | `public/`, `api/`, `lib/`, `.github/workflows/ci.yml` |
+| APP-03 — Big Five questionnaire | IPIP-BFM-50 Indonesian items and deterministic scoring committed; no local norms/percentiles | `public/items.json`, `lib/personality.js` |
+| APP-04 — Birth chart backend | BaZi and Zi Wei adapters return structured chart features, conventions, versions and cycle metadata | `lib/engines.js`, `docs/ENGINE_SELECTION_AND_CONVENTIONS.md` |
+| APP-05 — Consent/security/database | Separate consent, AES-256-GCM payload encryption, deletion token, 30-day expiry, dedicated Neon schema | `lib/security.js`, `lib/db.js`, `db/migrations/0001_initial.sql` |
+| APP-06 — Automated QA | Earlier CI run passed 11/11 tests; expanded endpoint/UI test run is pending | `tests/`, GitHub Actions |
+| APP-07 — Adult volunteer beta | Not started | Requires QA and product-owner readiness approval |
+| APP-08 — Release candidate | Not started; no Vercel deployment | Deployment deliberately deferred |
+| APP-09 — Formal research | Deferred; separate protocol remains preserved and inactive | `docs/RESEARCH_PROTOCOL_BAZI_ZIWEI_BIG_FIVE.md` |
+
+### Dedicated Neon beta database
+
+- Project: `bazi-intelligence-beta`
+- Project ID: `dark-dew-08749689`
+- Region: `aws-ap-southeast-1`
+- PostgreSQL: 17
+- Database: `neondb`
+- Only/default branch: `main`
+- Migration: `0001_initial.sql` applied and table/index presence verified.
+
+The connection string and encryption keys are not stored in the repository. They must be configured as local environment variables for persistent local testing and in protected hosting environment settings only after deployment is approved.
+
+### Current release restrictions
+
+- Do not deploy to Vercel yet.
+- Do not invite real volunteers yet.
+- Do not treat beta submissions as formal research observations.
+- Use synthetic test profiles for development and automated CI.
+- The current CI workflow does not use a package cache because no committed npm lockfile exists yet. Direct dependencies are pinned to exact versions; generating and committing a reproducible lockfile remains a release-hardening task.
+- A passing CI suite does not replace browser usability, accessibility, security review, privacy review, or product acceptance.
