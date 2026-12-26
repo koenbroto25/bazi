@@ -9,6 +9,10 @@
 
 > This is a research and engineering reference. It is not a claim that BaZi has scientifically established predictive accuracy, and it does not authorize production implementation before the research gates below are completed.
 
+## Research protocol
+
+The empirical study protocol for comparing IPIP-BFM-50 Big Five scores with independently calculated BaZi and Zi Wei Dou Shu chart features is maintained in [RESEARCH_PROTOCOL_BAZI_ZIWEI_BIG_FIVE.md](RESEARCH_PROTOCOL_BAZI_ZIWEI_BIG_FIVE.md). The protocol defines the research questions, hypotheses, construct and feature definitions, instrument selection, consent and privacy safeguards, sampling, preregistration, statistical models, holdout validation, and reporting gates. It is a draft and does not authorize recruitment before independent scientific and ethics review.
+
 ## 1. Executive direction
 
 BaZi Intelligence should be developed as a specialist interpretation product, not as a generic chatbot that happens to discuss BaZi.
