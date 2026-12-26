@@ -697,7 +697,7 @@ The first engineering sequence should be:
 - Do not create a random-sample claim from open-link volunteer recruitment.
 - Do not build personal fortune predictions into the first release.
 - Do not use AI consensus as the scoring method.
-- Do not choose a BaZi/Zi Wei engine before source, convention, license, and test audit.
+- Do not replace the initially pinned BaZi/Zi Wei engines without a documented source, convention, license, and test audit.
 - Do not use real participant data in development or automated tests.
 - Do not deploy or connect a production environment until approved.
 
@@ -705,13 +705,26 @@ The first engineering sequence should be:
 
 ## Current status
 
-**Completed:** research reference and research protocol documents are stored separately in the repository.
+**Completed on `main`:**
+- Initial responsive participant frontend and privacy page.
+- Node.js API handlers and deterministic IPIP-BFM-50 scoring.
+- BaZi and Zi Wei calculation adapters with pinned engine versions and explicit convention profiles.
+- Structured chart features, including BaZi Da Yun and Zi Wei palace/star/transformations metadata.
+- AES-256-GCM encrypted beta payload storage, one-time deletion tokens, consent separation, and 30-day expiry timestamps.
+- Dedicated Neon PostgreSQL 17 project and `main` branch; beta schema and indexes applied and verified.
+- GitHub Actions CI: 16 tests passed, 0 failed, including engine determinism, API integration, local server smoke, and public asset checks.
 
-**Not yet completed:** PRD, UI, application code, database, chart engine selection, scoring implementation, automated tests, or volunteer beta.
+**Still open before inviting adult beta volunteers:**
+- Generate and commit a reproducible `package-lock.json`.
+- Run the application locally with the dedicated Neon connection configured in a private `.env`; do not put credentials in Git.
+- Complete manual browser checks on desktop and mobile.
+- Complete accessibility, security, privacy, and operational review.
+- Check retention/cleanup scheduling and protected environment variables before any deployment.
+- Fix any defects found and obtain product-owner acceptance.
 
-**Next active task:** APP-00 — create the product requirements and acceptance criteria, followed by APP-01 — open-source and engine audit.
+**Next active task:** application hardening and release-candidate QA (APP-06/APP-08), then a small, adults-only usability beta (APP-07). Do not begin formal research recruitment.
 
-**Current project phase:** application planning. Formal research is deferred.
+**Current project phase:** application implementation and hardening. Formal research remains deferred.
 
 
 ## 16. Current implementation status (27 December 2026)
