@@ -1,40 +1,60 @@
 # Application Roadmap — BaZi Intelligence Research Platform
 
 **Document ID:** BZI-APP-ROADMAP-001  
-**Version:** 0.1 — Product roadmap draft  
+**Version:** 0.2 — Application-first delivery and post-finalization research handover  
 **Date:** 27 December 2026  
 **Repository:** https://github.com/koenbroto25/bazi  
 **Target branch:** main  
 **Canonical path:** docs/APP_ROADMAP.md  
-**Relationship to research documents:** This roadmap operationalizes docs/RESEARCH_PROTOCOL_BAZI_ZIWEI_BIG_FIVE.md (BZI-RP-001) into application workstreams. It does not amend, approve, preregister, or activate the protocol. Research collection remains blocked until the required adult research leadership, expert review, ethics determination/approval, privacy governance, and separate authorization are in place.
+
+> # Governing delivery decision — application first, research later
+>
+> **This project is currently in APPLICATION DEVELOPMENT. It has not entered the research execution phase.**
+>
+> The research protocol, research questions, hypotheses, feature-admission rules, statistical thresholds, sample-size requirements, preregistration, and research governance documents are planning references only while the application is being built. They are **not blockers, prerequisites, or acceptance tests for finishing the application**.
+>
+> The required sequence is:
+>
+> 1. **Complete the application itself.** Implement all agreed participant-facing and operational functionality, including the intended outputs from the Big Five, BaZi, and Zi Wei engines, with secure and dependable end-to-end behavior.
+> 2. **Prove the application runs end to end.** Test the complete working application in its intended runtime, not just isolated unit tests or CI. Resolve critical and high-severity defects and verify its advertised features.
+> 3. **Run a controlled usability test with adult volunteers.** Volunteers test the application as a product. This is usability/product testing, not formal research recruitment. Do not collect or repurpose their feedback/submissions as research observations.
+> 4. **Collect multiple rounds of practical feedback and make improvements.** Record issues, prioritize them, implement fixes, and repeat the relevant tests.
+> 5. **Obtain explicit product-owner acceptance.** The application becomes final only when the owner determines that it is fully functional, has been exercised by adult volunteers, has incorporated the necessary feedback/fixes, and is suitable to serve as material for the proposed research.
+> 6. **Only after that acceptance, transition to research preparation.** Then apply the research protocol's scientific parameters, feature definitions, hypotheses, expert reviews, power/SESOI decisions, preregistration, ethics review, privacy governance, and research data pipeline. Formal research recruitment or research-data collection still requires its own appropriate approval and authorization.
+>
+> **Meaning of “100% running”:** all agreed application functions and user journeys work end to end against their acceptance criteria, with no unresolved release-blocking defects. It is a product acceptance standard, not a claim that software can be proven free of every possible bug.
+>
+> **Non-blocking rule:** a missing statistical model, unapproved research feature mapping, unresolved SESOI, uncompleted power analysis, incomplete research warehouse, or pending research ethics review must not be used to hold the application-development work hostage. Such items belong to the later research phase. Only requirements necessary for safe, lawful, secure, and reliable operation of the application being tested can block its product release.
+>
+> **No automatic phase transition:** completing application development or usability testing does not itself authorize research. The owner must explicitly declare the application suitable as research material, followed by the separate scientific and institutional/ethics gates before formal research begins.
+
+**Relationship to research documents:** BZI-RP-001 and its companion documents are preserved as future research references. They do not define current application-development acceptance criteria and must not block application completion. Research parameters, hypotheses, statistical rules, and formal research governance are applied only after the product owner explicitly accepts the finished application as suitable material for research.
 
 ---
 
 ## 1. Product direction
 
-Build BaZi Intelligence as a research-enabling platform that can collect, calculate, validate, compare, and report three independent output domains:
+Build BaZi Intelligence as a complete, dependable application whose three calculation domains are independently implemented and whose results can be exercised through a coherent participant experience:
 
-1. **Big Five / IPIP-BFM-50:** self-report personality outcomes measured independently from birth-chart calculations.
-2. **BaZi:** deterministic, versioned chart calculations and a frozen set of operational research features.
-3. **Zi Wei Dou Shu:** deterministic, versioned chart calculations and a frozen set of operational research features.
+1. **Big Five / IPIP-BFM-50:** deterministic questionnaire, scoring, and understandable five-dimension results.
+2. **BaZi:** deterministic chart calculation, structured chart output, provenance, and the intended participant-facing result experience.
+3. **Zi Wei Dou Shu:** deterministic chart calculation, structured chart output, provenance, and the intended participant-facing result experience.
 
-The product must be capable of supporting the questions and analysis specified in docs/RESEARCH_PROTOCOL_BAZI_ZIWEI_BIG_FIVE.md, especially RQ1–RQ6 and models M0–M5. Its purpose is not to assert that the systems are valid, but to make their hypotheses testable and their results reproducible, including null or negative findings.
+The current delivery objective is to finish the product, run it fully, test it with adult volunteers, use their practical feedback to improve it, and obtain the product owner's explicit final acceptance. The application must be a working product before it is treated as research material.
 
-**Current engineering priority: research-protocol traceability and platform completeness. Research activation remains deferred.**
+**Current priority: application completeness, runtime reliability, user experience, usability feedback, and product acceptance.**
 
-The software may be built and tested with synthetic data while research governance is prepared. No real research participant recruitment, research data collection, confirmatory analysis, or public research claim is authorized by this roadmap. The protocol remains a draft until qualified reviewers and the appropriate ethics body/institution complete their review.
+The research protocol BZI-RP-001 describes a possible later study. It is not the current application specification, and its scientific/statistical completion criteria must not be introduced as blockers during the application-development phase. Research-related documents may be prepared and maintained as reference material, but their unresolved expert or ethics decisions do not prevent completion of ordinary app functionality.
 
 ### 1.1 Product proposition
 
-- A transparent Bahasa Indonesia participant experience with the exact, versioned IPIP-BFM-50 item set and documented scoring provenance.
-- Separate, consent-scoped birth data processing for BaZi and Zi Wei Dou Shu.
-- Reproducible chart calculation, independent engine status, convention profiles, time-quality metadata, and structured features.
-- A versioned feature registry that distinguishes currently implemented engine output from candidate research variables that still need source review and operational definitions.
-- A research dataset pipeline using coded participant IDs, controlled access, data-quality flags, dataset versioning, and provenance.
-- A Statistical Analysis Engine that implements the pre-specified comparisons M0–M5, psychometric evaluation, inference, sensitivity analysis, internal validation, and holdout/external replication as approved.
-- A Research Intelligence Dashboard that reports RQ1–RQ6, effect estimates, uncertainty, model comparisons, and limitations without overstating evidence.
-- Participant results and research analysis kept as separate product surfaces and permissions.
-- Secure, governed export only after the protocol, ethics, privacy, and institutional authorization gates are satisfied.
+- Complete Bahasa Indonesia participant journey with clear purpose, consent, privacy, and help information.
+- Big Five questionnaire, deterministic scoring, and five-dimension result presentation.
+- Separate and reliable BaZi and Zi Wei chart calculation, structured outputs, status reporting, and clear result presentation.
+- Transparent explanation of chart conventions, input limitations, and calculation quality.
+- Secure backend persistence, deletion controls, retention behavior, error handling, and operational visibility appropriate to the app's actual release scope.
+- Responsive desktop/mobile experience, accessible controls, clear validation, and useful recovery from errors.
+- A testable application that adult volunteers can use and evaluate before owner acceptance.
 
 ### 1.2 What the application is not
 
@@ -44,47 +64,43 @@ The application is not:
 - a medical, financial, or business fortune-telling service;
 - proof that BaZi or Zi Wei predicts personality;
 - an LLM-based scorer or a model that invents chart facts;
-- a causal study: the proposed cross-sectional design estimates associations and out-of-sample prediction, not causation;
-- a substitute for a research ethics committee, PI, psychometrician, statistician, traditional-systems reviewer, privacy lead, or legal adviser;
-- a formal research study merely because the software is available or someone submits a test.
+- a causal research study merely because the application calculates three outputs;
+- a substitute for later research approval, qualified reviewers, or the appropriate ethics process.
 
-## 2. Product delivery and research governance tracks
+## 2. Delivery phases and strict sequencing
 
-The software and the human research operation are related but must remain distinct. Engineering should be aligned to the protocol from the beginning; collection and analysis of real research data must remain gated.
+### Phase A — Application development and finalization (CURRENT)
 
-### Track A — Research-platform engineering (current)
+This is the only active delivery phase until the product owner accepts the app as suitable research material.
 
-1. Protocol-to-product traceability for every RQ, hypothesis, variable, model, and output.
-2. Instrument provenance, item-key audit, and psychometric quality pipeline.
-3. Demographic, context, birth-time source, and birth-time uncertainty data capture designed around the protocol.
-4. Chart engine audit, convention locking, feature dictionaries, and golden/conformance fixtures.
-5. Versioned research data model and secure coded-dataset builder.
-6. Statistical Analysis Engine for M0–M5 and RQ1–RQ6.
-7. Validation, sensitivity, reproducibility, and reporting pipeline.
-8. Research dashboard and protocol-aligned report generation.
-9. Application, database, privacy, security, accessibility, and operational QA.
-10. Hosting architecture that separates static frontend from protected backend services.
+1. Complete the product specification, user journeys, and functional requirements.
+2. Complete the Big Five, BaZi, and Zi Wei calculation and participant-result experiences.
+3. Complete secure backend/API, database persistence, privacy controls, and operational behavior needed by the app.
+4. Complete integration, end-to-end, browser, mobile, accessibility, security, and recovery tests.
+5. Demonstrate the application running end to end in its intended environment.
+6. Conduct controlled usability/product testing with adult volunteers.
+7. Collect and triage feedback, implement improvements, and repeat regression tests.
+8. Deliver a release/acceptance report and wait for the owner's explicit declaration that the app is final and suitable as research material.
 
-### Track B — Scientific and ethics readiness (parallel preparation; not research activation)
+**Exit gate A:** every agreed app feature works end to end; critical/high release blockers are resolved; adult-volunteer usability feedback has been incorporated; regression checks pass; and the product owner explicitly accepts the application.
 
-1. Literature review and evidence-gap assessment.
-2. Independent psychometric review of the selected IPIP-BFM-50 version, translation, response anchors, and scoring.
-3. Independent review of BaZi and Zi Wei sources, schools, rules, feature definitions, and calculation conventions.
-4. Statistical consultation to lock estimands, candidate predictor parameters, SESOI, power/sample-size analysis, missing-data rules, and validation design.
-5. Appointment of an eligible adult Principal Investigator and qualified collaborators.
-6. Final research protocol, preregistration package, participant information, consent, data-management plan, and privacy impact assessment where required.
-7. Institutional/committee ethics review or determination, followed by documented approval before recruitment.
-8. Separate written authorization for pilot and confirmatory research phases.
+### Phase B — Research preparation (NOT STARTED; AFTER Phase A)
 
-### Track C — Controlled study operation (future; disabled until authorized)
+Only after Exit gate A is accepted may the project transition to applying the research protocol as an operational specification. This phase includes expert review of instrument, chart features and conventions, hypotheses, statistical analysis, sample size/power, SESOI, preregistration, ethics, privacy impact, and research data architecture.
 
-1. Approved usability/pilot workflow with its own purpose and consent.
-2. Approved confirmatory recruitment and one-time data collection.
-3. Dataset lock, blinded/role-separated analysis, and preregistered execution.
-4. External validation or independent replication.
-5. Aggregate reporting, publication, and controlled release of reproducibility materials.
+**Exit gate B:** the appropriate scientific decisions are frozen, the study documentation is approved, and the required institutional/ethics determination or approval and data-governance controls are documented.
 
-**Hard boundary:** product testing, usability volunteers, and formal research participants are not interchangeable populations. Data from one phase must not silently be re-labelled or pooled into another.
+### Phase C — Formal research execution (FUTURE; SEPARATELY AUTHORIZED)
+
+Only after Exit gate B and a separate written authorization may the project conduct formal research recruitment, collect research observations, lock the research dataset, run confirmatory analyses, and prepare research reports or replication.
+
+### Rules between phases
+
+- Product testers are testing the application, not automatically participating in research.
+- Product feedback, application telemetry, and usability observations must not be silently relabelled or pooled as research data.
+- No statistical result, predictive-validity claim, or empirical conclusion is required to declare the application product-complete.
+- No scientific feature-mapping decision is required to complete the app's core calculation/result experience unless that mapping is itself an explicitly accepted product feature; even then, it must be presented as traditional interpretation, not as validated psychological evidence.
+- Basic privacy, security, consent transparency, and lawful operation for the product-test workflow remain product-release requirements. Research-specific governance and approvals remain later-phase requirements.
 
 ## 3. Intended participant experience
 
@@ -746,9 +762,9 @@ The first engineering sequence should be:
 - Select and review a protected backend provider; GitHub Pages alone cannot host the current Node API or protect database/encryption secrets.
 - Fix any defects found and obtain product-owner acceptance.
 
-**Next active task:** complete R0 protocol traceability and resolve the data/feature/convention decisions that block R1–R4. Continue synthetic-only implementation and QA. Do not begin formal research recruitment or use real participant data.
+**Next active task:** application development and end-to-end completion. Finish the three result experiences and reliable app flows, prove the app runs in its intended runtime, complete browser/mobile/accessibility/security QA, then conduct adult-volunteer product testing, feedback-driven fixes, regression checks, and owner acceptance. Research workstreams R0–R8 are deferred until the owner declares the application suitable as research material.
 
-**Current project phase:** research-protocol-aligned platform specification and engineering preparation. Formal research remains inactive pending PI, expert, ethics, and privacy gates.
+**Current project phase:** Phase A — application development and finalization. The project has not entered the research phase.
 
 
 ## 16. Implementation status snapshot before research-platform alignment (27 December 2026)
@@ -883,7 +899,7 @@ The completed platform must support the following outputs:
 
 ### 20.2 Workstream R0–R8
 
-These research-platform workstreams supersede the older assumption that research-facing software can wait until after product completion. They do **not** supersede the human governance gates in BZI-RP-001.
+These are **post-application-finalization research workstreams**. They do not supersede or interrupt Phase A. They are not part of the active application acceptance checklist and must not be pulled forward as blockers. Companion specifications can be drafted in advance for reference, but research parameters are formally applied only after the product owner accepts the application as suitable research material.
 
 | Workstream | Engineering/research preparation | Required deliverables | Exit criteria |
 |---|---|---|---|
@@ -899,12 +915,13 @@ These research-platform workstreams supersede the older assumption that research
 
 ### 20.3 Relationship between R0–R8 and existing APP-00–APP-09
 
-- APP-00–APP-08 remain the product engineering and release-readiness lifecycle.
-- APP-09 remains the separate handover to formal research preparation and authorization.
-- R0–R8 define the research requirements the application must be capable of supporting.
-- Engineering implementation of R0–R8 can use synthetic fixtures before ethics approval.
-- R7/R8 must remain disabled for real participant data until the PI, experts, ethics body/institution, and data-governance owner authorize the relevant phase.
-- A completed app module does not mean the corresponding scientific question has been answered.
+- APP-00–APP-08 define the active application-development and product-finalization lifecycle.
+- APP-07 adult-volunteer testing and APP-08 feedback fixes/owner acceptance are mandatory parts of application finalization, not research recruitment.
+- APP-09 is the explicit handover after the owner accepts the application as suitable research material.
+- R0–R8 begin only after that handover. They do not block APP-00–APP-08 or the product's functional acceptance.
+- Research documents prepared earlier are drafts/reference materials until reviewed and frozen in Phase B.
+- Any future R7/R8 real-data operation remains disabled until the adult PI, qualified experts, ethics body/institution, and data-governance owner authorize it.
+- Completing the application does not prove the scientific hypotheses; answering the research questions is a later research outcome.
 
 ### 20.4 RQ-to-module acceptance summary
 
@@ -965,4 +982,67 @@ The following documents form the supporting specification set for BZI-RP-001:
 - [Research data governance plan](RESEARCH_DATA_GOVERNANCE.md)
 - [Literature and evidence review](RESEARCH_LITERATURE_REVIEW.md)
 
-These are engineering/research-planning documents. They must be reviewed and frozen by qualified personnel before preregistration or formal study use. In case of conflict, the approved version of BZI-RP-001 and any later approved amendment govern the study.
+These are supporting research-planning drafts, not application-development blockers or mandatory product acceptance tests. They may be read and improved as reference material during Phase A, but their scientific parameters must not be imposed on implementation or volunteer product testing before the owner accepts the app as research material. In Phase B, qualified personnel must review and freeze them before preregistration or formal study use. In case of conflict during a study, the approved version of BZI-RP-001 and any later approved amendment govern that study.
+
+
+---
+
+## 21. Owner sequencing instruction — application finalization is the only current gate — 27 December 2026
+
+This section records the product owner's explicit sequencing instruction and takes precedence over any older roadmap wording that could be read as making research criteria prerequisites for application finalization.
+
+### 21.1 Current status
+
+The project is in application development only. Research questions, hypotheses, feature-admission criteria, statistical parameters, power/SESOI, confirmatory validation, and formal research governance are not active acceptance gates for the application.
+
+### 21.2 Required application-finalization sequence
+
+| Order | Gate | Required evidence |
+|---|---|---|
+| A1 | Functional completion | All agreed application features and participant journeys implemented, including independent Big Five, BaZi, and Zi Wei results |
+| A2 | Full runtime verification | End-to-end operation in the intended environment; API, chart calculations, persistence, deletion, errors, and recovery verified |
+| A3 | Internal quality assurance | Automated tests plus manual browser, responsive, accessibility, security, privacy, and operational checks |
+| A4 | Adult-volunteer product testing | Realistic product-use sessions with adults; feedback collected for usability and reliability, not treated as research observations |
+| A5 | Feedback improvements | Issues triaged, fixes implemented, and affected flows/regression tests repeated |
+| A6 | Product-owner acceptance | Owner explicitly declares the application final and suitable as material for the later study |
+
+No later gate may be treated as completed because an earlier gate passed. A passing CI suite alone does not satisfy A2–A6.
+
+### 21.3 Research transition sequence
+
+After A6 only:
+
+1. Activate Phase B research preparation.
+2. Review and freeze the instrument, chart feature definitions, source/lineage, and convention profiles with qualified reviewers.
+3. Finalize the hypotheses, estimands, SESOI, power/sample-size calculation, covariates, missing-data rules, and M0–M5 analysis design with a statistician/psychometrician.
+4. Finalize preregistration, participant materials, consent, privacy impact and data-management controls with the responsible institution.
+5. Obtain the required ethics determination/approval and separate authorization before formal research recruitment or data collection.
+6. Conduct the authorized study and analysis only within the approved protocol.
+
+### 21.4 Non-blocking requirements
+
+The following are **not** blockers for Phase A product finalization merely because they remain unresolved:
+
+- research feature mapping from BaZi/Zi Wei symbols to Big Five traits;
+- confirmatory versus exploratory classification of research variables;
+- exact SESOI, statistical power, and confirmatory sample size;
+- statistical models M0–M5 and their inferential thresholds;
+- nested cross-validation, holdout, external replication, and publication reporting;
+- research-only normalized data warehouse and analysis exports;
+- appointment of the research team and formal preregistration;
+- institutional research ethics approval for a study that has not started.
+
+The following remain blockers where they are necessary for the actual application release and product testing:
+
+- required participant-facing features do not work;
+- chart calculation or result presentation is missing from the agreed app scope;
+- data persistence, deletion, or retention behavior is unreliable or unsafe;
+- consent/privacy disclosures for the actual product testing are unclear;
+- critical/high security or accessibility defects remain;
+- the application has not been exercised end to end;
+- adult-volunteer feedback has not been collected and addressed;
+- product-owner acceptance has not been granted.
+
+### 21.5 Decision authority
+
+The product owner alone decides when Phase A is complete and whether the application is suitable as research material. That decision does not itself approve the research protocol or replace expert, institutional, legal, privacy, or ethics requirements for the later study.
