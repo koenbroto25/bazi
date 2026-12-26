@@ -19,7 +19,7 @@ This is a cost-minimization plan, not a promise of unlimited capacity or permane
 | Component | Selected technology | License / plan | Expected direct platform fee |
 |---|---|---|---:|
 | Participant frontend | HTML, CSS, browser JavaScript | Open web standards | $0 |
-| API/backend | Node.js 22, Vercel Functions | Open-source runtime; Vercel Hobby | $0 within Hobby allowance |
+| API/backend | Node.js 22, Vercel Functions | Vercel Hobby only for personal/non-commercial use | $0 only if eligible and within Hobby allowance |
 | Database | Neon PostgreSQL | Neon Free | $0 within Free allowance |
 | BaZi calculation | `@openfate/bazi-engine@2.2.0` | MIT engine code | $0 license fee |
 | Zi Wei calculation | `iztro@2.7.1` | MIT | $0 license fee |
@@ -65,7 +65,11 @@ Official Vercel documentation currently describes Hobby as a free plan. Relevant
 - 360 GB-hours Provisioned Memory.
 - Basic hosting, CDN, and HTTPS.
 
-Official reference: https://vercel.com/docs/plans/hobby
+**Eligibility restriction:** Vercel's Terms of Service say the Hobby plan is only for personal or non-commercial use. This project may use Hobby for internal, non-commercial research/prototype testing only if that accurately describes the use. If the application is operated as a commercial product, paid service, or business offering, Hobby is not an eligible zero-cost assumption; do not deploy there on that basis. Reassess an eligible commercial host or obtain approval for a paid plan.
+
+Official references:
+- https://vercel.com/docs/plans/hobby
+- https://vercel.com/legal/terms
 
 When the allowance is exhausted, some Hobby features may be paused until the next reset window. Do not assume the free plan will scale indefinitely.
 
@@ -101,7 +105,18 @@ Cron delivery can be missed or duplicated, and the endpoint must be safe to run 
 | Volunteer beta | Vercel Hobby + Neon Free, a small adult cohort and one daily cleanup | $0 within included quotas |
 | Wider public launch | Re-check plan eligibility, quotas, privacy, and operational support | Not approved by this roadmap |
 
-## 7. Explicit no-spend rule
+## 7. Deployment eligibility gate
+
+Before any Vercel deployment, the owner must confirm and document that the intended deployment is personal/non-commercial and therefore eligible for Hobby. A public-facing service can still be commercial even if participants are not charged directly, for example where it promotes or supports a paid business. Do not infer eligibility from the fact that Vercel's Hobby plan costs $0.
+
+The Neon Free plan is positioned for prototypes, side projects, and small teams, with current limits of 100 CU-hours/project/month, 1 GB Postgres storage/project (20 GB account total), 5 GB egress/project/month, 10 branches/project, and scale-to-zero after five minutes.
+
+Official references:
+- https://vercel.com/legal/terms
+- https://vercel.com/docs/plans/hobby
+- https://neon.com/docs/introduction/plans
+
+## 8. Explicit no-spend rule
 
 The repository and deployment process must not initiate a paid subscription, upgrade, paid API, custom domain purchase, or usage-based service without a separate explicit approval.
 
@@ -109,4 +124,4 @@ If zero-cost operation becomes impractical, stop or reduce beta usage and presen
 
 ---
 
-**Status:** Cost model for the MVP and small beta only. Provider rates, limits, and terms are subject to change. Re-verify before deployment and before increasing participant volume.
+**Status:** Cost model for the MVP and small beta only. Vercel Hobby eligibility is a deployment gate, not an assumption. Provider rates, limits, and terms are subject to change. Re-verify before deployment and before increasing participant volume.
