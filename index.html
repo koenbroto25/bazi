@@ -28,7 +28,7 @@
   <main id="main" class="shell">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-main">
-        <p class="eyebrow hero-eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>SELF-REFLECTION, BACKED BY RESEARCH</p>
+        <p class="eyebrow hero-eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>SELF-REFLECTION · CALCULATION TRANSPARENCY</p>
         <h1 id="hero-title">Kenali pola diri.<br><span>Bukan membatasi diri.</span></h1>
         <p class="hero-copy">Jelajahi lima dimensi kepribadian melalui kuesioner Big Five. Jawab dengan tenang, ikuti progresnya, lalu pahami ringkasan hasil tanpa label baik atau buruk.</p>
         <div class="hero-stats" aria-label="Informasi tes">
@@ -103,7 +103,7 @@
         <div class="notice-icon" aria-hidden="true">i</div>
         <div>
           <strong>Transparansi penggunaan data</strong>
-          <p>Beta ini menguji tes Big Five dan, hanya jika Anda memberi izin terpisah, menghitung chart BaZi (八字) serta Zi Wei Dou Shu (紫微斗數) di backend. Ini adalah uji coba produk, bukan penelitian formal. Data chart tidak digunakan untuk mengubah skor Big Five dan detail chart tidak ditampilkan pada versi beta.</p>
+          <p>Beta ini menguji tes Big Five dan, hanya jika Anda memberi izin terpisah, menghitung chart BaZi (八字) serta Zi Wei Dou Shu (紫微斗數) di backend. Ini adalah uji coba produk, bukan penelitian formal. Data chart tidak digunakan untuk mengubah skor Big Five. Jika chart dihitung, hasil teknis BaZi dan Zi Wei yang tersedia ditampilkan terpisah dengan versi engine dan konvensi kalkulasinya.</p>
         </div>
       </div>
 
@@ -299,6 +299,10 @@
           <h3 id="chart-results-heading">Data perhitungan BaZi dan Zi Wei Dou Shu</h3>
           <p>Bagian ini menampilkan data teknis yang dikembalikan oleh engine dan konvensi yang tercatat. Data ini bukan diagnosis, ramalan, tafsir psikologis, atau skor kecocokan dengan Big Five.</p>
         </div>
+        <details class="chart-provenance">
+          <summary>Versi engine dan konvensi kalkulasi</summary>
+          <div id="chart-provenance-content" class="chart-provenance-content"></div>
+        </details>
         <section id="bazi-result" class="chart-result-block hidden" aria-labelledby="bazi-result-heading">
           <div class="chart-result-heading"><div><p class="eyebrow">CHART 01</p><h4 id="bazi-result-heading">BaZi · Empat Pilar</h4></div><span class="chart-result-tag">Keluaran engine</span></div>
           <div id="bazi-result-content" class="chart-result-content"></div>

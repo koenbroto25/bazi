@@ -1058,8 +1058,8 @@ The product owner alone decides when Phase A is complete and whether the applica
 
 - Repository: `koenbroto25/bazi`; canonical branch: `main` only.
 - Baseline before this implementation batch: `6f18f73fed87425f6380922f9af24a2cea6209dc`.
-- Latest CI before this batch: run **#87**, commit `6f18f73`, status **success**. This verifies the previous suite only, not the changes in this section.
-- The current automated workflow is Node.js 22 `npm ci` + `npm test`, script syntax validation, secret-file guard, and required-file checks. It does not run a real browser, live Neon writes, assistive-technology checks, mobile-device QA, or volunteer sessions.
+- The baseline run **#87** passed before implementation. After the first implementation batch, run **#88** exposed a syntax regression; it was corrected in `8e2a027`. CI run **#89** for that correction passed **33/33 tests, 0 failures, 0 skipped**. The next follow-on batch described in 22.7 still requires its own CI result.
+- The automated workflow is Node.js 22 `npm ci` + `npm test`, script syntax validation, secret-file guard, and required-file checks. A new HTTP integration suite adds real local HTTP requests for synthetic assessment, chart results, deletion, cross-origin rejection and unavailable-production-storage behavior. It still does not run a real browser, live Neon writes, assistive-technology checks, mobile-device QA, or volunteer sessions.
 - The repository does not contain a completed backend deployment. GitHub Pages cannot host the API, chart engines, Neon connection, or server-only encryption keys.
 - No Neon Production change, hosting change, Pages publication, or deployment is authorized by this work.
 
@@ -1068,10 +1068,11 @@ The product owner alone decides when Phase A is complete and whether the applica
 | ID | Finding at baseline | Implementation in this batch | Verification still required |
 |---|---|---|---|
 | APP-BLK-01 | Chart engines calculated and encrypted BaZi/Zi Wei features, but the assessment response exposed only engine status. | Assessment response now includes participant-facing structured chart results when chart consent is present; raw answer and birth-data objects are not echoed. | CI and full synthetic end-to-end run. |
-| APP-BLK-02 | Result UI explicitly said chart detail was not displayed. | Separate BaZi and Zi Wei result sections render available engine outputs, including independent partial success; no personality mapping, fortune narrative, or predictive claim is added. | Browser layout and assistive-technology QA. |
+| APP-BLK-02 | Result UI explicitly said chart detail was not displayed. | Separate BaZi and Zi Wei result sections render available engine outputs, including independent partial success; feature schema, engine versions, convention profiles and time-boundary metadata are visible. No personality mapping, fortune narrative, or predictive claim is added. | Browser layout and assistive-technology QA. |
 | APP-BLK-03 | Assessment handler classified every exception as HTTP 400, which could make storage/configuration incidents appear to be participant input errors. | Validation failures are separated from calculation, encryption, and persistence failures; infrastructure failures return service errors with non-sensitive messages. Delete failures are also classified separately. | Fault-injection / hosted-runtime verification. |
 | APP-BLK-04 | Hex decoding could accept a malformed key if Buffer silently ignored invalid characters while leaving the decoded byte length apparently valid. | Encryption-key configuration now requires an exact hexadecimal string of the expected length. | CI and protected-environment configuration check. |
 | APP-BLK-05 | Compatibility copies of root HTML/CSS/JS must remain byte-for-byte aligned with public assets. | Both copies are updated in the same change and covered by the existing synchronization test. | CI. |
+| APP-BLK-06 | Previous server smoke test did not run a complete assessment request through HTTP. | Synthetic HTTP integration tests cover both participant paths, response privacy, deletion, cross-origin rejection, and production readiness when storage is unavailable. | CI for the current follow-on commit; real browser and private Neon remain separate. |
 
 ### 22.3 Remaining blocker register
 
@@ -1129,3 +1130,15 @@ Invoke-WebRequest http://127.0.0.1:3000/privacy.html
 For persistent verification, place the dedicated Neon `main` connection string and newly generated encryption/HMAC secrets in the private local `.env`, never in chat or Git. First run `npm run db:verify`; then perform only controlled synthetic submission, result display, deletion-token deletion, and expiry-cleanup tests. Confirm the database target before any write. Do not use real volunteer data at this stage.
 
 **Current decision:** continue the application marathon on `main`; all R0–R8 research tasks remain deferred. Do not deploy, publish, invite volunteers, or change Neon Production until the applicable safety gates and explicit approvals are satisfied.
+
+
+### 22.7 Verification refresh and additional integration coverage
+
+- CI run **#87** passed before this implementation sequence and is historical baseline evidence.
+- CI run **#88** failed because the first encryption-key validation edit in commit `793f21c` contained a syntax error. It remains visible in Actions history and is not counted as a pass.
+- The syntax regression was corrected in commit `8e2a0272cda57461c1c60d10e1a0d27f5618f3ab`.
+- CI run **#89** for that correction passed: **33 tests, 33 passed, 0 failed, 0 skipped**. Dependency install, unit/engine/API/security checks, Neon verification-script syntax, secret-file guard and required-file checks passed.
+- A follow-on implementation batch adds synthetic HTTP integration tests for both participant pathways, response privacy boundaries, deletion, cross-origin rejection and production readiness with storage unavailable. It also exposes engine versions, feature schema, convention profiles and time-boundary metadata in the participant result.
+- CI for the follow-on batch must pass before those additions are considered verified. These tests use isolated in-memory storage and do not replace private Neon persistence checks.
+- Even after all automated HTTP checks pass, manual browser/device, keyboard, screen-reader, zoom, adult-volunteer feedback and multiple feedback/fix rounds remain separate gates.
+

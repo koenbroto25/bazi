@@ -79,7 +79,7 @@ The schema migration is `db/migrations/0001_initial.sql`. Do not create preview 
 - No name, email, phone number, or IP address is requested or stored as a participant field by this MVP. Hosting/database providers may process operational metadata under their own policies; no analytics tracker is installed.
 - Each submission receives a one-time deletion token.
 - Beta data is separated from formal research data and receives a 30-day expiry timestamp; automatic cleanup is activated only after deployment and CRON_SECRET setup.
-- Participant results display Big Five scores and, only after separate chart consent, the available structured BaZi and Zi Wei engine outputs with independent status and version provenance. The app does not present a chart-to-personality match score, psychological interpretation, fortune prediction, or claim of scientific validity.
+- Participant results display Big Five scores and, only after separate chart consent, available structured BaZi and Zi Wei engine outputs with independent status, engine versions, feature schema, convention profiles and time-quality provenance. The app does not present a chart-to-personality match score, psychological interpretation, fortune prediction, or claim of scientific validity.
 - Results are self-report descriptions, not clinical diagnoses.
 
 ## Modern personality scoring engine

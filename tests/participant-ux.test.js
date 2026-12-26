@@ -16,6 +16,7 @@ test("participant questionnaire uses accessible five-item steps and a full answe
   assert.match(html, /id="chart-results"/);
   assert.match(html, /id="bazi-result-content"/);
   assert.match(html, /id="ziwei-result-content"/);
+  assert.match(html, /id="chart-provenance-content"/);
   assert.match(html, /id="overall-progress"[^>]*role="progressbar"/);
   assert.match(html, /id="answered-total"/);
   assert.match(html, /id="page-feedback"[^>]*aria-live="polite"/);
@@ -77,6 +78,8 @@ test("participant result view renders factual BaZi and Zi Wei engine outputs sep
   assert.match(js, /function renderZiweiFeatures\(features\)/);
   assert.match(js, /function renderChartResults\(chartResults\)/);
   assert.match(js, /renderChartResults\(data\.chartResults/);
+  assert.match(js, /chartResults\.engineVersions/);
+  assert.match(html, /Versi engine dan konvensi kalkulasi/);
   assert.match(css, /\.chart-palace-grid/);
   assert.match(css, /\.chart-pillar-grid/);
   assert.match(html, /bukan diagnosis, ramalan, tafsir psikologis/);

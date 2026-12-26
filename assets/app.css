@@ -578,3 +578,7 @@ a:hover { color: var(--accent-strong); }
   .chart-results-intro { padding: 18px; }
   .chart-result-heading { align-items: flex-start; flex-direction: column; }
 }
+
+.chart-provenance { padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper-soft); }
+.chart-provenance summary { cursor: pointer; color: var(--accent); font-size: 13px; font-weight: 750; }
+.chart-provenance-content { margin-top: 12px; }

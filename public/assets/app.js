@@ -418,6 +418,20 @@ function renderChartResults(chartResults) {
   const ziweiSection = document.querySelector("#ziwei-result");
   const baziFeatures = chartResults?.bazi;
   const ziweiFeatures = chartResults?.ziwei;
+  const provenance = document.querySelector("#chart-provenance-content");
+  provenance.replaceChildren();
+
+  if (chartResults) {
+    renderFactGrid(provenance, [
+      ["Skema fitur", chartResults.featureSchemaVersion],
+      ["Engine BaZi", chartResults.engineVersions?.bazi],
+      ["Engine Zi Wei", chartResults.engineVersions?.ziwei],
+      ["Konvensi BaZi", chartResults.conventionProfiles?.bazi],
+      ["Konvensi Zi Wei", chartResults.conventionProfiles?.ziwei],
+      ["Dekat batas waktu", chartResults.timeQuality?.boundarySensitive ? "Ya" : "Tidak"],
+      ["Jarak ke batas (menit)", chartResults.timeQuality?.nearestBoundaryDistanceMinutes]
+    ]);
+  }
 
   root.classList.toggle("hidden", !chartResults);
   baziSection.classList.toggle("hidden", !baziFeatures);
