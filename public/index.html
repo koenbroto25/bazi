@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f6f5f1">
+  <meta name="description" content="Tes kepribadian Big Five gratis. Beta aplikasi untuk membandingkan psikologi modern dan sistem tradisional BaZi serta Zi Wei Dou Shu secara transparan.">
+  <title>Tes Kepribadian — BaZi Intelligence</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/app.css">
+  <script type="module" src="/assets/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="BaZi Intelligence beranda">
+      <span class="brand-mark">B</span>
+      <span><strong>PERSONALITY LAB</strong><small>BAZI INTELLIGENCE</small></span>
+    </a>
+    <span class="topbar-label">BETA TERBUKA · GRATIS</span>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <p class="eyebrow">PSYCHOLOGY × TRADITIONAL SYSTEMS</p>
+      <h1>Mengenal pola kepribadian,<br><em>tanpa menghakimi.</em></h1>
+      <p class="hero-copy">Ikuti tes Big Five gratis. Dengan izin terpisah, data kelahiran juga dihitung oleh engine BaZi dan Zi Wei Dou Shu di backend untuk pengujian teknis aplikasi.</p>
+      <div class="hero-meta">
+        <span><i></i> 50 pertanyaan</span>
+        <span><i></i> Sekitar 8–12 menit</span>
+        <span><i></i> Usia 18 tahun ke atas</span>
+      </div>
+    </section>
+
+    <section id="intro-panel" class="panel">
+      <div class="section-heading">
+        <p class="eyebrow">SEBELUM MEMULAI</p>
+        <h2>Tujuan dan persetujuan</h2>
+        <p>Aplikasi ini masih dalam tahap beta untuk menguji alur, perhitungan, dan keamanan. Ini bukan diagnosis psikologis dan bukan layanan ramalan personal.</p>
+      </div>
+
+      <div class="notice">
+        <strong>Transparansi penggunaan data</strong>
+        <p>Aplikasi beta ini menyediakan tes Big Five gratis dan menguji secara teknis dua engine chart tradisional Tiongkok, BaZi (八字) dan Zi Wei Dou Shu (紫微斗數). Ini adalah uji coba produk, bukan penelitian formal. Jika Anda memilih komponen chart, tanggal, jam, zona waktu, dan kategori jenis kelamin akan diproses di backend. Hasil chart tidak ditampilkan atau dipakai untuk mengubah skor Big Five.</p>
+      </div>
+
+      <div class="notice neutral">
+        <strong>Yang perlu diketahui</strong>
+        <ul>
+          <li>Big Five adalah kuesioner laporan diri, bukan diagnosis klinis atau medis.</li>
+          <li>Validitas prediktif BaZi dan Zi Wei Dou Shu belum terbukti secara memadai; aplikasi ini tidak menganggap keduanya benar.</li>
+          <li>Partisipasi beta bersifat sukarela dan hanya untuk orang dewasa berusia 18 tahun ke atas.</li>
+          <li>Data beta disimpan terenkripsi paling lama 30 hari untuk debugging/QA aplikasi, lalu dihapus. Data ini tidak otomatis menjadi data penelitian formal.</li>
+          <li>Anda dapat mengikuti tes psikologi tanpa mengirim data kelahiran.</li>
+        </ul>
+      </div>
+
+      <form id="consent-form" class="consent-form">
+        <label class="check-row">
+          <input id="adult-confirm" type="checkbox" required>
+          <span>Saya mengonfirmasi bahwa saya berusia 18 tahun atau lebih.</span>
+        </label>
+        <label class="check-row">
+          <input id="personality-consent" type="checkbox" required>
+          <span>Saya setuju jawaban tes diproses untuk menghasilkan profil Big Five dan disimpan terenkripsi paling lama 30 hari untuk uji coba serta perbaikan aplikasi.</span>
+        </label>
+        <div class="optional-consent">
+          <label class="check-row">
+            <input id="chart-consent" type="checkbox">
+            <span><strong>Saya juga setuju</strong> data kelahiran saya diproses oleh engine BaZi dan Zi Wei Dou Shu di backend untuk pengujian teknis aplikasi. Saya memahami bahwa ini adalah sistem tradisional, bukan alat psikologi yang tervalidasi.</span>
+          </label>
+          <p class="field-help">Opsional. Jika tidak dicentang, Anda tetap dapat menyelesaikan tes Big Five tanpa mengisi data kelahiran.</p>
+        </div>
+        <button id="start-button" class="button primary" type="submit" disabled>Mulai tes <span aria-hidden="true">→</span></button>
+      </form>
+      <p class="microcopy">Instrumen: IPIP Big-Five Factor Markers 50 item, terjemahan Bahasa Indonesia yang diatribusikan kepada Hanif Akhtar. <a href="https://ipip.ori.org/IndonesianBFM.htm" target="_blank" rel="noopener noreferrer">Lihat sumber item</a>.</p>
+    </section>
+
+    <section id="question-panel" class="panel hidden" aria-live="polite">
+      <div class="question-top">
+        <div>
+          <p class="eyebrow">IPIP-BFM-50 · BAHASA INDONESIA</p>
+          <h2>Seberapa sesuai pernyataan ini dengan diri Anda?</h2>
+        </div>
+        <span id="question-count" class="count-pill">01 / 50</span>
+      </div>
+      <div class="progress-track"><div id="progress-bar" class="progress-bar"></div></div>
+      <div id="question-list" class="question-list"></div>
+      <div class="question-actions">
+        <button id="previous-button" class="button secondary" type="button">← Sebelumnya</button>
+        <button id="next-button" class="button primary" type="button">Berikutnya →</button>
+      </div>
+      <p class="field-help">Pilih satu jawaban untuk setiap pernyataan. Jawablah berdasarkan diri Anda secara umum, bukan berdasarkan satu kejadian saja.</p>
+    </section>
+
+    <section id="birth-panel" class="panel hidden">
+      <div class="section-heading">
+        <p class="eyebrow">KOMPONEN OPSIONAL</p>
+        <h2>Data kelahiran untuk chart tradisional</h2>
+        <p>Data ini hanya dipakai untuk menghitung chart BaZi dan Zi Wei Dou Shu. Tidak digunakan untuk menghitung skor Big Five.</p>
+      </div>
+      <div class="notice neutral">
+        <strong>Konvensi MVP</strong>
+        <p>Versi ini menggunakan waktu sipil lokal yang Anda masukkan, tanpa koreksi waktu matahari sejati. Konvensi dan versi engine disimpan bersama hasil perhitungan. Jika waktu lahir dekat batas shichen, hasil akan ditandai sensitif terhadap batas waktu.</p>
+      </div>
+      <form id="birth-form" class="birth-form">
+        <div class="form-grid">
+          <label class="field">
+            <span>Tanggal lahir</span>
+            <input id="birth-date" type="date" min="1900-01-01" required>
+          </label>
+          <label class="field">
+            <span>Jam lahir</span>
+            <input id="birth-time" type="time" required>
+          </label>
+          <label class="field">
+            <span>Zona waktu saat lahir</span>
+            <select id="birth-timezone" required>
+              <option value="">Pilih zona waktu</option>
+              <option value="Asia/Jakarta">WIB — Indonesia Barat</option>
+              <option value="Asia/Makassar">WITA — Indonesia Tengah</option>
+              <option value="Asia/Jayapura">WIT — Indonesia Timur</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Kategori jenis kelamin untuk metode chart</span>
+            <select id="birth-gender" required>
+              <option value="">Pilih kategori</option>
+              <option value="male">Laki-laki</option>
+              <option value="female">Perempuan</option>
+            </select>
+            <small>Diperlukan oleh versi engine Zi Wei yang dipilih. Tidak digunakan dalam scoring psikologi. Bila tidak ingin memberikannya, kembali dan matikan persetujuan chart.</small>
+          </label>
+          <label class="field field-full">
+            <span>Sumber / kepastian jam lahir</span>
+            <select id="time-confidence" required>
+              <option value="">Pilih tingkat kepastian</option>
+              <option value="exact_record">Catatan tertulis / dokumen</option>
+              <option value="family_memory">Ingatan keluarga</option>
+              <option value="approximate">Perkiraan</option>
+            </select>
+          </label>
+        </div>
+        <div id="birth-error" class="error-message" role="alert"></div>
+        <div class="question-actions">
+          <button id="back-to-questions" class="button secondary" type="button">← Kembali</button>
+          <button id="submit-with-chart" class="button primary" type="submit">Kirim dan hitung chart →</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="processing-panel" class="panel hidden" aria-live="polite">
+      <div class="loading-mark"></div>
+      <p class="eyebrow">MEMPROSES SECARA DETERMINISTIK</p>
+      <h2>Menghitung hasil tes Anda</h2>
+      <p>Skor Big Five dihitung dengan kunci penskoran IPIP. Jika Anda menyetujui komponen kelahiran, kedua engine chart juga dijalankan secara terpisah.</p>
+    </section>
+
+    <section id="result-panel" class="panel hidden">
+      <div class="result-heading">
+        <p class="eyebrow">HASIL TES KEPRIBADIAN</p>
+        <h2>Profil Big Five Anda</h2>
+        <p>Skor berikut merangkum jawaban Anda. Tidak ada dimensi yang secara otomatis berarti lebih baik atau lebih buruk.</p>
+      </div>
+      <div id="scores-container" class="scores-container"></div>
+      <div class="notice neutral result-note">
+        <strong>Memahami skor</strong>
+        <p>Setiap dimensi ditampilkan sebagai skor mentah 10–50 dan rata-rata jawaban 1–5. Belum ada norma populasi Indonesia yang diterapkan pada aplikasi beta ini; karena itu hasil tidak ditampilkan sebagai persentil atau label kategori.</p>
+      </div>
+      <div id="chart-status" class="chart-status"></div>
+      <div class="participant-record">
+        <strong>Kode penghapusan data</strong>
+        <p>Simpan token ini bila Anda ingin meminta penghapusan data beta. Token hanya ditampilkan sekali.</p>
+        <code id="deletion-token"></code>
+        <button id="copy-token" class="button small secondary" type="button">Salin token</button>
+      </div>
+      <div class="delete-box">
+        <strong>Hapus data beta</strong>
+        <p>Masukkan token penghapusan untuk menghapus catatan beta Anda dari penyimpanan.</p>
+        <label class="field">
+          <span>Token penghapusan</span>
+          <input id="delete-token-input" type="text" autocomplete="off" placeholder="Tempel token di sini">
+        </label>
+        <button id="delete-button" class="button danger" type="button">Hapus data saya</button>
+        <p id="delete-message" class="field-help" role="status"></p>
+      </div>
+      <button id="restart-button" class="button secondary" type="button">Kembali ke halaman awal</button>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div><strong>PERSONALITY LAB</strong><span>Beta aplikasi · Tidak untuk diagnosis atau keputusan penting.</span></div>
+    <a href="https://github.com/koenbroto25/bazi" target="_blank" rel="noopener noreferrer">Tentang proyek di GitHub ↗</a>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
