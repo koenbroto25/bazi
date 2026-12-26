@@ -95,14 +95,21 @@ The app credits the translation and links to the source. The response anchors sh
 
 ## Deployment
 
-Vercel deployment is intentionally deferred. Before any deployment, the application must pass CI, local Neon verification, engine fixtures, browser/accessibility/security/privacy checks, and product-owner acceptance. Vercel Hobby is permitted only for personal/non-commercial use; if this becomes a commercial service, do not deploy on Hobby. See `docs/COST_MODEL.md`.
+GitHub Pages is the preferred option for publishing a static frontend, but the full application is not Pages-only compatible: the current Node API handlers, BaZi/Zi Wei calculation, encrypted Neon persistence, deletion endpoint, and cleanup require protected backend compute. No Pages publishing workflow or backend provider has been configured, and no deployment is authorized. Never place Neon credentials or encryption secrets in browser code. See `docs/APP_ROADMAP.md` and `docs/COST_MODEL.md`.
 
 ## Project operating documents
 
 - [Application roadmap](docs/APP_ROADMAP.md)
-- [Zero-cost model and free-tier guardrails](docs/COST_MODEL.md)
+- [Research protocol BZI-RP-001](docs/RESEARCH_PROTOCOL_BAZI_ZIWEI_BIG_FIVE.md)
+- [Research traceability matrix](docs/RESEARCH_TRACEABILITY_MATRIX.md)
+- [Research data dictionary](docs/RESEARCH_DATA_DICTIONARY.md)
+- [Chart feature dictionary](docs/CHART_FEATURE_DICTIONARY.md)
+- [Statistical analysis plan](docs/STATISTICAL_ANALYSIS_PLAN.md)
+- [Chart convention and conformance QA plan](docs/CHART_CONVENTION_QA_PLAN.md)
+- [Research data governance plan](docs/RESEARCH_DATA_GOVERNANCE.md)
+- [Preliminary literature and evidence review](docs/RESEARCH_LITERATURE_REVIEW.md)
+- [Zero-cost model and hosting guardrails](docs/COST_MODEL.md)
 - [Engine decisions and calculation conventions](docs/ENGINE_SELECTION_AND_CONVENTIONS.md)
 - [Personality measurement engine](docs/PERSONALITY_MEASUREMENT_ENGINE.md)
 - [Participant UX specification](docs/PARTICIPANT_UX_SPEC.md)
-- [Research protocol (preserved; not activated)](docs/RESEARCH_PROTOCOL_BAZI_ZIWEI_BIG_FIVE.md)
-- [BaZi and Zi Wei reference (preserved)](docs/BAZI_INTELLIGENCE_REFERENCE.md)
+- [BaZi and Zi Wei reference](docs/BAZI_INTELLIGENCE_REFERENCE.md)
