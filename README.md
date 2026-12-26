@@ -2,7 +2,7 @@
 
 A lightweight, zero-paid-API web application for an adult volunteer beta:
 
-- IPIP-BFM-50 Bahasa Indonesia personality assessment.
+- IPIP-BFM-50 (Goldberg 1992 Big-Five markers), using the Hanif Akhtar Bahasa Indonesia translation and our internal, versioned deterministic scoring engine.
 - Deterministic BaZi and Zi Wei Dou Shu chart calculation in the backend, only when participants explicitly consent to birth-data processing.
 - Encrypted, pseudonymous storage in a dedicated Neon PostgreSQL project.
 - No LLM, paid AI API, hosted astrology API, analytics tracker, or third-party user login.
@@ -72,6 +72,10 @@ The schema migration is `db/migrations/0001_initial.sql`. Do not create preview 
 - Beta data is separated from formal research data and receives a 30-day expiry timestamp; automatic cleanup is activated only after deployment and CRON_SECRET setup.
 - The application displays Big Five results only; it does not display a fortune reading or chart-to-personality match score.
 - Results are self-report descriptions, not clinical diagnoses.
+
+## Modern personality scoring engine
+
+The personality scoring code is implemented in `lib/personality.js`; it is not a third-party npm package. The questionnaire and scoring direction follow the IPIP 50-item Big-Five marker translation credited to Hanif Akhtar. See [Personality Measurement Engine](docs/PERSONALITY_MEASUREMENT_ENGINE.md) for full provenance and validation boundaries.
 
 ## Instrument and attribution
 
