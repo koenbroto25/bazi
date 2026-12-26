@@ -1138,7 +1138,18 @@ For persistent verification, place the dedicated Neon `main` connection string a
 - CI run **#88** failed because the first encryption-key validation edit in commit `793f21c` contained a syntax error. It remains visible in Actions history and is not counted as a pass.
 - The syntax regression was corrected in commit `8e2a0272cda57461c1c60d10e1a0d27f5618f3ab`.
 - CI run **#89** for that correction passed: **33 tests, 33 passed, 0 failed, 0 skipped**. Dependency install, unit/engine/API/security checks, Neon verification-script syntax, secret-file guard and required-file checks passed.
-- A follow-on implementation batch adds synthetic HTTP integration tests for both participant pathways, response privacy boundaries, deletion, cross-origin rejection and production readiness with storage unavailable. It also exposes engine versions, feature schema, convention profiles and time-boundary metadata in the participant result.
-- CI for the follow-on batch must pass before those additions are considered verified. These tests use isolated in-memory storage and do not replace private Neon persistence checks.
+- The follow-on implementation batch is committed at `e776c8bdf8aa488690585adb019b2432874b36b9`. It adds synthetic HTTP integration tests for both participant pathways, response privacy boundaries, deletion, cross-origin rejection and production readiness with storage unavailable. It also exposes engine versions, feature schema, convention profiles and time-boundary metadata in the participant result.
+- CI run **#90** for `e776c8b` completed successfully: **36 tests passed, 0 failed, 0 skipped**. The HTTP server integration, chart calculations, deletion, origin rejection, unavailable-production-storage check, synchronized assets and required CI guards all passed.
+- These tests use isolated in-memory storage and do not replace private Neon persistence checks.
 - Even after all automated HTTP checks pass, manual browser/device, keyboard, screen-reader, zoom, adult-volunteer feedback and multiple feedback/fix rounds remain separate gates.
 
+
+
+### 22.8 Current status after CI run #90
+
+- Current canonical branch: `main` only. Current verified head: `e776c8bdf8aa488690585adb019b2432874b36b9`.
+- Latest CI: [run #90 — success](https://github.com/koenbroto25/bazi/actions/runs/52016493591), **36/36 tests passed**, 0 failed, 0 skipped.
+- Implemented and CI-verified in repository: Big Five-only API flow; separate consent-gated chart calculation; structured BaZi/Zi Wei results returned to the participant page; partial engine status; chart provenance visibility; deletion token behavior; same-origin rejection; production-unavailable storage readiness; encryption key-format validation; synchronized compatibility assets.
+- Not verified yet: private Neon connection and real persistence; local laptop runtime; visual browser/device behavior; assistive technology; production hosting/security operations; retention scheduling; adult product-volunteer feedback rounds; owner acceptance.
+- The next active work is the P0 laptop + Neon + browser verification lane. Do not start volunteer product sessions until release-safety checks pass. Do not deploy or change Neon Production without explicit approval.
+- Research R0–R8 remain deferred until the owner explicitly accepts the finished application as suitable research material.
