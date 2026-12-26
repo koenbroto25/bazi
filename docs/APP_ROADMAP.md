@@ -707,7 +707,7 @@ The first engineering sequence should be:
 
 **Completed on `main`:**
 - Initial responsive participant frontend and privacy page.
-- Node.js API handlers and deterministic IPIP-BFM-50 scoring.
+- Node.js API handlers and deterministic IPIP-BFM-50 scoring using the internal versioned `BZI-IPIP-BFM50-SUM-1` engine; no external psychometric package.
 - BaZi and Zi Wei calculation adapters with pinned engine versions and explicit convention profiles.
 - Structured chart features, including BaZi Da Yun and Zi Wei palace/star/transformations metadata.
 - AES-256-GCM encrypted beta payload storage, one-time deletion tokens, consent separation, and 30-day expiry timestamps.
@@ -736,7 +736,7 @@ The following items have been implemented on branch `main`. Status means code/sc
 | APP-00 — Product direction and user flow | Initial scope and participant journey implemented; full product-owner acceptance remains open | `README.md`, `public/index.html`, `public/privacy.html` |
 | APP-01 — Open-source engine selection | Initial candidates selected and pinned; upstream audit/fixtures remain ongoing | `docs/ENGINE_SELECTION_AND_CONVENTIONS.md`, `package.json` |
 | APP-02 — Frontend/API foundation | Vanilla responsive frontend, Node API handlers, CI, Vercel static output configured | `public/`, `api/`, `lib/`, `.github/workflows/ci.yml` |
-| APP-03 — Big Five questionnaire | IPIP-BFM-50 Indonesian items and deterministic scoring committed; no local norms/percentiles | `public/items.json`, `lib/personality.js` |
+| APP-03 — Big Five questionnaire | IPIP-BFM-50 (Goldberg 1992 markers), Hanif Akhtar Indonesian translation; internal versioned deterministic scorer implemented and item-key integrity tests added; no percentiles/norms | `public/items.json`, `lib/personality.js`, `docs/PERSONALITY_MEASUREMENT_ENGINE.md` |
 | APP-04 — Birth chart backend | BaZi and Zi Wei adapters return structured chart features, conventions, versions and cycle metadata | `lib/engines.js`, `docs/ENGINE_SELECTION_AND_CONVENTIONS.md` |
 | APP-05 — Consent/security/database | Separate consent, AES-256-GCM payload encryption, deletion token, 30-day expiry, dedicated Neon schema | `lib/security.js`, `lib/db.js`, `db/migrations/0001_initial.sql` |
 | APP-06 — Automated QA | GitHub Actions run #39 passed 16/16 tests, 0 failures, 0 skipped; includes local server smoke, API consent/deletion, chart engine and public asset tests | `tests/`, GitHub Actions |
