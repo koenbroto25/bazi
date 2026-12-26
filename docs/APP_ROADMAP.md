@@ -777,7 +777,7 @@ The app is designed for a zero-paid-cost MVP using open-source packages, Neon Fr
 
 ## Participant UX iteration — 27 December 2026
 
-**Status:** Implemented in the participant frontend on the canonical \`main\` branch. This work refines the first usable beta experience; it does not itself constitute product-owner release acceptance.
+**Status:** Implemented in the participant frontend on the canonical `main` branch. This work refines the first usable beta experience; it does not itself constitute product-owner release acceptance.
 
 ### Implemented in the interface
 
@@ -788,21 +788,21 @@ The app is designed for a zero-paid-cost MVP using open-source packages, Neon Fr
 - Added a complete review step listing selected responses by section with direct edit actions before the participant submits.
 - Added clearer optional birth-data guidance, client-side adult-date validation, processing feedback, result hierarchy, deletion-token copy feedback, and deletion-request status.
 - Kept the start action disabled until the complete instrument has loaded and passed structural checks.
-- Synchronized root compatibility HTML/CSS/JS with the deployed \`public/\` assets.
-- Added \`docs/PARTICIPANT_UX_SPEC.md\` and automated participant-flow checks.
+- Synchronized root compatibility HTML/CSS/JS with the deployed `public/` assets.
+- Added `docs/PARTICIPANT_UX_SPEC.md` and automated participant-flow checks.
 
 ### Verification
 
-- GitHub Actions run **#63** completed successfully on commit \`b23eab627845de957dc6bf2400512c294232361b\`.
+- GitHub Actions run [**#65**](https://github.com/koenbroto25/bazi/actions/runs/52008031686) completed successfully on commit `f6ce20a9d82acc28233c555cabd344106bd1e47c`.
 - Automated Node test suite: **24 passed, 0 failed, 0 skipped**.
-- Dependency installation, engine fixtures, Neon verification-script syntax, required-file checks, and committed-\`.env\` guard all passed.
+- Dependency installation, engine fixtures, Neon verification-script syntax, required-file checks, and committed-`.env` guard all passed.
 
 ### Remaining acceptance gates
 
 - Manual browser testing at desktop, tablet, and narrow mobile widths.
 - Keyboard-only and screen-reader walkthrough, including consent, radio groups, progress announcements, review details, and deletion controls.
 - Verify the page against the real assessment API in local mode using synthetic data only.
-- Run \`npm run db:verify\` locally with the private Neon connection string; CI syntax validation is not a substitute for this live database check.
+- Run `npm run db:verify` locally with the private Neon connection string; CI syntax validation is not a substitute for this live database check.
 - Complete privacy/security review, confirm hosting eligibility and environment configuration, and obtain explicit product-owner approval.
 
 **Deployment remains deferred.** No Vercel deployment or real-participant recruitment is authorized by this UX implementation.

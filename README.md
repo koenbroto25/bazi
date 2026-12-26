@@ -23,24 +23,24 @@ See [Participant UX Specification](docs/PARTICIPANT_UX_SPEC.md) for the journey,
 
 - Static HTML/CSS/JavaScript participant UI.
 - Node.js 22 API handlers (Vercel Functions compatible).
-- Neon PostgreSQL through \`@neondatabase/serverless\`.
-- \`@openfate/bazi-engine@2.2.0\`.
-- \`iztro@2.7.1\`.
+- Neon PostgreSQL through `@neondatabase/serverless`.
+- `@openfate/bazi-engine@2.2.0`.
+- `iztro@2.7.1`.
 - Node's built-in crypto and test runner.
 
 ## Local setup
 
 1. Install Node.js 22.12 or newer.
-2. Copy \`.env.example\` to \`.env\`.
-3. For a UI/scoring-only local preview, keep \`ALLOW_IN_MEMORY_DEV=true\`. This stores only in process memory and is cleared when the server stops.
-4. For persistent local testing, set \`DATABASE_URL\`, \`DATA_ENCRYPTION_KEY_HEX\` (64 hex characters), and \`DELETE_TOKEN_HMAC_SECRET\` in the private \`.env\` file.
+2. Copy `.env.example` to `.env`.
+3. For a UI/scoring-only local preview, keep `ALLOW_IN_MEMORY_DEV=true`. This stores only in process memory and is cleared when the server stops.
+4. For persistent local testing, set `DATABASE_URL`, `DATA_ENCRYPTION_KEY_HEX` (64 hex characters), and `DELETE_TOKEN_HMAC_SECRET` in the private `.env` file.
 5. Run:
 
-\`\`\`bash
+```bash
 npm ci
 npm test
 npm run dev
-\`\`\`
+```
 
 Then open http://localhost:3000.
 
@@ -50,23 +50,23 @@ Do not put real volunteer data in local development. Use synthetic test inputs o
 
 A dedicated Neon Free project has been created for this application:
 
-- Project name: \`bazi-intelligence-beta\`
-- Project ID: \`dark-dew-08749689\`
-- Region: \`aws-ap-southeast-1\` (Singapore)
+- Project name: `bazi-intelligence-beta`
+- Project ID: `dark-dew-08749689`
+- Region: `aws-ap-southeast-1` (Singapore)
 - PostgreSQL: 17
-- Database: \`neondb\`
-- Default and only branch: \`main\`
-- Migration \`db/migrations/0001_initial.sql\`: applied and verified.
+- Database: `neondb`
+- Default and only branch: `main`
+- Migration `db/migrations/0001_initial.sql`: applied and verified.
 
 For local persistent testing:
-1. Copy \`.env.example\` to \`.env\`.
-2. Copy the project connection string from the Neon console into \`DATABASE_URL\`. Use the \`main\` branch and \`neondb\` database. Never commit this value.
-3. Generate a 32-byte encryption key with \`node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"\` and put it in \`DATA_ENCRYPTION_KEY_HEX\`.
-4. Generate a separate deletion-token secret with \`node -e "console.log(require('node:crypto').randomBytes(48).toString('base64url'))"\` and put it in \`DELETE_TOKEN_HMAC_SECRET\`.
-5. Set \`ALLOW_IN_MEMORY_DEV=false\` when using Neon. Keep secrets only in local \`.env\` or the hosting provider's protected environment settings.
-6. Run \`npm run db:verify\` to confirm connectivity and the expected table without reading or writing participant data.
+1. Copy `.env.example` to `.env`.
+2. Copy the project connection string from the Neon console into `DATABASE_URL`. Use the `main` branch and `neondb` database. Never commit this value.
+3. Generate a 32-byte encryption key with `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"` and put it in `DATA_ENCRYPTION_KEY_HEX`.
+4. Generate a separate deletion-token secret with `node -e "console.log(require('node:crypto').randomBytes(48).toString('base64url'))"` and put it in `DELETE_TOKEN_HMAC_SECRET`.
+5. Set `ALLOW_IN_MEMORY_DEV=false` when using Neon. Keep secrets only in local `.env` or the hosting provider's protected environment settings.
+6. Run `npm run db:verify` to confirm connectivity and the expected table without reading or writing participant data.
 
-The schema migration is \`db/migrations/0001_initial.sql\`. Do not create preview branches or reuse any other application's Neon project. The Vercel environment is not configured and production deployment remains deferred.
+The schema migration is `db/migrations/0001_initial.sql`. Do not create preview branches or reuse any other application's Neon project. The Vercel environment is not configured and production deployment remains deferred.
 
 ## Participant and data rules
 
@@ -82,7 +82,7 @@ The schema migration is \`db/migrations/0001_initial.sql\`. Do not create previe
 
 ## Modern personality scoring engine
 
-The personality scoring code is implemented in \`lib/personality.js\`; it is not a third-party npm package. The questionnaire and scoring direction follow the IPIP 50-item Big-Five marker translation credited to Hanif Akhtar. See [Personality Measurement Engine](docs/PERSONALITY_MEASUREMENT_ENGINE.md) for full provenance and validation boundaries.
+The personality scoring code is implemented in `lib/personality.js`; it is not a third-party npm package. The questionnaire and scoring direction follow the IPIP 50-item Big-Five marker translation credited to Hanif Akhtar. See [Personality Measurement Engine](docs/PERSONALITY_MEASUREMENT_ENGINE.md) for full provenance and validation boundaries.
 
 ## Instrument and attribution
 
@@ -93,7 +93,7 @@ The app credits the translation and links to the source. The response anchors sh
 
 ## Deployment
 
-Vercel deployment is intentionally deferred. Before any deployment, the application must pass CI, local Neon verification, engine fixtures, browser/accessibility/security/privacy checks, and product-owner acceptance. Vercel Hobby is permitted only for personal/non-commercial use; if this becomes a commercial service, do not deploy on Hobby. See \`docs/COST_MODEL.md\`.
+Vercel deployment is intentionally deferred. Before any deployment, the application must pass CI, local Neon verification, engine fixtures, browser/accessibility/security/privacy checks, and product-owner acceptance. Vercel Hobby is permitted only for personal/non-commercial use; if this becomes a commercial service, do not deploy on Hobby. See `docs/COST_MODEL.md`.
 
 ## Project operating documents
 
