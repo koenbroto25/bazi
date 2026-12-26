@@ -6,5 +6,6 @@
       "path": "/api/cleanup",
       "schedule": "0 17 * * *"
     }
-  ]
+  ],
+  "outputDirectory": "public"
 }
