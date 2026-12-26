@@ -39,7 +39,7 @@
       <ul>
         <li>Jawaban, skor, data kelahiran, dan fitur chart digabungkan dalam payload yang dienkripsi menggunakan AES-256-GCM sebelum disimpan.</li>
         <li>Database menggunakan project Neon khusus BaZi. Kunci enkripsi berada di konfigurasi server, bukan di browser atau repository.</li>
-        <li>Kiriman beta dijadwalkan dihapus paling lambat 30 hari setelah dibuat.</li>
+        <li>Setiap kiriman diberi waktu kedaluwarsa 30 hari setelah dibuat. Setelah aplikasi di-deploy dan CRON_SECRET dikonfigurasi, proses cleanup terjadwal berjalan harian; penghapusan aktual dapat terjadi pada jadwal harian berikutnya. Peserta dapat menghapus lebih cepat kapan saja menggunakan token penghapusan.</li>
         <li>Data beta tidak digunakan untuk menghasilkan keputusan tentang kelayakan kerja, sekolah, kesehatan, pasangan, atau keuangan.</li>
       </ul>
       <h2>Penghapusan data</h2>
