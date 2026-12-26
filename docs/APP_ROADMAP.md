@@ -787,6 +787,7 @@ The app is designed for a zero-paid-cost MVP using open-source packages, Neon Fr
 - Added a live answered count, accessible progressbar, section counter, explicit answer-scale guide, and missing-answer focus/error guidance.
 - Added a complete review step listing selected responses by section with direct edit actions before the participant submits.
 - Added clearer optional birth-data guidance, client-side adult-date validation, processing feedback, result hierarchy, deletion-token copy feedback, and deletion-request status.
+- Kept the start action disabled until the complete instrument has loaded and passed structural checks.
 - Synchronized root compatibility HTML/CSS/JS with the deployed \`public/\` assets.
 - Added \`docs/PARTICIPANT_UX_SPEC.md\` and automated participant-flow checks.
 
