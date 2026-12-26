@@ -726,7 +726,7 @@ The following items have been implemented on branch `main`. Status means code/sc
 | APP-03 — Big Five questionnaire | IPIP-BFM-50 Indonesian items and deterministic scoring committed; no local norms/percentiles | `public/items.json`, `lib/personality.js` |
 | APP-04 — Birth chart backend | BaZi and Zi Wei adapters return structured chart features, conventions, versions and cycle metadata | `lib/engines.js`, `docs/ENGINE_SELECTION_AND_CONVENTIONS.md` |
 | APP-05 — Consent/security/database | Separate consent, AES-256-GCM payload encryption, deletion token, 30-day expiry, dedicated Neon schema | `lib/security.js`, `lib/db.js`, `db/migrations/0001_initial.sql` |
-| APP-06 — Automated QA | Earlier CI run passed 11/11 tests; expanded endpoint/UI test run is pending | `tests/`, GitHub Actions |
+| APP-06 — Automated QA | GitHub Actions run #30 passed 16/16 tests, 0 failures; includes local server smoke, API consent/deletion, chart engine and public asset tests | `tests/`, GitHub Actions |
 | APP-07 — Adult volunteer beta | Not started | Requires QA and product-owner readiness approval |
 | APP-08 — Release candidate | Not started; no Vercel deployment | Deployment deliberately deferred |
 | APP-09 — Formal research | Deferred; separate protocol remains preserved and inactive | `docs/RESEARCH_PROTOCOL_BAZI_ZIWEI_BIG_FIVE.md` |
@@ -751,3 +751,8 @@ The connection string and encryption keys are not stored in the repository. They
 - Use synthetic test profiles for development and automated CI.
 - The current CI workflow does not use a package cache because no committed npm lockfile exists yet. Direct dependencies are pinned to exact versions; generating and committing a reproducible lockfile remains a release-hardening task.
 - A passing CI suite does not replace browser usability, accessibility, security review, privacy review, or product acceptance.
+
+
+## 17. Cost guardrail
+
+The app is designed for a zero-paid-cost MVP using open-source packages, Neon Free, and Vercel Hobby. Free tiers are quota-limited and must be rechecked before deployment. See [COST_MODEL.md](COST_MODEL.md). The project must pause or reduce beta traffic if free quotas are exhausted; no automatic upgrade or paid API is allowed.
