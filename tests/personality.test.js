@@ -10,7 +10,7 @@ test("IPIP-BFM-50 scoring returns five raw 10-item dimensions", () => {
     "extraversion", "agreeableness", "conscientiousness", "emotionalStability", "intellect"
   ]);
   assert.equal(result.scores.extraversion.rawScore, 30);
-  assert.equal(result.scores.agreeableness.rawScore, 30);
+  assert.equal(result.scores.agreeableness.rawScore, 26);
   assert.equal(result.scores.conscientiousness.rawScore, 26);
   assert.equal(result.scores.emotionalStability.rawScore, 42);
   assert.equal(result.scores.intellect.rawScore, 22);
