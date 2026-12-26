@@ -1,0 +1,78 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { handleAssessment, handleDelete } from "../lib/http-handlers.js";
+
+process.env.ALLOW_IN_MEMORY_DEV = "true";
+delete process.env.DATABASE_URL;
+
+function createResponse() {
+  return {
+    statusCode: 200,
+    headers: {},
+    body: "",
+    setHeader(name, value) { this.headers[name.toLowerCase()] = value; },
+    end(value = "") { this.body = String(value); },
+    json() { return JSON.parse(this.body); }
+  };
+}
+function createAnswers(value = 3) {
+  return Object.fromEntries(Array.from({ length: 50 }, (_, index) => [String(index + 1), value]));
+}
+
+test("assessment endpoint calculates Big Five, persists beta payload, and issues a deletion token", async () => {
+  const req = {
+    method: "POST",
+    headers: { host: "localhost:3000", "content-type": "application/json" },
+    body: {
+      adultConfirmed: true,
+      personalityConsent: true,
+      birthChartConsent: false,
+      instrumentVersion: "IPIP-BFM-50-ID-v1",
+      answers: createAnswers(3)
+    }
+  };
+  const res = createResponse();
+  await handleAssessment(req, res);
+  assert.equal(res.statusCode, 201);
+  const result = res.json();
+  assert.equal(result.chartStatus, "not_requested");
+  assert.equal(result.personality.scores.extraversion.rawScore, 30);
+  assert.equal(typeof result.deletionToken, "string");
+  assert.ok(result.deletionToken.length >= 20);
+
+  const deleteRes = createResponse();
+  await handleDelete({
+    method: "POST",
+    headers: { host: "localhost:3000", "content-type": "application/json" },
+    body: { token: result.deletionToken }
+  }, deleteRes);
+  assert.equal(deleteRes.statusCode, 200);
+  assert.equal(deleteRes.json().deleted, true);
+});
+
+test("assessment endpoint calculates both charts only after separate chart consent", async () => {
+  const res = createResponse();
+  await handleAssessment({
+    method: "POST",
+    headers: { host: "localhost:3000", "content-type": "application/json" },
+    body: {
+      adultConfirmed: true,
+      personalityConsent: true,
+      birthChartConsent: true,
+      instrumentVersion: "IPIP-BFM-50-ID-v1",
+      answers: createAnswers(4),
+      birthData: {
+        date: "1991-10-18",
+        time: "08:30",
+        timezone: "Asia/Jakarta",
+        gender: "female",
+        timeConfidence: "exact_record"
+      }
+    }
+  }, res);
+  assert.equal(res.statusCode, 201);
+  const result = res.json();
+  assert.equal(result.chartStatus, "calculated");
+  assert.equal(result.personality.scores.extraversion.rawScore, 40);
+  assert.equal(result.timeBoundarySensitive, false);
+});
