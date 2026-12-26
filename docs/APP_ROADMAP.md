@@ -815,6 +815,7 @@ The app is designed for a zero-paid-cost MVP using open-source packages, Neon Fr
 - It includes all 50 IPIP item responses, the complete Big Five scorer output and scorer provenance, plus both structured chart outputs, chart feature schema version, engine versions, convention profiles, and time-quality metadata when chart consent is granted.
 - BaZi and Zi Wei execution status is captured independently. A failure in one engine no longer discards the other engine's successful feature output. The aggregate database chart_status remains calculated only when both chart engines succeed; otherwise a requested chart run is failed, with exact per-engine status preserved in the encrypted payload.
 - AES-256-GCM round-trip tests verify all three calculation outputs and their provenance survive encryption/decryption.
+- GitHub Actions [run **#68**](https://github.com/koenbroto25/bazi/actions/runs/52010840127) passed **29 tests, 0 failures, 0 skipped**, including independent chart-engine failure handling and encrypted payload round-trip checks.
 - Read-only Neon inspection on 27 December 2026 confirmed public.beta_submissions and its key indexes/constraints. The table contained **0 records** at inspection time, as no beta participants have submitted data.
 - The current single-table encrypted design is sufficient for MVP retention, not yet a normalized research data warehouse. Admin retrieval/decryption, controlled research export, analytics views, and role/audit controls remain unimplemented and are intentionally not exposed as public endpoints.
 
