@@ -51,7 +51,7 @@ test("local Node server serves participant app, items, privacy page and API heal
   assert.equal(items.status, 200);
   assert.equal((await items.json()).length, 50);
   assert.equal(privacy.status, 200);
-  assert.match(await privacy.text(), /Data Anda/);
+  assert.match(await privacy.text(), /Data yang diproses/);
   assert.equal(health.status, 200);
   const healthData = await health.json();
   assert.equal(healthData.status, "ok");
