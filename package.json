@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Free Big Five assessment with deterministic BaZi and Zi Wei Dou Shu chart calculation for transparent beta testing.",
   "engines": {
-    "node": ">=22.12.0"
+    "node": "22.x"
   },
   "scripts": {
     "dev": "node --env-file-if-exists=.env server.js",

@@ -820,3 +820,15 @@ The app is designed for a zero-paid-cost MVP using open-source packages, Neon Fr
 - The current single-table encrypted design is sufficient for MVP retention, not yet a normalized research data warehouse. Admin retrieval/decryption, controlled research export, analytics views, and role/audit controls remain unimplemented and are intentionally not exposed as public endpoints.
 
 See docs/DATABASE_DATA_MODEL.md for the detailed data dictionary and release boundary.
+
+
+---
+
+## 19. Vercel runtime and data-region alignment — 27 December 2026
+
+- Node runtime is pinned to Node.js 22.x in package metadata and lockfile, matching the current GitHub Actions Node 22 test environment.
+- Vercel Function region is pinned to Singapore (sin1) to align application compute with the dedicated Neon aws-ap-southeast-1 project.
+- The daily cleanup schedule remains once per day (0 17 * * * UTC), within Hobby Cron frequency limits; its actual invocation may occur within the scheduled UTC hour.
+- Privacy page markup and styles now use the new participant design system and clearly state that automated cleanup is not active before deployment.
+- A Vercel project has not yet been created or connected to Git. No deployment was triggered.
+

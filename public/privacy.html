@@ -4,53 +4,141 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>Privasi dan Penggunaan Data — Personality Lab</title>
+  <meta name="theme-color" content="#f3f5f1">
+  <meta name="description" content="Penjelasan privasi, persetujuan, retensi, keamanan, dan penghapusan data BaZi Intelligence.">
+  <title>Privasi dan Penggunaan Data — BaZi Intelligence</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/app.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
   <header class="topbar">
-    <a class="brand" href="/" aria-label="Kembali ke Personality Lab">
-      <span class="brand-mark">B</span>
-      <span><strong>PERSONALITY LAB</strong><small>BAZI INTELLIGENCE</small></span>
+    <a class="brand" href="/" aria-label="BaZi Intelligence, beranda">
+      <span class="brand-mark" aria-hidden="true"><span>B</span></span>
+      <span class="brand-copy"><strong>BAZI INTELLIGENCE</strong><small>PERSONALITY LAB</small></span>
     </a>
-    <a href="/">Kembali ke tes</a>
+    <div class="header-actions">
+      <span class="beta-tag"><span aria-hidden="true"></span>BETA · GRATIS</span>
+      <a class="header-link" href="/">Kembali ke tes</a>
+    </div>
   </header>
-  <main class="shell">
-    <section class="hero">
-      <p class="eyebrow">BETA · PRIVASI</p>
-      <h1>Data Anda,<br><em>tetap dalam kendali Anda.</em></h1>
-      <p class="hero-copy">Halaman ini menjelaskan data yang diproses oleh uji coba aplikasi, alasan pengumpulannya, masa simpan, dan cara menghapus kiriman beta.</p>
-    </section>
-    <section class="panel">
-      <div class="notice">
-        <strong>Ini uji coba aplikasi, bukan penelitian formal.</strong>
-        <p>Tujuan tahap ini adalah memeriksa alur tes, ketepatan scoring, kalkulasi engine, keamanan, dan pengalaman pengguna. Kiriman beta tidak otomatis dimasukkan ke penelitian akademik berikutnya.</p>
+
+  <main id="main" class="shell">
+    <section class="hero" aria-labelledby="privacy-title">
+      <div class="hero-main">
+        <p class="eyebrow hero-eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>PRIVACY & DATA USE</p>
+        <h1 id="privacy-title">Data yang jelas.<br><span>Persetujuan yang sadar.</span></h1>
+        <p class="hero-copy">Halaman ini menjelaskan data yang diproses selama uji coba aplikasi, tujuan penggunaannya, pengamanan, masa simpan, dan cara menghapus kiriman beta.</p>
+        <div class="hero-stats" aria-label="Ringkasan perlindungan data">
+          <div><strong>AES-256</strong><span>enkripsi payload</span></div>
+          <div><strong>30 hari</strong><span>masa retensi beta</span></div>
+          <div><strong>18+</strong><span>peserta dewasa</span></div>
+        </div>
       </div>
-      <h2>Data yang diproses</h2>
-      <ul>
-        <li><strong>Jawaban IPIP-BFM-50:</strong> untuk menghitung lima skor Big Five.</li>
-        <li><strong>Tanggal, waktu, zona waktu, dan tingkat kepastian waktu lahir:</strong> hanya jika Anda memilih persetujuan chart; digunakan untuk menghitung fitur BaZi dan Zi Wei secara terpisah di backend.</li>
-        <li><strong>Kategori jenis kelamin untuk chart:</strong> hanya untuk parameter yang diperlukan engine Zi Wei/BaZi; tidak digunakan untuk scoring kepribadian.</li>
-        <li><strong>Metadata teknis:</strong> versi instrumen, engine, profil konvensi, status pemrosesan, dan masa simpan.</li>
-      </ul>
-      <h2>Data yang tidak diminta oleh MVP</h2>
-      <p>Aplikasi ini tidak meminta nama, alamat email, nomor telepon, nomor identitas, alamat rumah, atau akun media sosial. Aplikasi tidak menggunakan analytics tracker, iklan, atau LLM pihak ketiga untuk memproses jawaban.</p>
-      <h2>Pengamanan dan masa simpan</h2>
-      <ul>
-        <li>Jawaban, skor, data kelahiran, dan fitur chart digabungkan dalam payload yang dienkripsi menggunakan AES-256-GCM sebelum disimpan.</li>
-        <li>Database menggunakan project Neon khusus BaZi. Kunci enkripsi berada di konfigurasi server, bukan di browser atau repository.</li>
-        <li>Setiap kiriman diberi waktu kedaluwarsa 30 hari setelah dibuat. Setelah aplikasi di-deploy dan CRON_SECRET dikonfigurasi, proses cleanup terjadwal berjalan harian; penghapusan aktual dapat terjadi pada jadwal harian berikutnya. Peserta dapat menghapus lebih cepat kapan saja menggunakan token penghapusan.</li>
-        <li>Data beta tidak digunakan untuk menghasilkan keputusan tentang kelayakan kerja, sekolah, kesehatan, pasangan, atau keuangan.</li>
-      </ul>
-      <h2>Penghapusan data</h2>
-      <p>Setelah selesai, aplikasi menampilkan token penghapusan sekali. Simpan token tersebut. Pada halaman hasil, tempel token dan pilih “Hapus data saya”. Hanya hash token yang disimpan di database.</p>
-      <h2>Batasan hasil</h2>
-      <p>Big Five merupakan kuesioner laporan diri, bukan diagnosis psikologis. BaZi dan Zi Wei Dou Shu adalah sistem tradisional, bukan ukuran psikologi yang telah tervalidasi. Beta ini tidak menampilkan ramalan personal atau skor kecocokan chart dengan kepribadian.</p>
-      <h2>Persetujuan dan pertanyaan</h2>
-      <p>Partisipasi sukarela. Anda dapat tidak memberikan data kelahiran dan tetap mengisi tes Big Five. Untuk pertanyaan tentang uji coba atau pemrosesan data, hubungi pengelola melalui kanal repository proyek.</p>
-      <p class="microcopy">Versi pemberitahuan: BZI-BETA-2026-12-27-v1. Ini merupakan ringkasan privasi produk beta dan perlu ditinjau oleh penanggung jawab privasi sebelum rekrutmen sukarelawan secara luas.</p>
-      <a class="button secondary" href="/">Kembali ke halaman awal</a>
+      <aside class="hero-visual" aria-label="Prinsip privasi">
+        <div class="visual-topline"><span>DATA CARE</span><span>POLICY 01</span></div>
+        <div class="visual-orbit" aria-hidden="true">
+          <div class="orbit-ring ring-one"></div>
+          <div class="orbit-ring ring-two"></div>
+          <div class="orbit-core">P<span>×</span>D</div>
+          <i class="orbit-dot dot-one"></i>
+          <i class="orbit-dot dot-two"></i>
+          <i class="orbit-dot dot-three"></i>
+          <i class="orbit-dot dot-four"></i>
+          <i class="orbit-dot dot-five"></i>
+        </div>
+        <div class="visual-caption">
+          <span>TRANSPARANSI</span>
+          <strong>Tujuan terbuka.<br>Pilihan terpisah.</strong>
+        </div>
+        <div class="visual-footnote">BZI-BETA-2026-12-27-v1</div>
+      </aside>
+    </section>
+
+    <section class="panel privacy-panel" aria-labelledby="privacy-summary">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">PEMBERITAHUAN BETA</p>
+          <h2 id="privacy-summary" tabindex="-1">Ini uji coba produk, bukan penelitian formal.</h2>
+          <p>Tujuan tahap ini adalah memeriksa alur tes, ketepatan scoring, kalkulasi engine, keamanan, dan pengalaman pengguna. Kiriman beta tidak otomatis menjadi data penelitian akademik.</p>
+        </div>
+        <span class="section-index" aria-hidden="true">01</span>
+      </div>
+
+      <div class="notice notice-info">
+        <div class="notice-icon" aria-hidden="true">i</div>
+        <div>
+          <strong>Partisipasi sukarela dan terbatas untuk usia 18 tahun ke atas</strong>
+          <p>Anda dapat mengikuti Big Five tanpa memberikan data kelahiran. Perhitungan BaZi dan Zi Wei hanya dijalankan setelah persetujuan chart yang terpisah.</p>
+        </div>
+      </div>
+
+      <div class="privacy-grid">
+        <article class="privacy-card">
+          <span class="privacy-card-index">01 / DATA</span>
+          <h2>Data yang diproses</h2>
+          <ul>
+            <li><strong>Jawaban IPIP-BFM-50:</strong> 50 jawaban untuk menghitung lima skor Big Five.</li>
+            <li><strong>Data kelahiran:</strong> tanggal, jam, zona waktu, kategori jenis kelamin yang dibutuhkan engine, dan kepastian jam lahir — hanya setelah persetujuan chart.</li>
+            <li><strong>Hasil engine:</strong> skor Big Five dan fitur terstruktur BaZi serta Zi Wei Dou Shu, berikut versi serta status perhitungannya.</li>
+            <li><strong>Metadata teknis:</strong> versi instrumen, versi persetujuan, waktu pembuatan, masa retensi, serta status pemrosesan.</li>
+          </ul>
+        </article>
+
+        <article class="privacy-card">
+          <span class="privacy-card-index">02 / MINIMIZATION</span>
+          <h2>Data yang tidak diminta</h2>
+          <p>Aplikasi tidak meminta nama, alamat email, nomor telepon, nomor identitas, alamat rumah, atau akun media sosial sebagai kolom data peserta.</p>
+          <p>Aplikasi tidak memasang analytics tracker, iklan, atau LLM pihak ketiga untuk memproses jawaban. Penyedia hosting dan database dapat memproses metadata operasional sesuai kebijakan mereka sendiri.</p>
+        </article>
+
+        <article class="privacy-card">
+          <span class="privacy-card-index">03 / SECURITY</span>
+          <h2>Pengamanan penyimpanan</h2>
+          <ul>
+            <li>Jawaban, skor, data kelahiran, dan fitur chart digabungkan dalam payload terenkripsi AES-256-GCM sebelum disimpan.</li>
+            <li>Kunci enkripsi hanya berada pada konfigurasi server; tidak dikirim ke browser dan tidak disimpan di repository.</li>
+            <li>Database menggunakan project Neon khusus BaZi. Hasil peserta tidak disediakan melalui endpoint pencarian publik.</li>
+            <li>Token penghapusan ditampilkan setelah tes; hanya hash HMAC token yang disimpan di database.</li>
+          </ul>
+        </article>
+
+        <article class="privacy-card">
+          <span class="privacy-card-index">04 / RETENTION</span>
+          <h2>Masa simpan dan penghapusan</h2>
+          <p>Setiap kiriman beta memiliki masa retensi 30 hari. Setelah deployment dan konfigurasi secret selesai, endpoint cleanup dijadwalkan berjalan sekali sehari. Pada paket Hobby, waktu pemanggilan dapat bergeser dalam jam UTC yang dijadwalkan.</p>
+          <p>Penghapusan dapat diminta lebih cepat menggunakan token pada halaman hasil. Pembersihan otomatis belum aktif sebelum aplikasi di-hosting dan jadwalnya dikonfigurasi.</p>
+        </article>
+      </div>
+
+      <div class="privacy-section">
+        <p class="eyebrow">BATASAN PENGGUNAAN</p>
+        <h2>Bukan diagnosis atau keputusan penting.</h2>
+        <p>Big Five merupakan kuesioner laporan diri, bukan diagnosis psikologis atau medis. BaZi dan Zi Wei Dou Shu adalah sistem tradisional yang belum terbukti sebagai ukuran psikologi tervalidasi. Beta ini tidak menampilkan ramalan personal atau skor kecocokan chart dengan kepribadian.</p>
+        <p>Data beta tidak digunakan untuk menentukan kelayakan kerja, pendidikan, kesehatan, hubungan, atau keputusan penting tentang seseorang.</p>
+      </div>
+
+      <div class="privacy-section">
+        <p class="eyebrow">PENGHAPUSAN & PERTANYAAN</p>
+        <h2>Kelola kiriman beta Anda.</h2>
+        <p>Token penghapusan ditampilkan satu kali setelah pengiriman. Simpan token tersebut. Pada halaman hasil, masukkan token lalu pilih “Hapus data saya”. Token tidak dapat dipulihkan bila hilang.</p>
+        <p>Untuk pertanyaan tentang uji coba atau pemrosesan data, hubungi pengelola melalui kanal repository proyek. Hak akses, koreksi, dan tata kelola dataset penelitian memerlukan proses terpisah sebelum penelitian formal diaktifkan.</p>
+      </div>
+
+      <div class="notice notice-neutral privacy-version">
+        <strong>Versi pemberitahuan: BZI-BETA-2026-12-27-v1</strong>
+        <p>Ini merupakan ringkasan privasi produk beta. Pemberitahuan harus ditinjau oleh penanggung jawab privasi sebelum perekrutan peserta secara luas.</p>
+      </div>
+      <div class="privacy-actions">
+        <a class="button secondary" href="/">Kembali ke halaman awal</a>
+        <a class="text-link" href="https://github.com/koenbroto25/bazi" target="_blank" rel="noopener noreferrer">Repositori proyek <span aria-hidden="true">↗</span></a>
+      </div>
     </section>
   </main>
+
+  <footer class="footer">
+    <div><strong>BAZI INTELLIGENCE · PERSONALITY LAB</strong><span>Beta aplikasi · Bukan layanan diagnosis atau prediksi personal.</span></div>
+    <div class="footer-links"><a href="/">Kembali ke tes</a><a href="https://github.com/koenbroto25/bazi" target="_blank" rel="noopener noreferrer">Repositori GitHub <span aria-hidden="true">↗</span></a></div>
+  </footer>
 </body>
 </html>

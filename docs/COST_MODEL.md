@@ -32,6 +32,8 @@ This is a cost-minimization plan, not a promise of unlimited capacity or permane
 
 Open-source licensing does not remove hosting, compute, data-transfer, or operational limits. Maintain the license and dependency record.
 
+The application pins Vercel Functions to Singapore (`sin1`) to keep backend execution close to the Neon database region `aws-ap-southeast-1`. Hobby permits one function region; do not add additional regions without re-checking the plan.
+
 ## 3. Neon Free allowance
 
 Official Neon plan documentation currently describes the Free plan as $0/month with the following relevant allowances:
@@ -75,7 +77,7 @@ When the allowance is exhausted, some Hobby features may be paused until the nex
 
 ### Scheduled cleanup
 
-The current repository contains a daily cleanup endpoint for expired beta records. Vercel's legacy Cron feature supports at most one run per day on Hobby; Vercel has announced Cron as a legacy feature and recommends Schedules for new scheduled work. Before deployment, verify the current scheduling product and configure the required `CRON_SECRET` environment variable.
+The current repository contains a daily cleanup endpoint for expired beta records. Vercel's legacy Cron feature supports at most one run per day on Hobby; Vercel has announced Cron as a legacy feature and recommends Schedules for new scheduled work. The current expression `0 17 * * *` is a single daily run at 17:00 UTC; Hobby timing is only guaranteed within the scheduled UTC hour, not at an exact minute. This is acceptable for 30-day beta retention, with participant-initiated deletion still available. Before deployment, verify the current scheduling product and configure the required `CRON_SECRET` environment variable.
 
 References:
 - https://vercel.com/docs/schedules/cron-jobs
@@ -116,7 +118,13 @@ Official references:
 - https://vercel.com/docs/plans/hobby
 - https://neon.com/docs/introduction/plans
 
-## 8. Explicit no-spend rule
+## 8. Vercel runtime pin and function region
+
+- The application and CI are pinned to Node.js `22.x`, avoiding an automatic jump to a newer Vercel default runtime before that runtime is validated by the project CI.
+- Vercel Functions are pinned to `sin1` (Singapore), near the dedicated Neon `aws-ap-southeast-1` project.
+- The single daily cleanup invocation remains compatible with Hobby frequency limits. It must be tested after the first controlled deployment before any participant data is accepted.
+
+## 9. Explicit no-spend rule
 
 The repository and deployment process must not initiate a paid subscription, upgrade, paid API, custom domain purchase, or usage-based service without a separate explicit approval.
 
@@ -124,4 +132,4 @@ If zero-cost operation becomes impractical, stop or reduce beta usage and presen
 
 ---
 
-**Status:** Cost model for the MVP and small beta only. Vercel Hobby eligibility is a deployment gate, not an assumption. Provider rates, limits, and terms are subject to change. Re-verify before deployment and before increasing participant volume.
+**Status:** Cost model for the MVP and small beta only. Runtime and region configuration are pinned in `package.json` and `vercel.json`. Vercel Hobby eligibility is a deployment gate, not an assumption. Provider rates, limits, and terms are subject to change. Re-verify before deployment and before increasing participant volume.
