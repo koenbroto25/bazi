@@ -84,9 +84,10 @@ The app credits the translation and links to the source. The response anchors sh
 
 Vercel deployment is intentionally deferred. The application must pass CI, local testing, engine fixtures, database migration verification, privacy checks, and volunteer-beta acceptance before the owner approves deployment.
 
-## Research documents
+## Project operating documents
 
 - [Application roadmap](docs/APP_ROADMAP.md)
+- [Zero-cost model and free-tier guardrails](docs/COST_MODEL.md)
 - [Engine decisions and calculation conventions](docs/ENGINE_SELECTION_AND_CONVENTIONS.md)
 - [Research protocol (preserved; not activated)](docs/RESEARCH_PROTOCOL_BAZI_ZIWEI_BIG_FIVE.md)
 - [BaZi and Zi Wei reference (preserved)](docs/BAZI_INTELLIGENCE_REFERENCE.md)
