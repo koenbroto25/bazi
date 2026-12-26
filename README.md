@@ -19,7 +19,7 @@ The participant interface uses a restrained contemporary editorial style: forest
 
 See [Participant UX Specification](docs/PARTICIPANT_UX_SPEC.md) for the journey, accessibility requirements and acceptance checklist.
 
-The encrypted beta submission bundle stores Big Five outputs and, when separately consented, both BaZi and Zi Wei chart features with independent engine statuses and version provenance. See [Database Data Model](docs/DATABASE_DATA_MODEL.md) for the exact payload contract and current scope.
+The encrypted beta submission bundle stores Big Five outputs and, when separately consented, both BaZi and Zi Wei chart features with independent engine statuses and version provenance. The participant API returns only the calculation results needed for that participant's current result screen; raw answers and birth details remain in the encrypted stored payload. See [Database Data Model](docs/DATABASE_DATA_MODEL.md) for the exact payload contract and current scope.
 
 ## Stack
 
@@ -79,7 +79,7 @@ The schema migration is `db/migrations/0001_initial.sql`. Do not create preview 
 - No name, email, phone number, or IP address is requested or stored as a participant field by this MVP. Hosting/database providers may process operational metadata under their own policies; no analytics tracker is installed.
 - Each submission receives a one-time deletion token.
 - Beta data is separated from formal research data and receives a 30-day expiry timestamp; automatic cleanup is activated only after deployment and CRON_SECRET setup.
-- The current implementation displays Big Five results only; participant-facing BaZi and Zi Wei result experiences remain part of application-development completion. The product will not present an unvalidated chart-to-personality match score or make claims of scientific validity.
+- Participant results display Big Five scores and, only after separate chart consent, the available structured BaZi and Zi Wei engine outputs with independent status and version provenance. The app does not present a chart-to-personality match score, psychological interpretation, fortune prediction, or claim of scientific validity.
 - Results are self-report descriptions, not clinical diagnoses.
 
 ## Modern personality scoring engine

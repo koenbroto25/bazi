@@ -13,6 +13,9 @@ test("participant questionnaire uses accessible five-item steps and a full answe
   assert.match(html, /id="question-panel"/);
   assert.match(html, /id="review-panel"/);
   assert.match(html, /id="review-sections"/);
+  assert.match(html, /id="chart-results"/);
+  assert.match(html, /id="bazi-result-content"/);
+  assert.match(html, /id="ziwei-result-content"/);
   assert.match(html, /id="overall-progress"[^>]*role="progressbar"/);
   assert.match(html, /id="answered-total"/);
   assert.match(html, /id="page-feedback"[^>]*aria-live="polite"/);
@@ -61,4 +64,20 @@ test("participant styles support mobile layout, focus visibility, and reduced mo
   assert.match(css, /:focus-visible/);
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
   assert.match(css, /\.response-option:focus-within/);
+});
+
+test("participant result view renders factual BaZi and Zi Wei engine outputs separately", async () => {
+  const [html, js, css] = await Promise.all([
+    read("../public/index.html"),
+    read("../public/assets/app.js"),
+    read("../public/assets/app.css")
+  ]);
+  assert.match(html, /Data perhitungan BaZi dan Zi Wei Dou Shu/);
+  assert.match(js, /function renderBaziFeatures\(features\)/);
+  assert.match(js, /function renderZiweiFeatures\(features\)/);
+  assert.match(js, /function renderChartResults\(chartResults\)/);
+  assert.match(js, /renderChartResults\(data\.chartResults/);
+  assert.match(css, /\.chart-palace-grid/);
+  assert.match(css, /\.chart-pillar-grid/);
+  assert.match(html, /bukan diagnosis, ramalan, tafsir psikologis/);
 });

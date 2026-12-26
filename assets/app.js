@@ -198,6 +198,251 @@ function renderReview() {
     : 'Kirim tes Big Five <span aria-hidden="true">→</span>';
 }
 
+function addChartText(parent, tag, className, value) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  element.textContent = value === null || value === undefined || value === "" ? "—" : String(value);
+  parent.append(element);
+  return element;
+}
+
+function renderFactGrid(parent, facts) {
+  const grid = document.createElement("dl");
+  grid.className = "chart-fact-grid";
+  for (const [label, value] of facts) {
+    if (value === null || value === undefined || value === "") continue;
+    const item = document.createElement("div");
+    item.className = "chart-fact";
+    addChartText(item, "dt", "", label);
+    addChartText(item, "dd", "", value);
+    grid.append(item);
+  }
+  parent.append(grid);
+}
+
+function renderCountGroup(parent, title, counts) {
+  if (!counts || typeof counts !== "object") return;
+  const entries = Object.entries(counts);
+  if (!entries.length) return;
+  const section = document.createElement("section");
+  section.className = "chart-subsection";
+  addChartText(section, "h5", "chart-subheading", title);
+  const list = document.createElement("div");
+  list.className = "chart-count-grid";
+  for (const [label, value] of entries) {
+    const item = document.createElement("div");
+    item.className = "chart-count-item";
+    addChartText(item, "span", "chart-count-label", label);
+    addChartText(item, "strong", "chart-count-value", value);
+    list.append(item);
+  }
+  section.append(list);
+  parent.append(section);
+}
+
+function renderBaziFeatures(features) {
+  const container = document.querySelector("#bazi-result-content");
+  container.replaceChildren();
+
+  const dayMaster = features.dayMaster || {};
+  const intro = document.createElement("section");
+  intro.className = "chart-subsection";
+  addChartText(intro, "h5", "chart-subheading", "Day Master");
+  renderFactGrid(intro, [
+    ["Batang", dayMaster.stem],
+    ["Elemen", dayMaster.element],
+    ["Polaritas", dayMaster.polarity]
+  ]);
+  container.append(intro);
+
+  const pillarsSection = document.createElement("section");
+  pillarsSection.className = "chart-subsection";
+  addChartText(pillarsSection, "h5", "chart-subheading", "Empat pilar");
+  const pillarGrid = document.createElement("div");
+  pillarGrid.className = "chart-pillar-grid";
+  for (const [key, label] of [["year", "Tahun"], ["month", "Bulan"], ["day", "Hari"], ["hour", "Jam"]]) {
+    const pillar = features.pillars?.[key];
+    const card = document.createElement("article");
+    card.className = "chart-pillar-card";
+    addChartText(card, "span", "chart-pillar-label", label);
+    addChartText(card, "strong", "chart-pillar-ganzhi", pillar?.ganZhi || "Tidak tersedia");
+    renderFactGrid(card, [
+      ["Batang", pillar?.stem],
+      ["Cabang", pillar?.branch],
+      ["Elemen batang", pillar?.stemElement],
+      ["Elemen cabang", pillar?.branchElement],
+      ["Ten God batang", pillar?.stemTenGod]
+    ]);
+    if (Array.isArray(pillar?.hiddenStems) && pillar.hiddenStems.length) {
+      addChartText(card, "span", "chart-pillar-label", "Hidden stems");
+      addChartText(card, "p", "chart-pillar-hidden", pillar.hiddenStems.map((item) =>
+        [item.stem, item.element, item.tenGod].filter(Boolean).join(" · ")
+      ).join(" | "));
+    }
+    pillarGrid.append(card);
+  }
+  pillarsSection.append(pillarGrid);
+  container.append(pillarsSection);
+
+  renderCountGroup(container, "Elemen terlihat", features.visibleElementCounts);
+  renderCountGroup(container, "Elemen tersembunyi", features.hiddenElementCounts);
+  renderCountGroup(container, "Sepuluh dewa (Ten Gods)", features.tenGodCounts);
+
+  if (Array.isArray(features.branchInteractions) && features.branchInteractions.length) {
+    const section = document.createElement("section");
+    section.className = "chart-subsection";
+    addChartText(section, "h5", "chart-subheading", "Interaksi cabang");
+    const list = document.createElement("ul");
+    list.className = "chart-detail-list";
+    for (const interaction of features.branchInteractions) {
+      const item = document.createElement("li");
+      const summary = [interaction.type, interaction.branches?.join(" · "), interaction.pillars?.join(" · ")]
+        .filter(Boolean).join(" — ");
+      addChartText(item, "strong", "", summary || interaction.id || "Interaksi");
+      if (interaction.transformationStatus) addChartText(item, "span", "chart-detail-meta", interaction.transformationStatus);
+      list.append(item);
+    }
+    section.append(list);
+    container.append(section);
+  }
+
+  const cycles = features.daYun?.cycles;
+  if (Array.isArray(cycles) && cycles.length) {
+    const section = document.createElement("section");
+    section.className = "chart-subsection";
+    addChartText(section, "h5", "chart-subheading", "Da Yun · Siklus sepuluh tahunan");
+    const list = document.createElement("div");
+    list.className = "chart-cycle-grid";
+    for (const cycle of cycles) {
+      const card = document.createElement("article");
+      card.className = "chart-cycle-card";
+      addChartText(card, "strong", "", cycle.ganZhi || [cycle.stem, cycle.branch].filter(Boolean).join(" "));
+      addChartText(card, "span", "chart-detail-meta",
+        [cycle.startYear !== undefined && cycle.endYear !== undefined ? cycle.startYear + "–" + cycle.endYear : null,
+          cycle.startAge !== undefined && cycle.endAge !== undefined ? "Usia " + cycle.startAge + "–" + cycle.endAge : null]
+          .filter(Boolean).join(" · "));
+      list.append(card);
+    }
+    section.append(list);
+    container.append(section);
+  }
+}
+
+function renderStarList(parent, title, stars) {
+  if (!Array.isArray(stars) || !stars.length) return;
+  const section = document.createElement("section");
+  section.className = "chart-star-group";
+  addChartText(section, "h6", "chart-star-heading", title);
+  const list = document.createElement("ul");
+  list.className = "chart-star-list";
+  for (const star of stars) {
+    const item = document.createElement("li");
+    const details = [star.type, star.brightness, star.mutagen].filter((value) =>
+      value !== null && value !== undefined && value !== ""
+    ).join(" · ");
+    addChartText(item, "strong", "", star.name || "Bintang");
+    if (details) addChartText(item, "span", "chart-detail-meta", details);
+    list.append(item);
+  }
+  section.append(list);
+  parent.append(section);
+}
+
+function renderZiweiFeatures(features) {
+  const container = document.querySelector("#ziwei-result-content");
+  container.replaceChildren();
+  const meta = document.createElement("section");
+  meta.className = "chart-subsection";
+  addChartText(meta, "h5", "chart-subheading", "Informasi dasar chart");
+  renderFactGrid(meta, [
+    ["Tanggal solar", features.solarDate],
+    ["Tanggal lunar", features.lunarDate],
+    ["Waktu indeks", features.time],
+    ["Rentang waktu", features.timeRange],
+    ["Cabang istana Ming", features.mingGongBranch],
+    ["Cabang istana Shen", features.shenGongBranch],
+    ["Bintang Ming", features.soulStar],
+    ["Bintang Shen", features.bodyStar],
+    ["Biro lima elemen", features.fiveElementsBureau]
+  ]);
+  container.append(meta);
+
+  if (Array.isArray(features.palaces) && features.palaces.length) {
+    const section = document.createElement("section");
+    section.className = "chart-subsection";
+    addChartText(section, "h5", "chart-subheading", "Dua belas istana");
+    const grid = document.createElement("div");
+    grid.className = "chart-palace-grid";
+    for (const palace of features.palaces) {
+      const card = document.createElement("article");
+      card.className = "chart-palace-card";
+      const heading = document.createElement("div");
+      heading.className = "chart-palace-heading";
+      addChartText(heading, "strong", "", palace.name || "Istana");
+      if (palace.isBodyPalace) addChartText(heading, "span", "chart-result-tag", "Istana tubuh");
+      card.append(heading);
+      renderFactGrid(card, [
+        ["Cabang bumi", palace.earthlyBranch],
+        ["Batang langit", palace.heavenlyStem],
+        ["Dekade", palace.decadal]
+      ]);
+      renderStarList(card, "Bintang utama", palace.majorStars);
+      renderStarList(card, "Bintang minor", palace.minorStars);
+      renderStarList(card, "Bintang sifat", palace.adjectiveStars);
+      grid.append(card);
+    }
+    section.append(grid);
+    container.append(section);
+  }
+
+  if (Array.isArray(features.birthTransformations) && features.birthTransformations.length) {
+    const section = document.createElement("section");
+    section.className = "chart-subsection";
+    addChartText(section, "h5", "chart-subheading", "Transformasi kelahiran");
+    const list = document.createElement("ul");
+    list.className = "chart-detail-list";
+    for (const item of features.birthTransformations) {
+      const row = document.createElement("li");
+      addChartText(row, "strong", "", [item.star, item.transformation].filter(Boolean).join(" — "));
+      addChartText(row, "span", "chart-detail-meta", [item.palace, item.starType].filter(Boolean).join(" · "));
+      list.append(row);
+    }
+    section.append(list);
+    container.append(section);
+  }
+}
+
+function renderChartResults(chartResults) {
+  const root = document.querySelector("#chart-results");
+  const baziSection = document.querySelector("#bazi-result");
+  const ziweiSection = document.querySelector("#ziwei-result");
+  const baziFeatures = chartResults?.bazi;
+  const ziweiFeatures = chartResults?.ziwei;
+
+  root.classList.toggle("hidden", !chartResults);
+  baziSection.classList.toggle("hidden", !baziFeatures);
+  ziweiSection.classList.toggle("hidden", !ziweiFeatures);
+
+  if (baziFeatures) renderBaziFeatures(baziFeatures);
+  else document.querySelector("#bazi-result-content").replaceChildren();
+  if (ziweiFeatures) renderZiweiFeatures(ziweiFeatures);
+  else document.querySelector("#ziwei-result-content").replaceChildren();
+
+  if (chartResults) {
+    const previousWarning = root.querySelector(".chart-warning");
+    if (previousWarning) previousWarning.remove();
+    const missing = [];
+    if (!baziFeatures) missing.push("BaZi");
+    if (!ziweiFeatures) missing.push("Zi Wei Dou Shu");
+    if (missing.length) {
+      const notice = document.createElement("p");
+      notice.className = "chart-warning";
+      notice.textContent = "Hasil " + missing.join(" dan ") + " tidak tersedia pada pengiriman ini; status engine ditampilkan di atas.";
+      root.append(notice);
+    }
+  }
+}
+
 function renderResults(data) {
   state.result = data;
   const container = document.querySelector("#scores-container");
@@ -231,24 +476,23 @@ function renderResults(data) {
     container.append(card);
   }
 
+  renderChartResults(data.chartResults || null);
   const chartStatus = document.querySelector("#chart-status");
   chartStatus.classList.remove("warning");
-  if (data.chartStatus === "calculated") {
+  if (data.chartStatus === "calculated" || data.chartStatus === "failed") {
+    const engineLabels = { calculated: "berhasil dihitung", failed: "gagal", not_requested: "tidak diminta" };
+    const engineStatus = data.chartEngineStatus || {};
+    const baziStatus = engineLabels[engineStatus.bazi] || "status tidak diketahui";
+    const ziweiStatus = engineLabels[engineStatus.ziwei] || "status tidak diketahui";
     chartStatus.textContent =
-      "Chart BaZi dan Zi Wei berhasil dihitung secara terpisah di backend. Detail chart tidak ditampilkan pada beta ini; tidak ada skor kecocokan chart–kepribadian yang dibuat.";
+      "Status chart: BaZi " + baziStatus + "; Zi Wei Dou Shu " + ziweiStatus +
+      ". Data chart yang tersedia ditampilkan sebagai keluaran teknis engine, bukan tafsir psikologis atau ramalan.";
+    if (data.chartStatus === "failed") chartStatus.classList.add("warning");
     if (data.timeBoundarySensitive) {
       chartStatus.classList.add("warning");
       chartStatus.textContent +=
-        " Catatan: jam lahir berada dekat batas shichen sehingga hasil chart sensitif terhadap ketepatan menit kelahiran.";
+        " Jam lahir berada dekat batas shichen; hasil sensitif terhadap ketepatan menit.";
     }
-  } else if (data.chartStatus === "failed") {
-    chartStatus.classList.add("warning");
-    const engineLabels = { calculated: "berhasil", failed: "gagal", not_requested: "tidak diminta" };
-    const engineStatus = data.chartEngineStatus || {};
-    const baziStatus = engineLabels[engineStatus.bazi] || "tidak diketahui";
-    const ziweiStatus = engineLabels[engineStatus.ziwei] || "tidak diketahui";
-    chartStatus.textContent =
-      "Skor Big Five berhasil dihitung. Status chart: BaZi " + baziStatus + "; Zi Wei Dou Shu " + ziweiStatus + ". Hasil dari engine yang berhasil tetap disimpan secara terenkripsi.";
   } else {
     chartStatus.textContent =
       "Anda memilih tes Big Five saja. Data kelahiran tidak dikirim dan chart tradisional tidak dihitung.";
@@ -298,7 +542,8 @@ async function submitAssessment(birthData) {
     });
     const data = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(data.error || "Permintaan belum dapat diproses. Silakan coba kembali.");
-    if (!data.personality || !data.personality.scores || !data.deletionToken) {
+    if (!data.personality || !data.personality.scores || !data.deletionToken ||
+        (data.chartStatus !== "not_requested" && !data.chartResults)) {
       throw new Error("Respons hasil belum lengkap. Silakan coba kembali.");
     }
     renderResults(data);

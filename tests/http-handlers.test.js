@@ -36,6 +36,7 @@ test("assessment endpoint calculates Big Five, persists beta payload, and issues
   assert.equal(res.statusCode, 201);
   const result = res.json();
   assert.equal(result.chartStatus, "not_requested");
+  assert.equal(result.chartResults, null);
   assert.equal(result.personality.scores.extraversion.rawScore, 30);
   assert.equal(typeof result.deletionToken, "string");
   assert.ok(result.deletionToken.length >= 20);
@@ -75,6 +76,12 @@ test("assessment endpoint calculates both charts only after separate chart conse
   assert.equal(result.chartStatus, "calculated");
   assert.equal(result.personality.scores.extraversion.rawScore, 30);
   assert.equal(result.timeBoundarySensitive, false);
+  assert.equal(result.chartResults.featureSchemaVersion, "CHART_FEATURES_V1");
+  assert.ok(result.chartResults.bazi.pillars.year.ganZhi);
+  assert.equal(result.chartResults.ziwei.palaces.length, 12);
+  assert.deepEqual(result.chartResults.engineStatus, { bazi: "calculated", ziwei: "calculated" });
+  assert.equal("birthData" in result, false);
+  assert.equal("answers" in result, false);
 });
 
 

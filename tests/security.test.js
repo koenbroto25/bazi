@@ -16,3 +16,15 @@ test("deletion tokens are unique and represented only by a digest in storage", (
   assert.equal(hashDeletionToken(one).length, 64);
   assert.notEqual(hashDeletionToken(one), one);
 });
+
+
+test("encryption key rejects malformed hex instead of silently truncating it", () => {
+  const previous = process.env.DATA_ENCRYPTION_KEY_HEX;
+  process.env.DATA_ENCRYPTION_KEY_HEX = "g".repeat(64);
+  try {
+    assert.throws(() => encryptJson({ test: true }), /exactly 64 hexadecimal characters/);
+  } finally {
+    if (previous === undefined) delete process.env.DATA_ENCRYPTION_KEY_HEX;
+    else process.env.DATA_ENCRYPTION_KEY_HEX = previous;
+  }
+});

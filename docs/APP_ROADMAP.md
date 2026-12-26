@@ -952,7 +952,7 @@ GitHub Pages can serve static assets but cannot execute the existing Node API ha
 - Current base commit before this documentation update: f03a4ec1b50fcdad46b63c801de84eba55a8c47e.
 - Latest verified GitHub Actions run before this update: run #72, success, 31 tests passed, 0 failed, 0 skipped.
 - Dedicated Neon project schema and indexes were previously inspected read-only; the current table row count was 0 at the latest inspection.
-- Chart outputs are calculated and encrypted in the backend, but only Big Five scores are currently shown in the participant result view.
+- At this baseline, chart outputs were calculated and encrypted but only Big Five scores were shown. Section 22 records the implementation that closes this participant-result gap and its verification gates.
 - No RQ1–RQ6 statistical analysis module, coded research dataset builder, formal research report, or research feature-freeze workflow is implemented.
 - Local npm run db:verify, full local end-to-end test against Neon, manual browser/device QA, and independent scientific/ethics review remain open.
 - No production deployment or formal participant recruitment has been performed or authorized.
@@ -1046,3 +1046,86 @@ The following remain blockers where they are necessary for the actual applicatio
 ### 21.5 Decision authority
 
 The product owner alone decides when Phase A is complete and whether the application is suitable as research material. That decision does not itself approve the research protocol or replace expert, institutional, legal, privacy, or ethics requirements for the later study.
+
+
+---
+
+## 22. Application marathon status and blocker map — 27 December 2026
+
+**Purpose:** turn the application-first decision into an executable parallel delivery plan. This section records implementation facts separately from runtime/owner gates. It does not activate research workstreams.
+
+### 22.1 Latest repository verification
+
+- Repository: `koenbroto25/bazi`; canonical branch: `main` only.
+- Baseline before this implementation batch: `6f18f73fed87425f6380922f9af24a2cea6209dc`.
+- Latest CI before this batch: run **#87**, commit `6f18f73`, status **success**. This verifies the previous suite only, not the changes in this section.
+- The current automated workflow is Node.js 22 `npm ci` + `npm test`, script syntax validation, secret-file guard, and required-file checks. It does not run a real browser, live Neon writes, assistive-technology checks, mobile-device QA, or volunteer sessions.
+- The repository does not contain a completed backend deployment. GitHub Pages cannot host the API, chart engines, Neon connection, or server-only encryption keys.
+- No Neon Production change, hosting change, Pages publication, or deployment is authorized by this work.
+
+### 22.2 Code gaps addressed by this marathon batch
+
+| ID | Finding at baseline | Implementation in this batch | Verification still required |
+|---|---|---|---|
+| APP-BLK-01 | Chart engines calculated and encrypted BaZi/Zi Wei features, but the assessment response exposed only engine status. | Assessment response now includes participant-facing structured chart results when chart consent is present; raw answer and birth-data objects are not echoed. | CI and full synthetic end-to-end run. |
+| APP-BLK-02 | Result UI explicitly said chart detail was not displayed. | Separate BaZi and Zi Wei result sections render available engine outputs, including independent partial success; no personality mapping, fortune narrative, or predictive claim is added. | Browser layout and assistive-technology QA. |
+| APP-BLK-03 | Assessment handler classified every exception as HTTP 400, which could make storage/configuration incidents appear to be participant input errors. | Validation failures are separated from calculation, encryption, and persistence failures; infrastructure failures return service errors with non-sensitive messages. Delete failures are also classified separately. | Fault-injection / hosted-runtime verification. |
+| APP-BLK-04 | Hex decoding could accept a malformed key if Buffer silently ignored invalid characters while leaving the decoded byte length apparently valid. | Encryption-key configuration now requires an exact hexadecimal string of the expected length. | CI and protected-environment configuration check. |
+| APP-BLK-05 | Compatibility copies of root HTML/CSS/JS must remain byte-for-byte aligned with public assets. | Both copies are updated in the same change and covered by the existing synchronization test. | CI. |
+
+### 22.3 Remaining blocker register
+
+| Priority | Blocker | Why it remains open | Exit evidence / owner |
+|---|---|---|---|
+| **P0** | Local full-runtime verification on the development laptop | Repository CI cannot prove the exact laptop Node installation, browser, local environment variables, or real API path. | Run Node 22, `npm ci`, `npm test`, start server, complete synthetic Big Five-only and chart-consented journeys, check health, deletion, and recovery. |
+| **P0** | Private Neon `main` verification | The real connection string and secrets are intentionally not in GitHub or this session. | On the owner's laptop, set private `.env`, run `npm run db:verify` (read-only), then a controlled synthetic persistence/deletion test only after the operator has checked the target project. |
+| **P0** | Full browser acceptance | Current CI uses Node tests and server smoke tests; it does not assert actual interaction in Chromium/Firefox/Safari. | Desktop and mobile-width walkthrough of consent, 50 answers, review/edit, birth data, result rendering, copy token, delete, restart, errors and keyboard navigation. |
+| **P1** | Accessibility review with assistive technology | Static assertions do not prove screen-reader announcements, focus order, zoom behavior, or real-device touch usability. | Keyboard-only and screen-reader walkthrough; record findings and regression tests. |
+| **P1** | Operational security and privacy hardening | Protected backend is not selected; production HTTPS, server-only secret injection, platform request limits/rate limiting, security headers/CSP, incident handling and secret rotation need a concrete host/runtime review. | Approved host architecture and documented security checklist before any public exposure. |
+| **P1** | Retention scheduler activation | Expiry timestamps and a protected cleanup handler exist; automatic cleanup is not operational until a supported scheduler and `CRON_SECRET` are configured. | Verify scheduled invocation, authorization failure, successful cleanup and deletion idempotency in the approved backend. |
+| **P1** | Minimal operational/admin capability | There is no authenticated admin workspace for safe operational status/data-quality monitoring. Public decryption or unrestricted record search must not be added as a workaround. | Define least-privilege admin scope and authentication before implementing protected views; no participant payload exposure by default. |
+| **P1** | Backend hosting decision | GitHub Pages serves static files only and cannot run the current backend or hold privileged secrets. | Owner selects and approves a compliant protected Node runtime; confirm cost, region, secret management, logs, backups and scheduler. |
+| **P1** | Controlled adult product-volunteer sessions | They must happen only after P0 safety/runtime gates; multiple feedback rounds cannot be fabricated by CI. | Adult volunteers (18+) use the controlled build; collect product usability/reliability feedback only, not research observations; fix and re-test findings. |
+| **P1** | Product-owner final acceptance | It must follow implementation, runtime proof, adult product testing, and feedback-driven improvements. | Explicit owner decision recorded after evidence pack is complete. |
+
+### 22.4 Parallel marathon execution design
+
+Parallelize independent engineering work, but preserve gate dependencies:
+
+| Lane | Workstream | Can run in parallel with | Depends on / exit |
+|---|---|---|---|
+| M0 | Contract, security and API hardening | M1, M2 | Stable API error contract, secret validation, request-origin and storage behavior tests. |
+| M1 | Participant result UX | M0, M2 | Big Five, BaZi and Zi Wei results render independently; partial engine failure remains understandable; responsive and accessible implementation. |
+| M2 | Persistence, deletion and retention | M0, M1 | Local Neon read-only verification first, then synthetic persist/delete/expiry tests; no live production mutations without explicit permission. |
+| M3 | Integrated end-to-end and browser QA | — | Starts after M0–M2 are merged to `main`; run full flows with synthetic data, then manual desktop/mobile/accessibility checks. |
+| M4 | Hosting and operational readiness | M0–M3 | Requires owner-approved backend selection; Pages-only publishing is not a substitute for the protected API. No deployment before approval. |
+| M5 | Adult product-volunteer rounds and fix marathon | M3, M4 readiness | Only after release-safety review and an approved controlled test environment; feedback → triage → implementation → regression, repeated for multiple rounds. |
+| M6 | Release evidence and owner acceptance | M5 | Package CI, runtime, database, security, accessibility, issue resolution and feedback evidence; owner decides finality. |
+| R0–R8 | Later research preparation/execution | After M6 only | Remain deferred and must not block M0–M6. |
+
+### 22.5 Single-session completion boundary
+
+One engineering session can complete repository implementation, tests, CI fixes, blocker mapping, and the runbook. It cannot honestly complete work that requires the owner's private laptop environment, a private database connection, physical/browser/assistive-technology checks, external adult volunteers, multiple feedback cycles, a hosting-provider decision, or explicit owner acceptance. Those are real release gates, not paperwork. Do not mark them complete without their evidence.
+
+### 22.6 Laptop verification runbook
+
+Use the canonical `main` checkout on the owner's Windows laptop. Do not create another branch and do not put secrets in Git.
+
+```powershell
+node --version
+npm ci
+npm test
+npm run dev
+```
+
+In a second terminal, verify the local service and static assets:
+
+```powershell
+Invoke-RestMethod http://127.0.0.1:3000/api/health
+Invoke-WebRequest http://127.0.0.1:3000/
+Invoke-WebRequest http://127.0.0.1:3000/privacy.html
+```
+
+For persistent verification, place the dedicated Neon `main` connection string and newly generated encryption/HMAC secrets in the private local `.env`, never in chat or Git. First run `npm run db:verify`; then perform only controlled synthetic submission, result display, deletion-token deletion, and expiry-cleanup tests. Confirm the database target before any write. Do not use real volunteer data at this stage.
+
+**Current decision:** continue the application marathon on `main`; all R0–R8 research tasks remain deferred. Do not deploy, publish, invite volunteers, or change Neon Production until the applicable safety gates and explicit approvals are satisfied.
