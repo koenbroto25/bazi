@@ -62,7 +62,7 @@ a { color: var(--accent); text-underline-offset: 3px; }
 .progress-bar { height: 100%; width: 0; background: var(--accent); border-radius: 10px; transition: width .2s ease; }
 .question-list { display: grid; gap: 11px; }
 .question-card { padding: 16px 17px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
-.question-card h3 { margin: 0 0 14px; font-size: 14px; font-weight: 620; }
+.question-card legend { display: block; width: 100%; margin: 0 0 14px; padding: 0; font-size: 14px; font-weight: 620; }
 .question-options { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 7px; }
 .option { position: relative; display: flex; justify-content: center; align-items: center; min-height: 41px; border: 1px solid #e7e8e1; border-radius: 9px; color: #647068; font-size: 11px; text-align: center; cursor: pointer; }
 .option input { position: absolute; opacity: 0; }
