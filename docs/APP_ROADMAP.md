@@ -743,15 +743,15 @@ The first engineering sequence should be:
 - Complete manual browser checks on desktop and mobile.
 - Complete accessibility, security, privacy, and operational review.
 - Check retention/cleanup scheduling and protected environment variables before any deployment.
-- Confirm deployment is personal/non-commercial before using Vercel Hobby; the Hobby terms do not allow commercial use.
+- Select and review a protected backend provider; GitHub Pages alone cannot host the current Node API or protect database/encryption secrets.
 - Fix any defects found and obtain product-owner acceptance.
 
-**Next active task:** application hardening and release-candidate QA (APP-06/APP-08), then a small, adults-only usability beta (APP-07). Do not begin formal research recruitment.
+**Next active task:** complete R0 protocol traceability and resolve the data/feature/convention decisions that block R1–R4. Continue synthetic-only implementation and QA. Do not begin formal research recruitment or use real participant data.
 
-**Current project phase:** application implementation and hardening. Formal research remains deferred.
+**Current project phase:** research-protocol-aligned platform specification and engineering preparation. Formal research remains inactive pending PI, expert, ethics, and privacy gates.
 
 
-## 16. Current implementation status (27 December 2026)
+## 16. Implementation status snapshot before research-platform alignment (27 December 2026)
 
 The following items have been implemented on branch `main`. Status means code/schema has been committed; it does not mean production or volunteer-beta acceptance has been granted.
 
@@ -826,7 +826,7 @@ The GitHub Pages preference applies only to static frontend hosting. The complet
 - Run `npm run db:verify` locally with the private Neon connection string; CI syntax validation is not a substitute for this live database check.
 - Complete privacy/security review, confirm hosting eligibility and environment configuration, and obtain explicit product-owner approval.
 
-**Deployment remains deferred.** No Vercel deployment or real-participant recruitment is authorized by this UX implementation.
+**Deployment remains deferred.** No GitHub Pages publication, protected-backend deployment, or real-participant recruitment is authorized by this UX implementation.
 
 ---
 
