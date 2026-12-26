@@ -7,11 +7,11 @@ A lightweight, zero-paid-API web application for an adult volunteer beta:
 - Encrypted, pseudonymous storage in a dedicated Neon PostgreSQL project.
 - No LLM, paid AI API, hosted astrology API, analytics tracker, or third-party user login.
 
-This beta is application usability/technical testing only. It is **not** a formal research study and does not establish whether BaZi or Zi Wei Dou Shu can predict personality. Beta records receive a 30-day expiry timestamp. After deployment, a daily cleanup job removes expired records when CRON_SECRET is configured; participants can also delete records earlier with their one-time token. Do not treat beta submissions as a later confirmatory research dataset.
+This beta is application usability/technical testing only. It is **not** a formal research study and does not establish whether BaZi or Zi Wei Dou Shu can predict personality. Beta records receive a 30-day expiry timestamp. After deployment, a daily cleanup job removes expired records when CRON_SECRET is configured; participants can also delete records earlier with their one-time token. Product-volunteer submissions and feedback are for usability/technical improvement only; do not treat them as a later confirmatory research dataset.
 
 ## Status
 
-The participant UX iteration now includes five-item questionnaire pages, live answered-count progress, missing-answer guidance, a complete review step with section-level editing, an optional birth-data branch, and clearer result/deletion controls. Automated checks cover the new flow and synchronized static assets. Do not publish to GitHub Pages or invite participants until the static-only versus protected-backend architecture, local Neon verification, browser/device QA, privacy/security checks, research governance, and product-owner acceptance gates are complete.
+The current project phase is application development, not research execution. Application finalization requires all agreed Big Five, BaZi, and Zi Wei participant flows to run end to end; local database/runtime verification; browser, mobile, accessibility, security and privacy QA; usability testing with adult product volunteers; feedback-driven fixes; regression testing; and explicit product-owner acceptance. Research hypotheses, statistical thresholds, power analysis, feature-admission rules, preregistration, and formal research governance are later-phase work and must not block application completion. Do not publish or invite product volunteers until the application is safe and ready for controlled usability testing.
 
 ## Participant experience
 
@@ -79,7 +79,7 @@ The schema migration is `db/migrations/0001_initial.sql`. Do not create preview 
 - No name, email, phone number, or IP address is requested or stored as a participant field by this MVP. Hosting/database providers may process operational metadata under their own policies; no analytics tracker is installed.
 - Each submission receives a one-time deletion token.
 - Beta data is separated from formal research data and receives a 30-day expiry timestamp; automatic cleanup is activated only after deployment and CRON_SECRET setup.
-- The application displays Big Five results only; it does not display a fortune reading or chart-to-personality match score.
+- The current implementation displays Big Five results only; participant-facing BaZi and Zi Wei result experiences remain part of application-development completion. The product will not present an unvalidated chart-to-personality match score or make claims of scientific validity.
 - Results are self-report descriptions, not clinical diagnoses.
 
 ## Modern personality scoring engine
