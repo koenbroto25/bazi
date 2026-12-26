@@ -22,6 +22,9 @@ jobs:
           node-version: 22
       - name: Install pinned application dependencies
         run: npm install --no-audit --no-fund
+      - name: Emit generated npm lockfile for repository pinning
+        run: |
+          node -e "const fs=require('fs'); const lock=fs.readFileSync('package-lock.json'); console.log('LOCKFILE_BASE64='+lock.toString('base64'))"
       - name: Run unit and engine fixture tests
         run: npm test
         env:
