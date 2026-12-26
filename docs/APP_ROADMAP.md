@@ -825,6 +825,13 @@ See docs/DATABASE_DATA_MODEL.md for the detailed data dictionary and release bou
 ---
 
 ## 19. Vercel runtime and data-region alignment — 27 December 2026
+### Verification update
+
+- GitHub Actions [run **#71**](https://github.com/koenbroto25/bazi/actions/runs/52011581606) passed **31 tests, 0 failures, 0 skipped** after the privacy-page smoke-test assertion was aligned with the revised copy.
+- The Vercel account currently exposes one Hobby team. No project linked to koenbroto25/bazi and no deployment exists yet.
+- The repository is prepared for Node.js 22.x and Singapore Functions region, but the Vercel project and environment variables have deliberately not been created because local/browser acceptance and the owner’s final deployment approval remain open.
+- The actual Neon main schema and table were verified read-only; current participant-row count remains zero. Running npm run db:verify through the local application runtime with the private DATABASE_URL is still outstanding.
+
 
 - Node runtime is pinned to Node.js 22.x in package metadata and lockfile, matching the current GitHub Actions Node 22 test environment.
 - Vercel Function region is pinned to Singapore (sin1) to align application compute with the dedicated Neon aws-ap-southeast-1 project.
