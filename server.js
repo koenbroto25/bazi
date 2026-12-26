@@ -9,12 +9,12 @@ import {
 
 const port = Number(process.env.PORT || 3000);
 const assets = new Map([
-  ["/", ["./index.html", "text/html; charset=utf-8"]],
+  ["/", ["./public/index.html", "text/html; charset=utf-8"]],
   ["/index.html", ["./index.html", "text/html; charset=utf-8"]],
-  ["/assets/app.css", ["./assets/app.css", "text/css; charset=utf-8"]],
-  ["/assets/app.js", ["./assets/app.js", "text/javascript; charset=utf-8"]],
-  ["/public/items.json", ["./public/items.json", "application/json; charset=utf-8"]],
-  ["/public/favicon.svg", ["./public/favicon.svg", "image/svg+xml"]]
+  ["/assets/app.css", ["./public/assets/app.css", "text/css; charset=utf-8"]],
+  ["/assets/app.js", ["./public/assets/app.js", "text/javascript; charset=utf-8"]],
+  ["/items.json", ["./public/items.json", "application/json; charset=utf-8"]],
+  ["/favicon.svg", ["./public/favicon.svg", "image/svg+xml"]]
 ]);
 
 async function readJsonBody(req, res) {
