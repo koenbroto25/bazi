@@ -1169,3 +1169,14 @@ Cross-checking Sections 3–4 against the current implementation found these ite
 | **P1** | Abuse protection and operational recovery | App-level rate limiting, protected admin recovery, scheduled backups and restore/incident runbooks are not verified. | Implement and test rate limits, backup/restore, secret rotation and incident response in the approved runtime. |
 
 The city/area input closes only the missing data-collection field. It must not be described as automatic geospatial normalization. Resume, self-service rights requests, admin/audit, duplicate controls and operations remain explicit application-completion work; they are not research gates.
+
+
+### 22.11 Latest verified application batch and consent alignment
+
+- Birth-location capture is implemented for chart-consented submissions. It is normalized for whitespace, validated to 2–120 characters, kept in the encrypted payload and excluded from the participant API response. It is not geocoded.
+- The participant consent wording now explicitly names date, time, city/area and country, selected timezone, engine-required category and birth-time confidence. The consent contract version is advanced to `BZI-BETA-2026-12-27-v2` so the accepted terms are traceable.
+- CI run **#92** failed because older synthetic fixtures had not yet been updated for the new required location field; this was corrected in the subsequent batch.
+- CI run **#93** failed because the new location-validation test contained an incorrectly escaped regex assertion; that assertion was corrected in commit `931d209`.
+- CI run **#94** for `931d209` passed: **36/36 tests, 0 failed, 0 skipped**. This includes all birth-location, API, HTTP, chart-engine, deletion and CI guard tests through that commit.
+- The consent-version/text alignment in this section is the next commit and must receive its own CI result before it is marked verified.
+

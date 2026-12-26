@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { getIztroTimeIndex, getBoundaryWarning, validateAssessmentBody } from "../lib/validation.js";
+import { CONSENT_VERSION, getIztroTimeIndex, getBoundaryWarning, validateAssessmentBody } from "../lib/validation.js";
 
 test("maps local clock time to Iztro timeIndex", () => {
   assert.equal(getIztroTimeIndex("00:30"), 0);
@@ -28,6 +28,8 @@ test("validates a psychology-only beta submission without birth data", () => {
     answers,
     birthChartConsent: false
   }, new Date("2026-12-27T00:00:00Z"));
+  assert.equal(result.consentVersion, CONSENT_VERSION);
+  assert.equal(CONSENT_VERSION, "BZI-BETA-2026-12-27-v2");
   assert.equal(result.birthData, null);
   assert.equal(result.birthChartConsent, false);
 });

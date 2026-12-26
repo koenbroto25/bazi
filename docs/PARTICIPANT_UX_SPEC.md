@@ -1,7 +1,7 @@
 # Participant UX Specification — BaZi Intelligence
 
 **Document ID:** BZI-PARTICIPANT-UX-001  
-**Version:** 1.0  
+**Version:** 1.1  
 **Date:** 27 December 2026  
 **Repository:** https://github.com/koenbroto25/bazi  
 **Canonical branch:** main
@@ -20,7 +20,7 @@ The design should feel current without imitating a social-media interface or tur
 4. **Validation:** a participant cannot advance from a page with unanswered items. The first missing response receives focus and a concise message explains what remains.
 5. **Review:** the participant can inspect every selected answer grouped by section and return directly to any section to make edits. No submission occurs before the explicit send action.
 6. **Optional birth data:** shown only after chart consent. The form retains a city/area and country, the explicitly selected timezone, and time-confidence metadata. Location is stored as encrypted context; the current calculation convention uses civil time and the selected timezone, without geocoding or true-solar-time correction. Participants who cannot provide a credible birth time can return and continue without chart processing.
-7. **Processing and results:** the interface distinguishes successful Big Five scoring from each optional chart-engine status. When chart consent is given, the participant receives the available structured BaZi fields (four pillars, Day Master, element/Ten Gods counts and Da Yun metadata) and Zi Wei fields (basic chart metadata, twelve palaces, stars and birth transformations). These are engine outputs, not personalized fortune narratives, psychological explanations, or chart-to-personality match scores. The result also makes the feature schema, engine versions, convention profiles and time-boundary quality metadata inspectable.
+7. **Processing and results:** the interface distinguishes successful Big Five scoring from each optional chart-engine status. When chart consent is given, the participant receives the available structured BaZi fields (four pillars, Day Master, element/Ten Gods counts and Da Yun metadata) and Zi Wei fields (basic chart metadata, twelve palaces, stars and birth transformations). These are engine outputs, not personalized fortune narratives, psychological explanations, or chart-to-personality match scores. The result also makes the feature schema, engine versions, convention profiles and time-boundary quality metadata inspectable. The chart consent names the birth fields collected and explains the 30-day encrypted retention and manual timezone limitation.
 8. **Privacy controls:** the deletion token is presented after submission with a copy action and a separate delete workflow.
 
 ## 3. Interaction and privacy decisions
