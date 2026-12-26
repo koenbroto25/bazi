@@ -42,6 +42,7 @@ test("requires adult, valid timezone and a declared gender only for chart consen
     birthChartConsent: true,
     birthData: {
       date: "1990-01-01",
+      location: "Bandung, Indonesia",
       time: "08:30",
       timezone: "Asia/Jakarta",
       gender: "female",
@@ -49,6 +50,8 @@ test("requires adult, valid timezone and a declared gender only for chart consen
     }
   };
   assert.equal(validateAssessmentBody(base, new Date("2026-12-27T00:00:00Z")).birthData.date, "1990-01-01");
+  assert.equal(validateAssessmentBody({ ...base, birthData: { ...base.birthData, location: "  Bandung   ,  Indonesia  " } }, new Date("2026-12-27T00:00:00Z")).birthData.location, "Bandung, Indonesia");
+  assert.throws(() => validateAssessmentBody({ ...base, birthData: { ...base.birthData, location: " " } }, new Date("2026-12-27T00:00:00Z")), /Kota\\/lokasi/);
   assert.throws(() => validateAssessmentBody({ ...base, birthData: { ...base.birthData, timezone: "Europe/London" } }, new Date("2026-12-27T00:00:00Z")), /Zona waktu/);
   assert.throws(() => validateAssessmentBody({ ...base, birthData: { ...base.birthData, date: "2012-01-01" } }, new Date("2026-12-27T00:00:00Z")), /18 tahun/);
 });

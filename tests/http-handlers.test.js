@@ -64,6 +64,7 @@ test("assessment endpoint calculates both charts only after separate chart conse
       answers: createAnswers(4),
       birthData: {
         date: "1991-10-18",
+        location: "Bandung, Indonesia",
         time: "08:30",
         timezone: "Asia/Jakarta",
         gender: "female",
@@ -98,6 +99,7 @@ test("assessment response exposes separate status for both chart engines", async
       answers: createAnswers(3),
       birthData: {
         date: "1991-10-18",
+        location: "Bandung, Indonesia",
         time: "08:30",
         timezone: "Asia/Jakarta",
         gender: "female",

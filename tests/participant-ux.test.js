@@ -13,6 +13,7 @@ test("participant questionnaire uses accessible five-item steps and a full answe
   assert.match(html, /id="question-panel"/);
   assert.match(html, /id="review-panel"/);
   assert.match(html, /id="review-sections"/);
+  assert.match(html, /id="birth-location"/);
   assert.match(html, /id="chart-results"/);
   assert.match(html, /id="bazi-result-content"/);
   assert.match(html, /id="ziwei-result-content"/);

@@ -1153,3 +1153,19 @@ For persistent verification, place the dedicated Neon `main` connection string a
 - Not verified yet: private Neon connection and real persistence; local laptop runtime; visual browser/device behavior; assistive technology; production hosting/security operations; retention scheduling; adult product-volunteer feedback rounds; owner acceptance.
 - The next active work is the P0 laptop + Neon + browser verification lane. Do not start volunteer product sessions until release-safety checks pass. Do not deploy or change Neon Production without explicit approval.
 - Research R0–R8 remain deferred until the owner explicitly accepts the finished application as suitable research material.
+
+
+### 22.10 Additional MVP-scope blockers confirmed by roadmap cross-check
+
+Cross-checking Sections 3–4 against the current implementation found these items beyond the already listed database, browser and hosting gates:
+
+| Priority | Requirement still open | Current state | Completion evidence |
+|---|---|---|---|
+| **P1** | Safe questionnaire resume | Answers remain in page memory and are intentionally not written to localStorage/sessionStorage. A reload loses progress. | Choose a privacy-safe draft design (server-side encrypted draft, explicit short TTL, consent and deletion semantics) and test reload/recovery. Do not store clear responses in browser storage as a shortcut. |
+| **P1** | Birth-location/time-zone normalization | City/area and country are now captured and encrypted as context. The participant still selects WIB/WITA/WIT manually; no place geocoding or automatic time-zone consistency check exists. | Implement an approved local mapping/source or reviewed lookup flow, with clear handling for historical time-zone boundaries. Current chart convention continues to use the manually selected civil time zone and no true-solar-time correction. |
+| **P1** | Participant access/export/correction/withdrawal handling | The participant can delete using a one-time token. There is no access/export/download, correction request or documented support/withdrawal channel. | Add a documented, privacy-safe request route or self-service export/correction flow with identity-minimizing verification and audit trail. |
+| **P1** | Minimal admin workspace and audit logs | No authenticated admin interface, least-privilege role model, audit event store or operational data-quality view is implemented. | Select backend and admin authentication/session model; add access controls, audit events and aggregate-first health/data-quality view. Do not expose decrypted participant payloads by default. |
+| **P1** | Duplicate submission and support workflow | No reliable duplicate-submission controls or participant support/issue-reporting channel is evidenced in the current product. | Define privacy-minimizing duplicate controls and a support route that does not request full response or birth-data copies. |
+| **P1** | Abuse protection and operational recovery | App-level rate limiting, protected admin recovery, scheduled backups and restore/incident runbooks are not verified. | Implement and test rate limits, backup/restore, secret rotation and incident response in the approved runtime. |
+
+The city/area input closes only the missing data-collection field. It must not be described as automatic geospatial normalization. Resume, self-service rights requests, admin/audit, duplicate controls and operations remain explicit application-completion work; they are not research gates.

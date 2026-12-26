@@ -19,7 +19,7 @@ The design should feel current without imitating a social-media interface or tur
 3. **Questionnaire:** five items per page, ten pages total. Each item uses a five-point native radio group styled as large touch targets. The page displays the current section, question range, total answered count, progress bar, and scale anchors.
 4. **Validation:** a participant cannot advance from a page with unanswered items. The first missing response receives focus and a concise message explains what remains.
 5. **Review:** the participant can inspect every selected answer grouped by section and return directly to any section to make edits. No submission occurs before the explicit send action.
-6. **Optional birth data:** shown only after chart consent. The form retains the selected timezone and time-confidence fields required by the current calculation profile. Participants who cannot provide a credible birth time can return and continue without chart processing.
+6. **Optional birth data:** shown only after chart consent. The form retains a city/area and country, the explicitly selected timezone, and time-confidence metadata. Location is stored as encrypted context; the current calculation convention uses civil time and the selected timezone, without geocoding or true-solar-time correction. Participants who cannot provide a credible birth time can return and continue without chart processing.
 7. **Processing and results:** the interface distinguishes successful Big Five scoring from each optional chart-engine status. When chart consent is given, the participant receives the available structured BaZi fields (four pillars, Day Master, element/Ten Gods counts and Da Yun metadata) and Zi Wei fields (basic chart metadata, twelve palaces, stars and birth transformations). These are engine outputs, not personalized fortune narratives, psychological explanations, or chart-to-personality match scores. The result also makes the feature schema, engine versions, convention profiles and time-boundary quality metadata inspectable.
 8. **Privacy controls:** the deletion token is presented after submission with a copy action and a separate delete workflow.
 
@@ -50,7 +50,8 @@ The design should feel current without imitating a social-media interface or tur
 - [ ] Unanswered items block advancement and are focused for correction.
 - [ ] Review displays the selected response for all 50 items and provides section-level editing.
 - [ ] Big Five-only completion never sends birth data.
-- [ ] Birth-chart data is collected only after optional chart consent and server validation remains in force.
+- [ ] Birth-chart data, including city/area (not a street address), is collected only after optional chart consent and server validation remains in force.
+- [ ] Location remains inside the encrypted payload and is not echoed in the participant API response.
 - [ ] API failures preserve in-memory answers and show a recoverable message.
 - [ ] API validation errors are distinguished from server, encryption, and persistence failures; infrastructure failures are not misreported as participant input errors.
 - [ ] Big Five results display five dimension scores with non-diagnostic explanations.

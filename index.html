@@ -235,6 +235,11 @@
             <span>Jam lahir</span>
             <input id="birth-time" type="time" required>
           </label>
+          <label class="field field-full">
+            <span>Kota/kabupaten dan negara kelahiran</span>
+            <input id="birth-location" type="text" minlength="2" maxlength="120" autocomplete="address-level2" placeholder="Kota atau kabupaten, negara" required>
+            <small>Masukkan nama kota/area saja, bukan alamat lengkap. Lokasi disimpan sebagai konteks kelahiran; zona waktu tetap dipilih secara eksplisit di bawah.</small>
+          </label>
           <label class="field">
             <span>Zona waktu saat lahir</span>
             <select id="birth-timezone" required>

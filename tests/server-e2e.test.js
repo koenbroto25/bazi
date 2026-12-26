@@ -58,6 +58,7 @@ function makePayload({ chartConsent = false } = {}) {
     answers: Object.fromEntries(Array.from({ length: 50 }, (_, index) => [String(index + 1), 3])),
     birthData: chartConsent ? {
       date: "1991-10-18",
+      location: "Bandung, Indonesia",
       time: "08:30",
       timezone: "Asia/Jakarta",
       gender: "female",

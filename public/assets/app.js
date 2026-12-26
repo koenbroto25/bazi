@@ -680,6 +680,7 @@ document.querySelector("#birth-form").addEventListener("submit", (event) => {
   const birthData = {
     date: document.querySelector("#birth-date").value,
     time: document.querySelector("#birth-time").value,
+    location: document.querySelector("#birth-location").value,
     timezone: document.querySelector("#birth-timezone").value,
     gender: document.querySelector("#birth-gender").value,
     timeConfidence: document.querySelector("#time-confidence").value
