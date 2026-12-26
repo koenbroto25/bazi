@@ -27,7 +27,7 @@ Application foundation and participant flow are being implemented. Do not deploy
 1. Install Node.js 22.12 or newer.
 2. Copy `.env.example` to `.env`.
 3. For a UI/scoring-only local preview, keep `ALLOW_IN_MEMORY_DEV=true`. This stores only in process memory and is cleared when the server stops.
-4. Once the dedicated Neon schema is ready, add `DATABASE_URL`, `DATA_ENCRYPTION_KEY_HEX` (64 hex characters), and `DELETE_TOKEN_HMAC_SECRET`.
+4. For persistent local testing, set `DATABASE_URL`, `DATA_ENCRYPTION_KEY_HEX` (64 hex characters), and `DELETE_TOKEN_HMAC_SECRET` in the private `.env` file.
 5. Run:
 
 ```bash
@@ -59,7 +59,6 @@ For local persistent testing:
 4. Generate a separate deletion-token secret with `node -e "console.log(require('node:crypto').randomBytes(48).toString('base64url'))"` and put it in `DELETE_TOKEN_HMAC_SECRET`.
 5. Set `ALLOW_IN_MEMORY_DEV=false` when using Neon. Keep secrets only in local `.env` or the hosting provider's protected environment settings.
 6. Run `npm run db:verify` to confirm connectivity and the expected table without reading or writing participant data.
-6. Verify the database connection and expected table without reading participant records: `npm run db:verify`.
 
 The schema migration is `db/migrations/0001_initial.sql`. Do not create preview branches or reuse any other application's Neon project. The Vercel environment is not configured and production deployment remains deferred.
 
