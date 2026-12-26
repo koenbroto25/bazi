@@ -1,6 +1,6 @@
 # BaZi Intelligence — Research & Architecture Reference
 
-**Document version:** 1.2  
+**Document version:** 1.3  
 **Status:** Research baseline / pre-implementation  
 **Date:** 2026-12-26  
 **Repository:** https://github.com/koenbroto25/bazi  
@@ -522,3 +522,262 @@ No stage is considered complete merely because code exists. Record exact command
 ---
 
 **Document maintenance:** Update this reference when an engine is audited, a convention is decided, a research result changes the evidence assessment, or an architecture decision is revised. Every engineering claim about a candidate must be tied to a pinned commit and a reproducible test record.
+
+
+## Appendix A — Expanded theory map and conceptual foundations
+
+This appendix expands the reference base beyond implementation repositories. It separates the historical/cosmological vocabulary that informs BaZi from manuals that prescribe specific chart-reading methods.
+
+### A.1 Cosmological foundations
+
+These works are relevant to the history of concepts. They should not be treated as direct BaZi calculation specifications unless a specific rule can be traced to a specific passage and later tradition.
+
+| Text / tradition | Chinese title | Research relevance | How to use it |
+|---|---|---|---|
+| Book of Changes / Zhouyi | 《周易》 | Yin-yang change, trigrams, hexagrams, image-number traditions, and the intellectual background of several Chinese divination methods | Conceptual context; BaZi is not the same as a Yijing hexagram reading |
+| "Great Plan" chapter of the Book of Documents | 《尚書·洪範》 | Early textual formulation of the Five Phases and their cosmological correspondences | Historical source for Five-Phase thought, not a ready-made Four Pillars rulebook |
+| Huainanzi | 《淮南子》 | Han-period correlative cosmology, qi, yin-yang, and Five-Phase correspondences | Context for the worldview within which later calendrical divination developed |
+| Great Meaning of the Five Phases | 《五行大義》 | Major early synthesis of Five-Phase thought, calendrical correspondences, and mantic knowledge; compiled by Xiao Ji (蕭吉, c. 530–614) | Trace the evolution of concepts and correlations; do not assume every later BaZi rule appears here |
+| Jing Fang's Yijing tradition | 《京氏易傳》 | Na Jia, stems/branches, Five-Phase correspondences, and a separate Six-Relatives framework in line-based divination | Important for historical comparison; distinguish Jing Fang's Six Relatives from later BaZi 六親 |
+
+The term 五行 is best understood in many cosmological contexts as **Five Phases / Five Processes**, not as five immutable material elements. The phases are dynamic processes with relations such as production and control. English-language reference: Internet Encyclopedia of Philosophy, "Wuxing (Wu-hsing)" — https://iep.utm.edu/wuxing/
+
+### A.2 BaZi / Four Pillars / Zi Ping family
+
+BaZi (八字), Four Pillars (四柱), Four Pillars of Destiny, and Zi Ping (子平) generally refer to the same broad calendrical fate-calculation tradition, although schools, eras, and manuals differ. Zi Ping is not a separate complementary system in the way Zi Wei Dou Shu is; it is a major lineage within Four Pillars practice.
+
+The four pillars encode year, month, day, and hour as Heavenly-Stem/Earthly-Branch pairs. The full interpretive tradition can involve:
+- yin-yang and Five-Phase correspondences;
+- Ten Heavenly Stems (十天干) and Twelve Earthly Branches (十二地支);
+- the sexagenary cycle (六十甲子);
+- hidden stems (藏干);
+- Day Master (日主 / 日元);
+- Ten Gods (十神 / 十星), with school-specific usage and interpretive logic;
+- Six Relatives (六親), which should not be assumed to be identical to the Ten Gods;
+- stem and branch combinations, clashes, harms, punishments, breaks, and transformations;
+- strength, seasonal adjustment, structures (格局), useful/supporting elements (用神 and related terms);
+- luck pillars / decade cycles (大運) and annual/monthly timing.
+
+A history distinction matters: the roots of Chinese fate calculation are older than the mature Four-Pillars method. Scholarly accounts describe earlier traditions using fewer birth-time components, followed by the development of the hour pillar and a more complete Four-Pillars method during the Tang–Song transition and Song period. Therefore, do not claim that the fully developed modern BaZi chart existed unchanged in the Han dynasty.
+
+### A.3 Major classical BaZi manuals — reading map
+
+These are core texts for reconstructing the traditional interpretive corpus. Their surviving editions may contain later additions, editorial layers, commentary, and variant readings. The attribution of a text's original author is not always settled.
+
+| Work | Chinese title | Main areas to investigate | Editorial / provenance caution |
+|---|---|---|---|
+| Yuan Hai Zi Ping | 《淵海子平》 | Zi Ping framework, Day Master, Ten Gods, structures, hidden stems, family correspondences, and traditional formulae | A compiled textual tradition with differing editions and attributions; record the exact edition and compiler/commentator rather than assigning a single confident authorship |
+| San Ming Tong Hui | 《三命通會》 | Broad synthesis of fate-calculation, stems/branches, Five Phases, Ten Gods, useful-god discussions, symbolic stars, and luck cycles | Ming work associated with Wan Minying (萬民英); the Siku editorial note discusses the title/author attribution and warns that later printed copies can contain interpolations |
+| Di Tian Sui | 《滴天髓》 | Compact and abstract discussion of qi, stems, Five-Phase dynamics, and interpretive principles | Traditional attributions to Jing Tu and Liu Ji are not secure enough to treat as established authorship; manuscripts and commentary layers differ |
+| Di Tian Sui Chanwei | 《滴天髓闡微》 | Ren Tieqiao's (任鐵樵) extensive explanatory commentary and worked chart examples | Treat the base text, earlier commentary, Ren Tieqiao's additions, and later editorial work as distinct layers |
+| Zi Ping Zhen Quan | 《子平真詮》 | Structures (格局), the role of the month command, and useful-god reasoning | Traditionally associated with Shen Xiaozhan (沈孝瞻); modern editions frequently include Xu Lewu's (徐樂吾) commentary, which must not be mistaken for the original text |
+| Qiong Tong Bao Jian | 《窮通寶鑑》 | Seasonal adjustment (調候), ten-stem characteristics by month, and seasonal qi | Closely associated with the earlier title Lan Jiang Wang (《欄江網》); editions and later commentary, including Xu Lewu, add editorial layers |
+| Shen Feng Tong Kao | 《神峰通考》 | Additional Ming-era Zi Ping discourse and alternative approaches to pattern/structure interpretation | Keep as a supplementary source until exact edition, authorship, and textual lineage are checked |
+
+### A.4 A practical order for reading the BaZi corpus
+
+1. **Vocabulary and chart structure:** stems, branches, sexagenary cycle, hidden stems, Day Master, Ten Gods, and the relationship between seasonal qi and the month pillar.
+2. **Classical comparison:** read selected sections from Yuan Hai Zi Ping and San Ming Tong Hui side by side; note agreements and differences.
+3. **Methodological differences:** compare Zi Ping Zhen Quan with Qiong Tong Bao Jian and Di Tian Sui / Di Tian Sui Chanwei. Do not flatten their different interpretive emphases into one universal rule set.
+4. **Family correspondences:** study 六親 separately from 十神, and preserve lineage-specific mappings.
+5. **Commentary audit:** compare base text, commentary, modern annotations, and translations as separate sources.
+
+A rule should enter the product's knowledge base only when the exact passage, edition, translation, interpretive school, and operating conditions have been recorded. A modern author paraphrasing a classical text is not a substitute for a passage-level citation.
+
+## Appendix B — Zi Wei Dou Shu (紫微斗數): the twelve-palace system
+
+The system discussed earlier as the complementary traditional method is **Zi Wei Dou Shu**, also written Zi Wei Doushu or Purple Star Astrology. Its hallmark is the natal chart arranged into twelve palaces (十二宮), including a **Parents Palace (父母宮)**. The other family-related palaces include Siblings, Spouse, and Children.
+
+### B.1 The twelve palaces
+
+A Qing-period text by Yu Yue (俞樾), *You Yi Lu* (《游藝錄》), in its Zi Wei Dou Shu section, records the twelve-palace sequence and the method of arranging the palaces. The names below preserve common variants found across texts and modern lineages.
+
+| Traditional palace | Common English rendering | Main thematic domain in the tradition | Common naming variants |
+|---|---|---|---|
+| 命宮 | Life / Self | Self, life orientation, and general chart framework | — |
+| 兄弟宮 | Siblings | Siblings and close peer relationships | Sometimes explicitly 兄弟姐妹宮 |
+| 夫妻宮 | Spouse / Marriage | Partnership and marriage themes | — |
+| 子女宮 | Children | Children and descendants | 子息宮 |
+| 財帛宮 | Wealth / Resources | Money, resources, and material management | — |
+| 疾厄宮 | Health / Afflictions | Health and vulnerabilities in traditional interpretation | — |
+| 遷移宮 | Travel / External World | Movement, public/external environment, and life away from home | — |
+| 交友宮 | Friends / Associates | Friends, associates, and networks | 僕役宮 / 奴僕宮 |
+| 官祿宮 | Career / Official Position | Career, vocation, and public role | 事業宮 |
+| 田宅宮 | Property / Home | Home, property, and domestic environment | — |
+| 福德宮 | Well-being / Spiritual Fortune | Inner contentment, enjoyment, and spiritual or psychological well-being in the traditional vocabulary | — |
+| 父母宮 | Parents | Parents, elders, and parental relationship themes | — |
+
+**Important:** a palace is a symbolic category in a traditional system, not a verified description of the actual person or family member. The Parents Palace does not provide evidence about a parent's real intentions, health, lifespan, or behavior. The same caution applies to all family palaces.
+
+### B.2 What the system calculates and interprets
+
+At a high level, the Zi Wei Dou Shu chart construction and reading process commonly involves:
+- birth year, month, day, and time, with a defined calendrical convention;
+- placement of the Life Palace and Body Palace (命宮 / 身宮);
+- a Five-Element Bureau (五行局);
+- placement of principal stars (主星) and auxiliary / symbolic stars;
+- interpretation through the twelve palaces and their relationships;
+- palace oppositions and three-harmony relations (對宮 / 三方四正);
+- Four Transformations (四化: 化祿、化權、化科、化忌) in lineages that use that framework;
+- major and annual cycles (大限、流年), with school-specific calculation rules.
+
+This description is an orientation map, not an implementation specification. Zi Wei lineages differ in star placement, transformation rules, palace reading, and timing conventions. Every supported variant must be named and versioned.
+
+### B.3 Textual history and authorship caution
+
+Do not repeat the popular origin story as settled history.
+
+- *Zi Wei Dou Shu Quan Shu* (《紫微斗數全書》) and *Zi Wei Dou Shu Quan Ji* (《紫微斗數全集》) circulate in different editions and textual arrangements.
+- Traditional attribution often connects the system or book to Chen Tuan (陳摶 / Chen Xiyi, 陳希夷), but attribution in a preface or a later printed edition does not establish authorship.
+- Some editions include a preface signed by Luo Hongxian (羅洪先) and dated 1550. Chen Chao-Yin's 2021 textual study, published in the Journal of Chinese Literature at National Cheng Kung University, examines the works attributed to Luo and concludes that the six examined Taoist writings—including the *Zi Wei Dou Shu Quan Shu* preface—were not written by Luo Hongxian. The article also discusses discrepancies among the surviving editions and the absence of that preface in an earlier Daoist-Canon witness.
+- The NCKU article identifies a three-volume Zi Wei Dou Shu text in the *Xu Daozang* (《續道藏》), dated 1607 in the article's discussion, as an early extant documentary witness. This supports cautious dating of the surviving textual record; it does **not** prove the exact date at which the technique was first invented.
+- Scholarship on the system's possible relationships to earlier Chinese, Indian, and Greco-Indian astral traditions exists, but its origin and transmission remain subjects for textual-historical research.
+
+### B.4 Zi Wei Dou Shu research sources
+
+Start with the following sources, in this order:
+
+1. **Primary textual witness:** *You Yi Lu* (《游藝錄》), by Yu Yue (俞樾), section 紫微斗數篇. Its account explicitly lists the twelve palaces and describes palace arrangement. Digital text: https://www.shidianguji.com/zh/book/CADAL01025514/chapter/1l47nq0uupv6u
+2. **Classical text:** *Zi Wei Dou Shu Quan Shu* (《紫微斗數全書》), including its chapters on the palaces and stars. Digital text: https://zh.wikisource.org/zh-hant/紫微斗數全書/卷一 and https://zh.wikisource.org/zh-hant/紫微斗數全書/卷二. Treat the transcription as a reading aid, not a critical edition.
+3. **Textual-history study:** Chen Chao-Yin (陳昭吟), "道經中署名羅洪先之著作考辨" / "Textual Analysis of Writings under the Name of Luo Hongxian in Taoist Classics," *Journal of Chinese Literature*, National Cheng Kung University, issue 75, December 2021, pp. 33–74. PDF: https://chinese.ncku.edu.tw/var/file/142/1142/img/4253/7502.pdf
+4. **Daoist Canon bibliography:** Marc Kalinowski, "La littérature divinatoire dans le Daozang," *Cahiers d'Extrême-Asie* 5 (1989), pp. 85–114. DOI: https://doi.org/10.3406/asie.1989.944
+5. **Possible astrological transmission context:** Ho Peng Yoke (何丙郁), "紫微斗數與星占學的淵源" ("Zi Wei Dou Shu and the Origins of Astrology"), in *何丙郁中國科技史論集*, Jining Education Press, 2001, pp. 239–255. This is a historical argument to evaluate, not a final consensus.
+6. **Dissertation:** Lin Yibin (林以斌), *紫微斗數的天人關係研究* (Study of the Heaven–Human Relationship in Zi Wei Dou Shu), Fu Jen Catholic University, Department of Religious Studies, master's thesis, 2007; especially the section on origins, pp. 27–44. Catalog resolver: https://tci.ncl.edu.tw/resolver/resolver.php?date=2007&rft.aulast=%E6%9E%97%E4%BB%A5%E6%96%8C&rft.id=RF10008308265&rft.title=%E7%B4%AB%E5%BE%AE%E6%96%97%E6%95%B8%E7%9A%84%E5%A4%A9%E4%BA%BA%E9%97%9C%E4%BF%82%E7%A0%94%E7%A9%B6
+7. **Dissertation:** Liao Wei-Juin (廖維駿), *唐宋佛道經典及易學傳承對紫微斗數全書影響之探討* (The Influence of Buddhist Sutras, Daoist Canons, and Yi-ology Succession in the Tang and Song Dynasties on the Zi Wei Dou Shu Quan Shu), Fo Guang University, Institute of Religious Studies, master's thesis, 2020. Catalog: https://dlbs.liberal.ntu.edu.tw/DLMBS/search/search_detail.jsp?seq=595725
+8. **Practitioner lineage reference:** Liang Xiangrun (梁湘潤) and Liang Tianlan (梁天蘭), eds., *紫微斗數概論*, Wenyuan Press, 1994; Chen Xuetao (陳雪濤), *紫微講義*, Wuling Press, 2006. Use these to understand named practitioner schools and vocabulary; do not substitute them for source criticism or academic history.
+
+### B.5 How to model Zi Wei as a separate analytical layer
+
+A future implementation must give Zi Wei its own:
+- calculation engine and adapter;
+- convention profile and version;
+- source corpus, citations, and lineage labels;
+- test fixtures and boundary cases;
+- claim ledger and quality checks;
+- output section, clearly labeled "Zi Wei Dou Shu interpretation."
+
+The synthesis screen may compare themes across BaZi and Zi Wei, but it must not merge their calculations or vote across them. A cross-system match is a point of comparison within two traditions, not independent scientific validation.
+
+## Appendix C — Neighboring Chinese systems: what is comparable and what is not
+
+Do not treat every Chinese metaphysical method as another personality theory. These methods answer different kinds of questions.
+
+| System | Chinese name | Main unit of analysis | Relation to BaZi | Recommendation |
+|---|---|---|---|---|
+| Zi Wei Dou Shu | 紫微斗數 | Natal chart, stars, and twelve palaces | Closest parallel natal system; has explicit Parents, Siblings, Spouse, and Children palaces | First candidate for a separate parallel experiment |
+| Seven Luminaries and Four Remainders | 七政四餘 | Astronomical / planetary and stellar configuration | A more explicitly astral chart tradition, structurally different from BaZi calendar horoscopy | Research-only comparator after BaZi and Zi Wei |
+| Qi Men Dun Jia | 奇門遁甲 | Time-and-space configuration, doors, palaces, and strategic timing | One of the Three Cosmic Boards; generally more situational/timing oriented than a natal personality chart | Defer; do not feed it into a BaZi personality score |
+| Da Liu Ren | 大六壬 | Casting/time-based event analysis | Another Three-Cosmic-Boards method; distinct from birth-chart personality analysis | Defer; use only for a separately defined question |
+| Taiyi / Taiyi Shenshu | 太乙 / 太乙神數 | Large-scale cycles and event-oriented divination | Third method in the Three Cosmic Boards | Defer; not a direct family-personality layer |
+| Yijing / Liu Yao | 易經 / 六爻 | Hexagram, lines, and a specific question/situation | Situation-focused rather than a fixed birth chart | Keep separate from natal interpretation |
+| Plum Blossom Numerology | 梅花易數 | Number/image and situation-based reading | Usually question/event centered | Defer |
+| Feng Shui | 風水 / 堪輿 | Built environment, orientation, and spatial qi | Evaluates place/environment, not an individual's BaZi personality | Separate future spatial product, if ever |
+| Chinese zodiac | 生肖 | Birth-year animal sign | A 12-category simplification; not equivalent to Four Pillars | Never use as a substitute for BaZi |
+| Traditional Chinese medicine Five-Phase frameworks | 中醫五行 | Body, symptoms, and health frameworks | Shares Five-Phase vocabulary but has a different purpose and professional domain | Do not infer health or diagnosis from BaZi |
+| Western natal astrology | 西洋占星 | Planetary positions at birth | A comparative natal-chart tradition, not a Chinese BaZi sub-system | Optional cross-cultural research only |
+| Indian Jyotish | 印度占星 / Jyotiṣa | Sidereal planetary chart and related periods | A separate astrological tradition with its own astronomy and rules | Optional cross-cultural research only |
+
+The Three Cosmic Boards (三式) usually refers to Taiyi, Qi Men Dun Jia, and Da Liu Ren. Ho Peng Yoke's *Chinese Mathematical Astrology: Reaching Out to the Stars* (RoutledgeCurzon, 2003) is a useful academic-historical introduction to these three methods; it is not a BaZi manual.
+
+### C.1 Rule for adding a neighboring system
+
+A new system is approved only when a product question is defined in advance. For example:
+- "Does a separate Zi Wei report add a useful family-domain perspective?"
+- "Can users understand why the two systems disagree?"
+- "Does it improve report usefulness without raising false certainty or contradiction?"
+
+Do not add a system simply because it supplies more labels, more stars, or more output. More symbolic inputs can make the report longer without making it more reliable.
+
+## Appendix D — Expanded academic and bibliographic references
+
+### D.1 BaZi, Four Pillars, and Chinese fate calculation
+
+- Chao, Wei-pang (趙衛邦). "The Chinese Science of Fate-Calculation" / "中國之推命術." *Folklore Studies*, vol. 5 (1946), pp. 279–315. DOI: https://doi.org/10.2307/3182937. A foundational historical survey of origins, Five-Phase theory, stems/branches, the four pillars, and earlier/later methods.
+- Homola, Stéphanie. "Chinese Eight Signs Prediction: Ontology, Knowledge, and Computation." *Social Analysis: The International Journal of Anthropology*, 65(2) (2021), pp. 62–81. DOI: https://doi.org/10.3167/sa.2021.650204. Ethnographic and analytical study of how practitioners construct and interpret BaZi knowledge; especially useful for understanding its classificatory and computational structure.
+- Smith, Richard J. "An Overview of Divination in China from the Song through the Qing: Some Issues and Approaches." Draft paper for the workshop "Divinatory Traditions in East Asia: Historical, Comparative and Transnational Perspectives," Rice University, February 17–18, 2012. Working paper, not a peer-reviewed journal article: https://www.academia.edu/29741910/An_Overview_of_Divination_in_China_from_the_Song_through_the_Qing_Some_Issues_and_Approaches
+- Smith, Richard J. *Fortune-tellers and Philosophers: Divination in Traditional Chinese Society.* 1991. Use for the broader social and historical setting of Chinese divination; check the exact edition and publisher when preparing formal citations.
+- Homola's work should be read alongside Chao's historical survey: the former offers contemporary ethnographic analysis, while the latter offers a much earlier historical overview. Neither establishes predictive validity.
+
+### D.2 BaZi, personality, and family correspondences
+
+- Jung, S. A., & Yang, C. S. (2015). "Relations between Eastern Four Pillars Theory and Western Measures of Personality Traits." *Yonsei Medical Journal*, 56(3), 698–704. https://pmc.ncbi.nlm.nih.gov/articles/PMC4397439/
+- Park, Oe-suk (박외숙). *四柱命理學 古典에 나타난 六親의 原理와 關係에 대한 硏究* / "A Study on the Principles of Formation of Six Relatives and Relations among Them in the Mingliological Texts." PhD dissertation, Kyonggi University Graduate School, Department of Oriental Culture, August 2023. RISS catalog: https://riss.kr/search/detail/DetailView.do?control_no=b4338a3915d9039bffe0bdc3ef48d419
+- Geng Li. "'Reading the Heart': Cosmology, Ethics, and Language of Chinese Divination as Therapeutic Resources." *Review of General Psychology* (online 2024; journal issue 2025). DOI: https://doi.org/10.1177/10892680241269290
+
+The Park dissertation is especially relevant to the family-analysis knowledge base because its abstract discusses the distinction between the Six Relatives (六親) and Ten Gods / Ten Stars (十神 / 十星), and the historical formation of these correspondences. The research implementation must preserve differences between source traditions rather than hard-code one universal mapping.
+
+### D.3 Zi Wei Dou Shu and Chinese astral/divinatory history
+
+- Kalinowski, Marc. "La littérature divinatoire dans le Daozang." *Cahiers d'Extrême-Asie*, vol. 5 (1989), pp. 85–114. DOI: https://doi.org/10.3406/asie.1989.944
+- Chen, Chao-Yin (陳昭吟). "道經中署名羅洪先之著作考辨" / "Textual Analysis of Writings under the Name of Luo Hongxian in Taoist Classics." *Journal of Chinese Literature*, National Cheng Kung University, issue 75, December 2021, pp. 33–74. PDF: https://chinese.ncku.edu.tw/var/file/142/1142/img/4253/7502.pdf
+- Ho, Peng Yoke (何丙郁). *Chinese Mathematical Astrology: Reaching Out to the Stars.* Needham Research Institute series. London and New York: RoutledgeCurzon, 2003. DOI: https://doi.org/10.4324/9780203633632
+- Ho, Peng Yoke. "紫微斗數與星占學的淵源." In *何丙郁中國科技史論集*, Jining Education Press, 2001, pp. 239–255.
+- Lin, Yibin (林以斌). *紫微斗數的天人關係研究.* Master's thesis, Fu Jen Catholic University, Department of Religious Studies, 2007.
+- Liao, Wei-Juin (廖維駿). *唐宋佛道經典及易學傳承對紫微斗數全書影響之探討.* Master's thesis, Fo Guang University, Institute of Religious Studies, 2020. Catalog: https://dlbs.liberal.ntu.edu.tw/DLMBS/search/search_detail.jsp?seq=595725
+- Yu, Yue (俞樾). *You Yi Lu* (《游藝錄》), section 紫微斗數篇. Digital transcription: https://www.shidianguji.com/zh/book/CADAL01025514/chapter/1l47nq0uupv6u
+
+### D.4 Five-Phase and broader intellectual history
+
+- Internet Encyclopedia of Philosophy. "Wuxing (Wu-hsing)." https://iep.utm.edu/wuxing/
+- Ho, Peng Yoke (2003), cited above, for the history of Chinese mathematical astrology and the Three Cosmic Boards.
+- Smith, Richard J. (2012), cited above, for the Song–Qing context of divination, calendrical sciences, Qimen, Liuren, Taiyi, and Feng Shui.
+- Xiao Ji (蕭吉), *Wuxing Dayi* (《五行大義》), compiled in the late sixth century. Use a critically reviewed edition; the date and author are relevant to the history of Five-Phase synthesis, not proof that later BaZi methods were already complete.
+
+### D.5 Primary and catalogued text gateways
+
+- *San Ming Tong Hui* (《三命通會》), Wikisource transcription: https://zh.wikisource.org/zh/三命通會
+- *San Ming Tong Hui*, Siku Quanshu transcription and editorial note: https://www.shidianguji.com/zh/book/SK1610/chapter/1kf5v68j0vpra
+- National Central Library (Taiwan), record for the 1578 Ming Wanli edition of *San Ming Tong Hui*, twelve volumes: https://rbook.ncl.edu.tw/NCLSearch/Search/SearchDetail?HasImage=&SourceID=1&item=a8776bf009664f7a8de67d697186e322fDcyODE20.HwkhFZvyoK_b_gt8uDb5Xa7Nh9LYxzj5HEj4uWEtX6g_&page=2
+- *Zi Wei Dou Shu Quan Shu* (《紫微斗數全書》), Wikisource, volume 1: https://zh.wikisource.org/zh-hant/紫微斗數全書/卷一
+- *Zi Wei Dou Shu Quan Shu* (《紫微斗數全書》), Wikisource, volume 2: https://zh.wikisource.org/zh-hant/紫微斗數全書/卷二
+- Yu Yue, *You Yi Lu*, Zi Wei Dou Shu section: https://www.shidianguji.com/zh/book/CADAL01025514/chapter/1l47nq0uupv6u
+
+Online transcriptions are convenient for discovery and text search. Before using them to establish an authoritative rule, compare them with a scanned historical edition, record the edition metadata, and verify any modern punctuation, emendation, or translation.
+
+## Appendix E — Research-corpus data model and acceptance checklist
+
+Every reference added to the internal knowledge base should have a record with:
+
+| Field | Meaning |
+|---|---|
+| reference_id | Stable identifier |
+| title_original | Original-language title |
+| title_translated | Working translation |
+| author_attributed | Author name as printed/claimed |
+| authorship_status | Confirmed, traditional attribution, disputed, anonymous, or unknown |
+| date_composed | Estimated composition period, with confidence |
+| edition_used | Exact edition, publisher, editor, year, volume, and page |
+| source_type | Classical text, commentary, critical edition, academic article, thesis, practitioner manual, software documentation |
+| tradition_or_school | BaZi/Zi Ping lineage, Zi Wei lineage, or broader cosmological source |
+| original_language | Language of the source |
+| translation_status | Original, published translation, project translation, or machine-assisted draft |
+| passage_locator | Volume/chapter/page/line or stable URL |
+| license_or_rights | Reproduction and reuse status |
+| interpretation_claims | Claim IDs supported by this passage |
+| contradictions | Other passages or lineages that disagree |
+| reviewer_status | Unreviewed, specialist-reviewed, or approved |
+| review_notes | Textual variants, uncertainty, and historical caveats |
+
+### E.1 Acceptance checklist for a classical rule
+
+- [ ] The original-language passage is identified.
+- [ ] Edition, volume, chapter, and page are recorded.
+- [ ] Author attribution is not stated more strongly than the evidence allows.
+- [ ] Base text is distinguished from later commentary.
+- [ ] The rule's school/lineage is identified.
+- [ ] Translation is checked against the original.
+- [ ] Conditions and exceptions are structured explicitly.
+- [ ] Conflicting classical passages are recorded.
+- [ ] The rule is not promoted to a universal rule merely because one modern author repeats it.
+- [ ] The final interpretation is labeled as traditional interpretation, not an empirically confirmed fact.
+
+### E.2 Specific family-analysis acceptance checklist
+
+- [ ] BaZi Six Relatives (六親) and Ten Gods (十神) are not collapsed into one data structure without an explicit school mapping.
+- [ ] Zi Wei Dou Shu palace assignments remain separate from BaZi family correspondences.
+- [ ] Father, mother, siblings, spouse, and children mappings have source-level provenance.
+- [ ] Gendered or historical assumptions in a source are retained as historical context, not silently imposed on modern users.
+- [ ] Reports do not state a family member's intent, character, health, lifespan, or future as fact.
+- [ ] The user can see which system produced each theme and why.
+
+**Appendix maintenance:** this literature map is intentionally broad. It is a bibliography and research plan, not a claim that every work has been fully read, textually collated, or accepted as a technical authority. The next gate is source-by-source review and extraction of traceable rules.
