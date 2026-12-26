@@ -712,14 +712,17 @@ The first engineering sequence should be:
 - Structured chart features, including BaZi Da Yun and Zi Wei palace/star/transformations metadata.
 - AES-256-GCM encrypted beta payload storage, one-time deletion tokens, consent separation, and 30-day expiry timestamps.
 - Dedicated Neon PostgreSQL 17 project and `main` branch; beta schema and indexes applied and verified.
-- GitHub Actions CI: 16 tests passed, 0 failed, including engine determinism, API integration, local server smoke, and public asset checks.
+- Committed `package-lock.json`; GitHub Actions installs via `npm ci` for reproducible dependency resolution.
+- GitHub Actions CI run #55: 20 tests passed, 0 failed, 0 skipped; local server, scoring integrity, engine calculation, API consent/deletion, and public asset checks passed.
+- Added `npm run db:verify` to check the dedicated Neon database/schema locally without reading participant data.
 
 **Still open before inviting adult beta volunteers:**
-- Generate and commit a reproducible `package-lock.json`.
 - Run the application locally with the dedicated Neon connection configured in a private `.env`; do not put credentials in Git.
+- Run `npm run db:verify` against the dedicated Neon `main` branch using private local secrets.
 - Complete manual browser checks on desktop and mobile.
 - Complete accessibility, security, privacy, and operational review.
 - Check retention/cleanup scheduling and protected environment variables before any deployment.
+- Confirm deployment is personal/non-commercial before using Vercel Hobby; the Hobby terms do not allow commercial use.
 - Fix any defects found and obtain product-owner acceptance.
 
 **Next active task:** application hardening and release-candidate QA (APP-06/APP-08), then a small, adults-only usability beta (APP-07). Do not begin formal research recruitment.
@@ -739,7 +742,7 @@ The following items have been implemented on branch `main`. Status means code/sc
 | APP-03 — Big Five questionnaire | IPIP-BFM-50 (Goldberg 1992 markers), Hanif Akhtar Indonesian translation; internal versioned deterministic scorer implemented and item-key integrity tests added; no percentiles/norms | `public/items.json`, `lib/personality.js`, `docs/PERSONALITY_MEASUREMENT_ENGINE.md` |
 | APP-04 — Birth chart backend | BaZi and Zi Wei adapters return structured chart features, conventions, versions and cycle metadata | `lib/engines.js`, `docs/ENGINE_SELECTION_AND_CONVENTIONS.md` |
 | APP-05 — Consent/security/database | Separate consent, AES-256-GCM payload encryption, deletion token, 30-day expiry, dedicated Neon schema | `lib/security.js`, `lib/db.js`, `db/migrations/0001_initial.sql` |
-| APP-06 — Automated QA | GitHub Actions run #39 passed 16/16 tests, 0 failures, 0 skipped; includes local server smoke, API consent/deletion, chart engine and public asset tests | `tests/`, GitHub Actions |
+| APP-06 — Automated QA | GitHub Actions run #55 passed 20/20 tests, 0 failures, 0 skipped; CI uses `npm ci`, validates the Neon-check script, blocks committed `.env`, and verifies frontend/API/engine tests | `tests/`, `package-lock.json`, GitHub Actions |
 | APP-07 — Adult volunteer beta | Not started | Requires QA and product-owner readiness approval |
 | APP-08 — Release candidate | Not started; no Vercel deployment | Deployment deliberately deferred |
 | APP-09 — Formal research | Deferred; separate protocol remains preserved and inactive | `docs/RESEARCH_PROTOCOL_BAZI_ZIWEI_BIG_FIVE.md` |
@@ -762,7 +765,7 @@ The connection string and encryption keys are not stored in the repository. They
 - Do not invite real volunteers yet.
 - Do not treat beta submissions as formal research observations.
 - Use synthetic test profiles for development and automated CI.
-- The current CI workflow does not use a package cache because no committed npm lockfile exists yet. Direct dependencies are pinned to exact versions; generating and committing a reproducible lockfile remains a release-hardening task.
+- CI uses the committed npm lockfile and `npm ci`; dependency changes must update `package-lock.json` in the same commit.
 - A passing CI suite does not replace browser usability, accessibility, security review, privacy review, or product acceptance.
 
 
