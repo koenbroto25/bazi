@@ -13,7 +13,8 @@ const state = {
   page: 0,
   chartConsent: false,
   result: null,
-  submitting: false
+  submitting: false,
+  initialized: false
 };
 
 const PAGE_SIZE = 5;
@@ -326,10 +327,13 @@ async function init() {
     items.every((item) => Number.isInteger(item.id) && item.id >= 1 && item.id <= 50 && typeof item.text === "string");
   if (!validItems) throw new Error("Struktur instrumen tidak sesuai. Silakan hubungi pengelola beta.");
   state.items = items.slice().sort((a, b) => a.id - b.id);
+  state.initialized = true;
+  updateStartButton();
 }
 
 function updateStartButton() {
   document.querySelector("#start-button").disabled =
+    !state.initialized ||
     !document.querySelector("#adult-confirm").checked ||
     !document.querySelector("#personality-consent").checked;
 }

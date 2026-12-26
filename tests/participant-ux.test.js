@@ -19,6 +19,8 @@ test("participant questionnaire uses accessible five-item steps and a full answe
   assert.match(html, /Semua jawaban baru dikirim setelah Anda meninjau dan menekan tombol kirim/);
   assert.match(js, /const PAGE_SIZE = 5/);
   assert.match(js, /function renderReview\(\)/);
+  assert.match(js, /initialized: false/);
+  assert.match(js, /!state\.initialized/);
   assert.match(js, /function pageComplete\(\)/);
   assert.match(js, /aria-label", value \+ " · " \+ labels\[value - 1\]/);
 });
