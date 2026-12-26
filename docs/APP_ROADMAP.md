@@ -759,13 +759,13 @@ The following items have been implemented on branch `main`. Status means code/sc
 |---|---|---|
 | APP-00 — Product direction and user flow | Initial scope and participant journey implemented; full product-owner acceptance remains open | `README.md`, `public/index.html`, `public/privacy.html` |
 | APP-01 — Open-source engine selection | Initial candidates selected and pinned; upstream audit/fixtures remain ongoing | `docs/ENGINE_SELECTION_AND_CONVENTIONS.md`, `package.json` |
-| APP-02 — Frontend/API foundation | Vanilla responsive frontend, Node API handlers, CI, Vercel static output configured | `public/`, `api/`, `lib/`, `.github/workflows/ci.yml` |
+| APP-02 — Frontend/API foundation | Vanilla responsive frontend, Node API handlers, CI; static GitHub Pages compatibility and backend hosting are not yet configured | `public/`, `api/`, `lib/`, `.github/workflows/ci.yml` |
 | APP-03 — Big Five questionnaire | IPIP-BFM-50 (Goldberg 1992 markers), Hanif Akhtar Indonesian translation; internal versioned deterministic scorer implemented and item-key integrity tests added; no percentiles/norms | `public/items.json`, `lib/personality.js`, `docs/PERSONALITY_MEASUREMENT_ENGINE.md` |
 | APP-04 — Birth chart backend | BaZi and Zi Wei adapters return structured chart features, conventions, versions and cycle metadata | `lib/engines.js`, `docs/ENGINE_SELECTION_AND_CONVENTIONS.md` |
 | APP-05 — Consent/security/database | Separate consent, AES-256-GCM payload encryption, deletion token, 30-day expiry, dedicated Neon schema | `lib/security.js`, `lib/db.js`, `db/migrations/0001_initial.sql` |
 | APP-06 — Automated QA | GitHub Actions run #60 passed 20/20 tests, 0 failures, 0 skipped; reproducible `npm ci`, Neon-check syntax, `.env` guard, scoring integrity, server smoke and chart-engine tests all pass | `tests/`, `package-lock.json`, GitHub Actions |
 | APP-07 — Adult volunteer beta | Not started | Requires QA and product-owner readiness approval |
-| APP-08 — Release candidate | Not started; no Vercel deployment | Deployment deliberately deferred |
+| APP-08 — Release candidate | Not started; GitHub Pages is the preferred static frontend host, but the backend hosting decision is open | No deployment or Pages publishing workflow has been configured |
 | APP-09 — Formal research | Deferred; separate protocol remains preserved and inactive | `docs/RESEARCH_PROTOCOL_BAZI_ZIWEI_BIG_FIVE.md` |
 
 ### Dedicated Neon beta database
@@ -782,7 +782,7 @@ The connection string and encryption keys are not stored in the repository. They
 
 ### Current release restrictions
 
-- Do not deploy to Vercel yet.
+- Do not deploy or publish the application yet; the GitHub Pages/static versus protected-backend architecture remains unresolved.
 - Do not invite real volunteers yet.
 - Do not treat beta submissions as formal research observations.
 - Use synthetic test profiles for development and automated CI.
@@ -792,7 +792,7 @@ The connection string and encryption keys are not stored in the repository. They
 
 ## 17. Cost guardrail
 
-The app is designed for a zero-paid-cost MVP using open-source packages, Neon Free, and Vercel Hobby. Free tiers are quota-limited and must be rechecked before deployment. See [COST_MODEL.md](COST_MODEL.md). The project must pause or reduce beta traffic if free quotas are exhausted; no automatic upgrade or paid API is allowed.
+The GitHub Pages preference applies only to static frontend hosting. The complete research platform still needs protected compute for Node API handlers, chart engines, encryption, Neon access, deletion, and retention. A zero-cost end-to-end architecture has **not** been demonstrated or selected. See [COST_MODEL.md](COST_MODEL.md); its previous Vercel estimates are historical planning material, not the current hosting decision. No paid service, upgrade, or deployment is permitted without explicit approval.
 
 ---
 
@@ -845,24 +845,25 @@ See docs/DATABASE_DATA_MODEL.md for the detailed data dictionary and release bou
 
 ---
 
-## 19. Vercel runtime and data-region alignment — 27 December 2026
-### Verification update
+## 19. Hosting architecture decision — GitHub Pages preference — 27 December 2026
 
-- GitHub Actions [run **#71**](https://github.com/koenbroto25/bazi/actions/runs/52011581606) passed **31 tests, 0 failures, 0 skipped** after the privacy-page smoke-test assertion was aligned with the revised copy.
-- The Vercel account currently exposes one Hobby team. No project linked to koenbroto25/bazi and no deployment exists yet.
-- The repository is prepared for Node.js 22.x and Singapore Functions region, but the Vercel project and environment variables have deliberately not been created because local/browser acceptance and the owner’s final deployment approval remain open.
-- The actual Neon main schema and table were verified read-only; current participant-row count remains zero. Running npm run db:verify through the local application runtime with the private DATABASE_URL is still outstanding.
+The current hosting preference is GitHub Pages. This supersedes the earlier Vercel-specific runtime/region preparation as the active hosting direction. The Vercel configuration and cost notes remain in repository history, but they are not a deployment instruction.
 
+### Static frontend feasibility
 
-- Node runtime is pinned to Node.js 22.x in package metadata and lockfile, matching the current GitHub Actions Node 22 test environment.
-- Vercel Function region is pinned to Singapore (sin1) to align application compute with the dedicated Neon aws-ap-southeast-1 project.
-- The daily cleanup schedule remains once per day (0 17 * * * UTC), within Hobby Cron frequency limits; its actual invocation may occur within the scheduled UTC hour.
-- Privacy page markup and styles now use the new participant design system and clearly state that automated cleanup is not active before deployment.
-- A Vercel project has not yet been created or connected to Git. No deployment was triggered.
+- The participant frontend consists of HTML, CSS, JavaScript, JSON instrument data, and static assets that may be published as a GitHub Pages site after its asset URLs and repository subpath handling are reviewed.
+- GitHub Pages cannot execute the Node API handlers in the repository.
+- The current frontend calls /api/assessment and /api/delete; the chart engines, AES-256-GCM payload encryption, Neon access, deletion-token verification, and cleanup endpoint are backend operations.
+- A Pages-only demo must use synthetic data and must not claim to store submissions or perform real chart processing through the current Node API.
+- Do not move DATABASE_URL, DATA_ENCRYPTION_KEY_HEX, DELETE_TOKEN_HMAC_SECRET, or other secrets to browser JavaScript.
 
+### Full application boundary
 
+The full research platform requires a separately selected and reviewed backend/compute service. That service must be able to execute the Node application, protect secrets, reach the dedicated Neon project, run both chart engines, and support deletion/retention operations. Backend provider, hosting cost, service eligibility, and operations are unresolved.
 
----
+### Current release restriction
+
+No Pages publishing workflow, custom domain, backend provider, project setting, or deployment has been configured by this roadmap update. No deployment or participant recruitment is authorized.
 
 ## 20. Research-protocol alignment and revised delivery plan — 27 December 2026
 
