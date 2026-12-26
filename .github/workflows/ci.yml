@@ -31,20 +31,7 @@ jobs:
         run: node --check scripts/verify-neon.js
       - name: Reject committed local environment files
         run: |
-          if git ls-files | grep -Eq '(^|/)\.env          test -s package-lock.json
-          test -s docs/PERSONALITY_MEASUREMENT_ENGINE.md
-          test -s tests/personality-integrity.test.js
-          test -s index.html
-          test -s assets/app.js
-          test -s assets/app.css
-          test -s public/index.html
-          test -s public/assets/app.js
-          test -s public/assets/app.css
-          test -s public/items.json
-          test -s public/privacy.html
-          test -s db/migrations/0001_initial.sql
-          test -s api/assessment.js
-; then
+          if git ls-files | grep -Eq '(^|/)\.env$'; then
             echo "A local .env file must never be committed."
             exit 1
           fi
