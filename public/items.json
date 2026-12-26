@@ -1,0 +1,302 @@
+[
+  {
+    "id": 1,
+    "text": "Menghidupkan suasana dalam suatu acara",
+    "trait": "extraversion",
+    "reverse": false
+  },
+  {
+    "id": 2,
+    "text": "Tidak terlalu memedulikan orang lain",
+    "trait": "agreeableness",
+    "reverse": true
+  },
+  {
+    "id": 3,
+    "text": "Selalu mempersiapkan segala hal",
+    "trait": "conscientiousness",
+    "reverse": false
+  },
+  {
+    "id": 4,
+    "text": "Mudah merasa tertekan",
+    "trait": "emotionalStability",
+    "reverse": true
+  },
+  {
+    "id": 5,
+    "text": "Menguasai banyak kosakata",
+    "trait": "intellect",
+    "reverse": false
+  },
+  {
+    "id": 6,
+    "text": "Tidak banyak berbicara",
+    "trait": "extraversion",
+    "reverse": true
+  },
+  {
+    "id": 7,
+    "text": "Peduli dengan orang lain",
+    "trait": "agreeableness",
+    "reverse": false
+  },
+  {
+    "id": 8,
+    "text": "Meninggalkan barang pribadi di sembarang tempat",
+    "trait": "conscientiousness",
+    "reverse": true
+  },
+  {
+    "id": 9,
+    "text": "Merasa tenang hampir setiap saat",
+    "trait": "emotionalStability",
+    "reverse": false
+  },
+  {
+    "id": 10,
+    "text": "Kesulitan memahami ide yang bersifat abstrak",
+    "trait": "intellect",
+    "reverse": true
+  },
+  {
+    "id": 11,
+    "text": "Merasa nyaman berada di sekitar orang lain",
+    "trait": "extraversion",
+    "reverse": false
+  },
+  {
+    "id": 12,
+    "text": "Bersikap kasar pada orang lain",
+    "trait": "agreeableness",
+    "reverse": true
+  },
+  {
+    "id": 13,
+    "text": "Memperhatikan hal-hal secara rinci",
+    "trait": "conscientiousness",
+    "reverse": false
+  },
+  {
+    "id": 14,
+    "text": "Mudah khawatir",
+    "trait": "emotionalStability",
+    "reverse": true
+  },
+  {
+    "id": 15,
+    "text": "Memiliki imajinasi yang sangat kuat",
+    "trait": "intellect",
+    "reverse": false
+  },
+  {
+    "id": 16,
+    "text": "Lebih suka bekerja di belakang layar",
+    "trait": "extraversion",
+    "reverse": true
+  },
+  {
+    "id": 17,
+    "text": "Bersimpati dengan perasaan orang lain",
+    "trait": "agreeableness",
+    "reverse": false
+  },
+  {
+    "id": 18,
+    "text": "Mengacaukan banyak hal",
+    "trait": "conscientiousness",
+    "reverse": true
+  },
+  {
+    "id": 19,
+    "text": "Jarang merasa sedih",
+    "trait": "emotionalStability",
+    "reverse": false
+  },
+  {
+    "id": 20,
+    "text": "Tidak tertarik dengan ide-ide abstrak",
+    "trait": "intellect",
+    "reverse": true
+  },
+  {
+    "id": 21,
+    "text": "Memulai suatu percakapan",
+    "trait": "extraversion",
+    "reverse": false
+  },
+  {
+    "id": 22,
+    "text": "Tidak tertarik dengan masalah orang lain",
+    "trait": "agreeableness",
+    "reverse": true
+  },
+  {
+    "id": 23,
+    "text": "Segera mengerjakan tugas yang diberikan",
+    "trait": "conscientiousness",
+    "reverse": false
+  },
+  {
+    "id": 24,
+    "text": "Mudah merasa terganggu",
+    "trait": "emotionalStability",
+    "reverse": true
+  },
+  {
+    "id": 25,
+    "text": "Memiliki ide-ide yang cemerlang",
+    "trait": "intellect",
+    "reverse": false
+  },
+  {
+    "id": 26,
+    "text": "Sedikit berkata",
+    "trait": "extraversion",
+    "reverse": true
+  },
+  {
+    "id": 27,
+    "text": "Lemah lembut",
+    "trait": "agreeableness",
+    "reverse": false
+  },
+  {
+    "id": 28,
+    "text": "Sering lupa meletakkan barang kembali pada tempatnya",
+    "trait": "conscientiousness",
+    "reverse": true
+  },
+  {
+    "id": 29,
+    "text": "Mudah merasa kesal",
+    "trait": "emotionalStability",
+    "reverse": true
+  },
+  {
+    "id": 30,
+    "text": "Tidak memiliki imajinasi yang baik",
+    "trait": "intellect",
+    "reverse": true
+  },
+  {
+    "id": 31,
+    "text": "Berinteraksi dengan banyak orang dalam suatu acara",
+    "trait": "extraversion",
+    "reverse": false
+  },
+  {
+    "id": 32,
+    "text": "Tidak terlalu tertarik dengan kondisi orang lain",
+    "trait": "agreeableness",
+    "reverse": true
+  },
+  {
+    "id": 33,
+    "text": "Menyukai keteraturan",
+    "trait": "conscientiousness",
+    "reverse": false
+  },
+  {
+    "id": 34,
+    "text": "Memiliki perasaan yang berubah-ubah",
+    "trait": "emotionalStability",
+    "reverse": true
+  },
+  {
+    "id": 35,
+    "text": "Cepat dalam memahami sesuatu",
+    "trait": "intellect",
+    "reverse": false
+  },
+  {
+    "id": 36,
+    "text": "Tidak suka menjadi pusat perhatian",
+    "trait": "extraversion",
+    "reverse": true
+  },
+  {
+    "id": 37,
+    "text": "Meluangkan waktu untuk orang lain",
+    "trait": "agreeableness",
+    "reverse": false
+  },
+  {
+    "id": 38,
+    "text": "Mengabaikan tugas-tugas saya",
+    "trait": "conscientiousness",
+    "reverse": true
+  },
+  {
+    "id": 39,
+    "text": "Memiliki suasana hati yang sering cepat berubah",
+    "trait": "emotionalStability",
+    "reverse": true
+  },
+  {
+    "id": 40,
+    "text": "Menggunakan istilah-istilah yang sulit",
+    "trait": "intellect",
+    "reverse": false
+  },
+  {
+    "id": 41,
+    "text": "Tidak keberatan menjadi pusat perhatian",
+    "trait": "extraversion",
+    "reverse": false
+  },
+  {
+    "id": 42,
+    "text": "Memahami perasaan orang lain",
+    "trait": "agreeableness",
+    "reverse": false
+  },
+  {
+    "id": 43,
+    "text": "Melakukan aktivitas sesuai jadwal atau agenda",
+    "trait": "conscientiousness",
+    "reverse": false
+  },
+  {
+    "id": 44,
+    "text": "Mudah merasa jengkel",
+    "trait": "emotionalStability",
+    "reverse": true
+  },
+  {
+    "id": 45,
+    "text": "Meluangkan waktu untuk merefleksikan berbagai hal",
+    "trait": "intellect",
+    "reverse": false
+  },
+  {
+    "id": 46,
+    "text": "Tidak banyak berbicara pada orang yang tidak dikenal",
+    "trait": "extraversion",
+    "reverse": true
+  },
+  {
+    "id": 47,
+    "text": "Membuat orang lain merasa nyaman",
+    "trait": "agreeableness",
+    "reverse": false
+  },
+  {
+    "id": 48,
+    "text": "Telaten dalam mengerjakan tugas",
+    "trait": "conscientiousness",
+    "reverse": false
+  },
+  {
+    "id": 49,
+    "text": "Sering merasa sedih",
+    "trait": "emotionalStability",
+    "reverse": true
+  },
+  {
+    "id": 50,
+    "text": "Memiliki banyak ide",
+    "trait": "intellect",
+    "reverse": false
+  }
+]
