@@ -77,6 +77,7 @@ The application stores chart facts, not free-form predictions.
 - Hidden stems and their Ten Gods.
 - Separate counts of visible and hidden Five-Element occurrences (no arbitrary weights).
 - Raw branch-interaction types and pillar positions.
+- Da Yun cycles, stems/branches, years, ages, Ten Gods, direction, start date, and engine timing receipt.
 
 ### Zi Wei Dou Shu
 - Ming Gong and Shen Gong branches.
@@ -105,3 +106,8 @@ No chart-to-trait mapping or compatibility percentage is generated in the MVP. T
 - Tests for missing/invalid time zone and malformed dates.
 - Deterministic repeated calculation for the same input/profile.
 - Engine outputs serialized with package/profile provenance.
+
+
+## Current implementation note
+
+The application adapter now records a versioned `CHART_FEATURES_V1` schema. BaZi Da Yun cycles and timing provenance are retained. Zi Wei natal palace data retains each palace's natal Da Xian range and age metadata. These are raw traditional-system features, not claims about a participant's actual personality or future. No cross-system match percentage is calculated.
