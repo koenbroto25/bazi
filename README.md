@@ -31,7 +31,7 @@ Application foundation and participant flow are being implemented. Do not deploy
 5. Run:
 
 ```bash
-npm install
+npm ci
 npm test
 npm run dev
 ```
@@ -58,6 +58,7 @@ For local persistent testing:
 3. Generate a 32-byte encryption key with `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"` and put it in `DATA_ENCRYPTION_KEY_HEX`.
 4. Generate a separate deletion-token secret with `node -e "console.log(require('node:crypto').randomBytes(48).toString('base64url'))"` and put it in `DELETE_TOKEN_HMAC_SECRET`.
 5. Set `ALLOW_IN_MEMORY_DEV=false` when using Neon. Keep secrets only in local `.env` or the hosting provider's protected environment settings.
+6. Run `npm run db:verify` to confirm connectivity and the expected table without reading or writing participant data.
 6. Verify the database connection and expected table without reading participant records: `npm run db:verify`.
 
 The schema migration is `db/migrations/0001_initial.sql`. Do not create preview branches or reuse any other application's Neon project. The Vercel environment is not configured and production deployment remains deferred.
@@ -87,7 +88,7 @@ The app credits the translation and links to the source. The response anchors sh
 
 ## Deployment
 
-Vercel deployment is intentionally deferred. The application must pass CI, local testing, engine fixtures, database migration verification, privacy checks, and volunteer-beta acceptance before the owner approves deployment.
+Vercel deployment is intentionally deferred. Before any deployment, the application must pass CI, local Neon verification, engine fixtures, browser/accessibility/security/privacy checks, and product-owner acceptance. Vercel Hobby is permitted only for personal/non-commercial use; if this becomes a commercial service, do not deploy on Hobby. See `docs/COST_MODEL.md`.
 
 ## Project operating documents
 
