@@ -1,6 +1,5 @@
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
-import { extname } from "node:path";
 import {
   handleAssessment,
   handleCleanup,
@@ -14,8 +13,8 @@ const assets = new Map([
   ["/index.html", ["./index.html", "text/html; charset=utf-8"]],
   ["/assets/app.css", ["./assets/app.css", "text/css; charset=utf-8"]],
   ["/assets/app.js", ["./assets/app.js", "text/javascript; charset=utf-8"]],
-  ["/items.json", ["./public/items.json", "application/json; charset=utf-8"]],
-  ["/favicon.svg", ["./public/favicon.svg", "image/svg+xml"]]
+  ["/public/items.json", ["./public/items.json", "application/json; charset=utf-8"]],
+  ["/public/favicon.svg", ["./public/favicon.svg", "image/svg+xml"]]
 ]);
 
 async function readJsonBody(req, res) {
