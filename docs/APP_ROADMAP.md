@@ -1194,3 +1194,69 @@ This section supersedes the earlier snapshot in 22.8.
 - The next active gates are still P0 local laptop runtime, P0 private Neon verification, and P0 real browser walkthrough. P1 safe resume, location/time-zone normalization, participant access/export/correction route, admin/audit workspace, duplicate/support workflow, operational rate limits and backup/restore, adult product-volunteer rounds, and owner acceptance remain open as specified above.
 - Research R0–R8 remain deferred until explicit product-owner acceptance. No research-specific threshold or protocol item may block the application gates.
 
+
+
+---
+
+## 23. Engineering execution refresh and explicit acceptance criteria — 27 December 2026
+
+This section is the current execution addendum. It does not change the application-first sequencing in Sections 1–2 or authorize deployment/database writes.
+
+### 23.1 Repository changes in this batch
+
+| ID | Area | Change on `main` | Automated evidence | Remaining boundary |
+|---|---|---|---|---|
+| SEC-01 | Static HTTP security | Added restrictive Content-Security-Policy, frame denial, MIME sniffing protection, referrer policy, and permissions policy to static success/error responses. | Server smoke test asserts CSP, X-Frame-Options and X-Content-Type-Options. | Must verify browser compatibility and headers in the eventual approved hosting runtime. |
+| SEC-02 | API response security | Added restrictive API CSP and consistent security headers to JSON responses, retaining no-store behavior. | HTTP integration/smoke suite asserts API security headers. | Hosting proxy may add or override headers; verify final deployed response only after deployment is approved. |
+| OPS-01 | Windows/Neon runbook | Added `docs/WINDOWS_NEON_VERIFICATION_RUNBOOK.md` and linked it from README. | Documentation and command references reviewed against package scripts. | Owner must execute on the actual Windows laptop; Neon check is read-only. |
+| DOC-01 | Acceptance traceability | This section defines measurable exits for remaining P0/P1 work and preserves the distinction between repository-complete and externally verified. | Roadmap review. | External evidence is still required for laptop, Neon, browser/device and owner gates. |
+
+### 23.2 Parallel engineering task map
+
+| Lane | Task IDs | Parallel boundary | Required deliverable |
+|---|---|---|---|
+| M0 — API/security | M0-01 response headers; M0-02 request/body/origin contract; M0-03 secret/configuration failure tests | Independent from UX and documentation; avoid overlapping edits to shared handler files. | Hardened API behavior, negative tests, documented limits. |
+| M1 — Participant UX | M1-01 result rendering; M1-02 review/edit; M1-03 accessible responsive behavior; M1-04 resume architecture decision | Can proceed alongside M0/M2 after API contracts are stable. | Complete participant journey and browser evidence. |
+| M2 — Persistence/privacy | M2-01 Neon read-only verification; M2-02 deletion/expiry tests; M2-03 retention scheduler design; M2-04 access/correction/withdrawal route design | Code/docs can proceed independently; any Neon write requires separate owner authorization. | Persistence evidence, privacy request design, retention proof. |
+| M3 — Integrated QA | M3-01 browser E2E; M3-02 accessibility; M3-03 mobile/zoom; M3-04 fault/recovery | Begins after M0–M2 code contracts are stable. | Reproducible test evidence and resolved release blockers. |
+| M4 — Operations/hosting | M4-01 hosting decision; M4-02 rate-limit architecture; M4-03 backup/restore; M4-04 incident/rotation procedure | Design and local tests can proceed; provider configuration/deployment waits for owner approval. | Approved backend plan and operational evidence. |
+| M5/M6 | Volunteer feedback rounds; final regression; owner acceptance | Must wait for M3/M4 safety gates and a controlled approved test environment. | Multiple feedback/fix rounds and explicit owner acceptance. |
+
+### 23.3 Explicit acceptance criteria for remaining P0/P1 items
+
+| ID | Priority | Acceptance criteria (all required) |
+|---|---|---|
+| GATE-LOCAL | P0 | On owner's Windows laptop: Node 22.x; clean `npm ci`; `npm test` passes; server starts; health/static routes return expected status; synthetic Big Five-only and chart-consented paths complete; deletion works; no secret or raw birth/answer payload leaks. Record commit SHA and test counts. |
+| GATE-NEON-READ | P0 | Owner confirms dedicated project, `main` branch and `neondb` in console; private local env only; `npm run db:verify` succeeds and confirms expected table. This is read-only. |
+| GATE-NEON-WRITE | P0 | Separate explicit approval naming exact operation and target; only synthetic data; successful persistence, read/verification, deletion and absence afterward; redacted evidence. Until then this gate is NOT AUTHORIZED and must not be attempted. |
+| GATE-BROWSER | P0 | Current Chromium desktop and mobile-width walkthrough completes consent, 50 answers, review/edit, Big Five-only result, chart-consented result, deletion, keyboard flow, error states and restart/recovery; no console errors or critical visual defects. |
+| GATE-A11Y | P1 | Keyboard-only operation, visible focus, logical focus order, labels/instructions, 200% zoom and at least one screen-reader walkthrough; critical/serious issues fixed and regression-tested. |
+| GATE-HEADERS | P1 | CSP and security headers asserted in local tests and rechecked at approved host; no unsafe inline execution required; no mixed-content or unexpected third-party requests. |
+| GATE-RESUME | P1 | Approved draft design with explicit consent, encryption in transit/at rest, short documented TTL, deletion semantics and no cleartext browser storage; reload/resume/expiry/withdrawal tests pass. Do not implement browser-local plaintext persistence as a shortcut. |
+| GATE-TZ | P1 | Supported city/country inputs resolve to a documented IANA timezone using a reviewed source; historical timezone/DST behavior is tested; ambiguous/unknown places require participant confirmation; manually selected timezone remains visible and correctable. |
+| GATE-RIGHTS | P1 | Documented participant access/export/correction/withdrawal channel with identity-minimizing verification, status tracking and audit trail; deletion remains available by token; no public record enumeration. |
+| GATE-ADMIN | P1 | Admin authentication and least-privilege authorization; aggregate-first health/data-quality view; audited admin actions; no participant payload decryption or unrestricted search by default; negative authorization tests pass. |
+| GATE-DUPLICATE | P1 | Privacy-preserving duplicate policy documented; idempotency/replay behavior tested; no unnecessary identity collection and no false blocking of legitimate shared-device users. |
+| GATE-SUPPORT | P1 | Support/issue-reporting route published in the approved product environment; instructions explicitly tell users not to submit birth details, answer sets, deletion tokens or secrets. |
+| GATE-RATE | P1 | Rate limits at trusted edge/API boundary with documented proxy/IP trust model; assessment, deletion and cleanup have separate limits; 429 response and retry guidance tested; limits survive the chosen runtime model. |
+| GATE-BACKUP | P1 | Backup schedule, encryption, retention and access controls documented; restore drill to isolated non-production target succeeds; RPO/RTO and evidence recorded. |
+| GATE-RETENTION | P1 | Approved scheduler invokes cleanup with protected secret; unauthorized call rejected; expired synthetic row removed; non-expired row retained; repeat invocation is safe; no production scheduling until approved. |
+| GATE-VOLUNTEER | P1 | Only adults 18+ in an approved controlled test environment after safety gates; separate product-usability consent; feedback stored separately from research observations; at least two feedback/fix/regression rounds documented. |
+| GATE-OWNER | P1 | Evidence pack contains CI, laptop, database, browser, accessibility, security, operations and volunteer feedback; all release blockers closed; product owner explicitly records acceptance. |
+
+### 23.4 Current authorization and non-goals
+
+- Canonical branch remains `main`; do not create branches.
+- Repository code/documentation changes are allowed within the current task.
+- No deployment, GitHub Pages publication, hosting configuration, volunteer invitation, Neon migration, Neon write, cleanup invocation, role/grant change, branch creation, or database project setting change is authorized.
+- Neon verification may be run only as a read-only check by the owner on the private laptop after visually confirming the target.
+- Do not add an admin interface, draft persistence, geocoding, or rate limiting in a way that implies production-grade security without a selected hosting/trust model. Their acceptance criteria above require the correct architecture and evidence.
+- Research R0–R8 remain deferred. No research-only scientific or statistical gate is introduced into Phase A.
+
+### 23.5 Current status after this batch
+
+- Repository-level security-header implementation and regression assertions: implemented; pending CI result and browser compatibility verification.
+- Windows + Neon verification runbook: committed and linked.
+- P0 laptop, read-only Neon, and real-browser gates: open; require owner workstation/browser execution.
+- Neon write gate: explicitly not authorized.
+- Hosting, deployment, volunteer sessions and product-owner acceptance: remain on hold.
