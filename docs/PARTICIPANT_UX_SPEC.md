@@ -1,0 +1,60 @@
+# Participant UX Specification — BaZi Intelligence
+
+**Document ID:** BZI-PARTICIPANT-UX-001  
+**Version:** 1.0  
+**Date:** 27 December 2026  
+**Repository:** https://github.com/koenbroto25/bazi  
+**Canonical branch:** main
+
+## 1. UX direction
+
+The participant experience uses a contemporary editorial visual language: forest-green foundations, warm neutral surfaces, a restrained lime accent, clear sans-serif typography, compact information cards, rounded controls, and a visible progress system. The tone remains formal, calm, inclusive, and non-judgmental. No external font, paid UI package, analytics script, or third-party hosted asset is required.
+
+The design should feel current without imitating a social-media interface or turning a psychological questionnaire into a game. Motion is restrained and respects the operating system's reduced-motion preference.
+
+## 2. Participant journey
+
+1. **Landing and orientation:** a concise value statement, 50-item and time estimates, adult eligibility, and a clear explanation of what the assessment does.
+2. **Consent:** the age confirmation and Big Five processing consent are required. Birth-chart processing is a separate, optional choice. Declining chart consent does not block the Big Five assessment.
+3. **Questionnaire:** five items per page, ten pages total. Each item uses a five-point native radio group styled as large touch targets. The page displays the current section, question range, total answered count, progress bar, and scale anchors.
+4. **Validation:** a participant cannot advance from a page with unanswered items. The first missing response receives focus and a concise message explains what remains.
+5. **Review:** the participant can inspect every selected answer grouped by section and return directly to any section to make edits. No submission occurs before the explicit send action.
+6. **Optional birth data:** shown only after chart consent. The form retains the selected timezone and time-confidence fields required by the current calculation profile. Participants who cannot provide a credible birth time can return and continue without chart processing.
+7. **Processing and results:** the interface distinguishes successful Big Five scoring from optional chart status. The Big Five result remains descriptive and non-diagnostic; no chart-to-personality match score or personal fortune interpretation is displayed.
+8. **Privacy controls:** the deletion token is presented after submission with a copy action and a separate delete workflow.
+
+## 3. Interaction and privacy decisions
+
+- Answers are held in page memory while the participant completes and reviews the questionnaire. They are not written to localStorage or sessionStorage.
+- Answers are sent to the assessment API only after the review step and the participant's explicit submission action.
+- Required consents are not preselected. Optional chart consent is visually and semantically separate.
+- Birth-date validation prevents future dates and enforces the existing 18+ chart eligibility rule before submission; server validation remains authoritative.
+- Network or API errors return the participant to the relevant step without silently clearing the in-memory answers.
+- The token is shown only on the result page. Participants are instructed to save it because it is not recoverable from the interface later.
+
+## 4. Accessibility and responsive requirements
+
+- Indonesian document language, semantic headings, fieldsets and legends, native radio inputs, explicit labels, and skip-to-content navigation.
+- Keyboard-visible focus states for buttons, consent controls, response options, and form fields.
+- Accessible progressbar value and polite status announcements for answered counts and page completion.
+- Minimum touch-friendly response and action controls; mobile layout avoids tiny five-column text labels by separating numeric choices from the full scale legend.
+- Layout reflows at tablet and phone widths without horizontal scrolling.
+- Reduced-motion preference disables nonessential transitions and animation.
+- Errors are announced through alert/status regions and the participant is directed to the relevant field.
+
+## 5. Acceptance checklist
+
+- [ ] Landing page clearly explains the assessment, beta purpose, 18+ audience, retention, and separate birth-chart consent.
+- [ ] Participants can complete all 50 items in ten five-item sections.
+- [ ] Progress count reflects answers actually selected, not only the current page.
+- [ ] Unanswered items block advancement and are focused for correction.
+- [ ] Review displays the selected response for all 50 items and provides section-level editing.
+- [ ] Big Five-only completion never sends birth data.
+- [ ] Birth-chart data is collected only after optional chart consent and server validation remains in force.
+- [ ] API failures preserve in-memory answers and show a recoverable message.
+- [ ] Result, deletion-token copy, and deletion-request controls work on desktop and mobile.
+- [ ] Automated unit/static checks pass; manual keyboard, screen-reader, and real-device checks are still required before public beta.
+
+## 6. Release boundary
+
+This specification covers participant UX and frontend interaction. It does not activate formal research recruitment, establish psychometric norms, validate predictive claims about BaZi or Zi Wei Dou Shu, or authorize deployment. Product-owner acceptance, local Neon verification, browser/device QA, privacy/security checks, and deployment eligibility remain separate release gates.
