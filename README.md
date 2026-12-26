@@ -58,6 +58,7 @@ For local persistent testing:
 3. Generate a 32-byte encryption key with `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"` and put it in `DATA_ENCRYPTION_KEY_HEX`.
 4. Generate a separate deletion-token secret with `node -e "console.log(require('node:crypto').randomBytes(48).toString('base64url'))"` and put it in `DELETE_TOKEN_HMAC_SECRET`.
 5. Set `ALLOW_IN_MEMORY_DEV=false` when using Neon. Keep secrets only in local `.env` or the hosting provider's protected environment settings.
+6. Verify the database connection and expected table without reading participant records: `npm run db:verify`.
 
 The schema migration is `db/migrations/0001_initial.sql`. Do not create preview branches or reuse any other application's Neon project. The Vercel environment is not configured and production deployment remains deferred.
 
