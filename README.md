@@ -7,7 +7,7 @@ A lightweight, zero-paid-API web application for an adult volunteer beta:
 - Encrypted, pseudonymous storage in a dedicated Neon PostgreSQL project.
 - No LLM, paid AI API, hosted astrology API, analytics tracker, or third-party user login.
 
-This beta is product testing. It is **not** a formal research study and does not establish whether BaZi or Zi Wei Dou Shu can predict personality. Do not treat the beta submissions as the later confirmatory research dataset.
+This beta is application usability/technical testing only. It is **not** a formal research study and does not establish whether BaZi or Zi Wei Dou Shu can predict personality. Beta records are retained for no more than 30 days for product QA and then deleted; do not treat beta submissions as a later confirmatory research dataset.
 
 ## Status
 
