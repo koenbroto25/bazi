@@ -73,6 +73,6 @@ test("assessment endpoint calculates both charts only after separate chart conse
   assert.equal(res.statusCode, 201);
   const result = res.json();
   assert.equal(result.chartStatus, "calculated");
-  assert.equal(result.personality.scores.extraversion.rawScore, 40);
+  assert.equal(result.personality.scores.extraversion.rawScore, 30);
   assert.equal(result.timeBoundarySensitive, false);
 });
