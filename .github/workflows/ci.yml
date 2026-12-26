@@ -20,17 +20,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
       - name: Install pinned application dependencies
-        run: npm install --no-audit --no-fund
-      - name: Emit generated npm lockfile for repository pinning
-        run: |
-          node -e "const fs=require('fs'); const lock=fs.readFileSync('package-lock.json'); console.log('LOCKFILE_BASE64='+lock.toString('base64'))"
+        run: npm ci --no-audit --no-fund
       - name: Run unit and engine fixture tests
         run: npm test
         env:
           ALLOW_IN_MEMORY_DEV: "true"
       - name: Verify required app files
         run: |
+          test -s package-lock.json
+          test -s docs/PERSONALITY_MEASUREMENT_ENGINE.md
+          test -s tests/personality-integrity.test.js
           test -s index.html
           test -s assets/app.js
           test -s assets/app.css
