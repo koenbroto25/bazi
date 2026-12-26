@@ -1255,8 +1255,12 @@ This section is the current execution addendum. It does not change the applicati
 
 ### 23.5 Current status after this batch
 
-- Repository-level security-header implementation and regression assertions: implemented; pending CI result and browser compatibility verification.
-- Windows + Neon verification runbook: committed and linked.
+- Current canonical head for this batch: `a9cc72a765e2e54788f76047654bdf7c8b33183d` on `main`.
+- CI run **#102** for this head: **SUCCESS — 36 tests passed, 0 failed, 0 skipped** ([GitHub Actions](https://github.com/koenbroto25/bazi/actions/runs/52028150679)). Dependency installation, all unit/engine/API/HTTP tests, Neon verification-script syntax, committed-secret guard and required-file checks passed.
+- Intermediate CI runs #97–#101 were cancelled by the configured main-branch concurrency group as subsequent commits superseded them; they are not counted as failures or passes. The final consolidated run #102 is the acceptance evidence for this batch.
+- Repository-level security-header implementation and regression assertions: implemented and CI-verified; browser compatibility and approved-host header verification remain open.
+- Windows + Neon verification runbook: committed and linked from README.
 - P0 laptop, read-only Neon, and real-browser gates: open; require owner workstation/browser execution.
-- Neon write gate: explicitly not authorized.
-- Hosting, deployment, volunteer sessions and product-owner acceptance: remain on hold.
+- Neon write gate: explicitly not authorized. No migration, database write, cleanup invocation, or database configuration change was performed.
+- Hosting configuration, deployment, volunteer sessions and product-owner acceptance: remain on hold.
+- Research R0–R8 remain deferred.
