@@ -89,5 +89,7 @@ const server = createServer(async (req, res) => {
 });
 
 server.listen(port, "127.0.0.1", () => {
-  process.stdout.write(`Bazi Intelligence local preview: http://127.0.0.1:${port}\n`);
+  const address = server.address();
+  const actualPort = address && typeof address === "object" ? address.port : port;
+  process.stdout.write(`Bazi Intelligence local preview: http://127.0.0.1:${actualPort}\n`);
 });
