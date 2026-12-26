@@ -47,12 +47,17 @@ test("local Node server serves participant app, items, privacy page and API heal
   ]);
 
   assert.equal(home.status, 200);
+  assert.equal(home.headers.get("content-security-policy"), "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'");
+  assert.equal(home.headers.get("x-frame-options"), "DENY");
+  assert.equal(home.headers.get("x-content-type-options"), "nosniff");
   assert.match(await home.text(), /IPIP-BFM-50/);
   assert.equal(items.status, 200);
   assert.equal((await items.json()).length, 50);
   assert.equal(privacy.status, 200);
   assert.match(await privacy.text(), /Data yang diproses/);
   assert.equal(health.status, 200);
+  assert.equal(health.headers.get("content-security-policy"), "default-src 'none'; frame-ancestors 'none'; base-uri 'none'");
+  assert.equal(health.headers.get("cache-control"), "no-store");
   const healthData = await health.json();
   assert.equal(healthData.status, "ok");
   assert.equal(healthData.persistence, "memory");
