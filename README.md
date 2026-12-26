@@ -7,7 +7,7 @@ A lightweight, zero-paid-API web application for an adult volunteer beta:
 - Encrypted, pseudonymous storage in a dedicated Neon PostgreSQL project.
 - No LLM, paid AI API, hosted astrology API, analytics tracker, or third-party user login.
 
-This beta is application usability/technical testing only. It is **not** a formal research study and does not establish whether BaZi or Zi Wei Dou Shu can predict personality. Beta records are retained for no more than 30 days for product QA and then deleted; do not treat beta submissions as a later confirmatory research dataset.
+This beta is application usability/technical testing only. It is **not** a formal research study and does not establish whether BaZi or Zi Wei Dou Shu can predict personality. Beta records receive a 30-day expiry timestamp. After deployment, a daily cleanup job removes expired records when CRON_SECRET is configured; participants can also delete records earlier with their one-time token. Do not treat beta submissions as a later confirmatory research dataset.
 
 ## Status
 
@@ -67,9 +67,9 @@ The schema migration is `db/migrations/0001_initial.sql`. Do not create preview 
 - Personality consent and birth-chart consent are separate.
 - A participant can take the personality assessment without sending birth data.
 - Birth data and chart features are encrypted at application level before storage.
-- No name, email, phone number, IP address, or analytics identifier is collected by this MVP.
+- No name, email, phone number, or IP address is requested or stored as a participant field by this MVP. Hosting/database providers may process operational metadata under their own policies; no analytics tracker is installed.
 - Each submission receives a one-time deletion token.
-- Beta data is separated from formal research data and expires after 30 days.
+- Beta data is separated from formal research data and receives a 30-day expiry timestamp; automatic cleanup is activated only after deployment and CRON_SECRET setup.
 - The application displays Big Five results only; it does not display a fortune reading or chart-to-personality match score.
 - Results are self-report descriptions, not clinical diagnoses.
 
