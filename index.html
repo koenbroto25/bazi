@@ -41,7 +41,7 @@
 
       <div class="notice">
         <strong>Transparansi penggunaan data</strong>
-        <p>Proyek ini mempelajari perbedaan antara pengukuran kepribadian modern dan dua tradisi metafisika Tiongkok, yaitu BaZi (八字) dan Zi Wei Dou Shu (紫微斗數). Jika Anda memilih komponen chart, tanggal, jam, zona waktu, dan kategori jenis kelamin untuk perhitungan akan diproses di backend. Hasil chart tidak ditampilkan atau dipakai untuk mengubah skor Big Five pada versi beta ini.</p>
+        <p>Aplikasi beta ini menyediakan tes Big Five gratis dan menguji secara teknis dua engine chart tradisional Tiongkok, BaZi (八字) dan Zi Wei Dou Shu (紫微斗數). Ini adalah uji coba produk, bukan penelitian formal. Jika Anda memilih komponen chart, tanggal, jam, zona waktu, dan kategori jenis kelamin akan diproses di backend. Hasil chart tidak ditampilkan atau dipakai untuk mengubah skor Big Five.</p>
       </div>
 
       <div class="notice neutral">
@@ -50,7 +50,7 @@
           <li>Big Five adalah kuesioner laporan diri, bukan diagnosis klinis atau medis.</li>
           <li>Validitas prediktif BaZi dan Zi Wei Dou Shu belum terbukti secara memadai; aplikasi ini tidak menganggap keduanya benar.</li>
           <li>Partisipasi beta bersifat sukarela dan hanya untuk orang dewasa berusia 18 tahun ke atas.</li>
-          <li>Data beta disimpan terenkripsi paling lama 30 hari. Data ini tidak otomatis menjadi data penelitian formal.</li>
+          <li>Data beta disimpan terenkripsi paling lama 30 hari untuk debugging/QA aplikasi, lalu dihapus. Data ini tidak otomatis menjadi data penelitian formal.</li>
           <li>Anda dapat mengikuti tes psikologi tanpa mengirim data kelahiran.</li>
         </ul>
       </div>
@@ -62,12 +62,12 @@
         </label>
         <label class="check-row">
           <input id="personality-consent" type="checkbox" required>
-          <span>Saya setuju jawaban tes diproses untuk menghasilkan profil Big Five dan disimpan terenkripsi untuk keperluan uji coba aplikasi selama masa retensi yang dijelaskan.</span>
+          <span>Saya setuju jawaban tes diproses untuk menghasilkan profil Big Five dan disimpan terenkripsi paling lama 30 hari untuk uji coba serta perbaikan aplikasi.</span>
         </label>
         <div class="optional-consent">
           <label class="check-row">
             <input id="chart-consent" type="checkbox">
-            <span><strong>Saya juga setuju</strong> data kelahiran saya diproses oleh engine BaZi dan Zi Wei Dou Shu di backend. Saya memahami bahwa ini adalah sistem tradisional yang sedang dipelajari, bukan alat psikologi yang tervalidasi.</span>
+            <span><strong>Saya juga setuju</strong> data kelahiran saya diproses oleh engine BaZi dan Zi Wei Dou Shu di backend untuk pengujian teknis aplikasi. Saya memahami bahwa ini adalah sistem tradisional, bukan alat psikologi yang tervalidasi.</span>
           </label>
           <p class="field-help">Opsional. Jika tidak dicentang, Anda tetap dapat menyelesaikan tes Big Five tanpa mengisi data kelahiran.</p>
         </div>
