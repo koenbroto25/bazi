@@ -42,7 +42,24 @@ Do not put real volunteer data in local development. Use synthetic test inputs o
 
 ## Neon database
 
-The schema migration is `db/migrations/0001_initial.sql`. The production project is separate from all other applications. It must use only its default `main` branch. Never reuse another app's Neon project or commit a connection string to Git.
+A dedicated Neon Free project has been created for this application:
+
+- Project name: `bazi-intelligence-beta`
+- Project ID: `dark-dew-08749689`
+- Region: `aws-ap-southeast-1` (Singapore)
+- PostgreSQL: 17
+- Database: `neondb`
+- Default and only branch: `main`
+- Migration `db/migrations/0001_initial.sql`: applied and verified.
+
+For local persistent testing:
+1. Copy `.env.example` to `.env`.
+2. Copy the project connection string from the Neon console into `DATABASE_URL`. Use the `main` branch and `neondb` database. Never commit this value.
+3. Generate a 32-byte encryption key with `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"` and put it in `DATA_ENCRYPTION_KEY_HEX`.
+4. Generate a separate deletion-token secret with `node -e "console.log(require('node:crypto').randomBytes(48).toString('base64url'))"` and put it in `DELETE_TOKEN_HMAC_SECRET`.
+5. Set `ALLOW_IN_MEMORY_DEV=false` when using Neon. Keep secrets only in local `.env` or the hosting provider's protected environment settings.
+
+The schema migration is `db/migrations/0001_initial.sql`. Do not create preview branches or reuse any other application's Neon project. The Vercel environment is not configured and production deployment remains deferred.
 
 ## Participant and data rules
 
