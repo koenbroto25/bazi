@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#f6f5f1">
   <meta name="description" content="Tes kepribadian Big Five gratis. Beta aplikasi untuk membandingkan psikologi modern dan sistem tradisional BaZi serta Zi Wei Dou Shu secara transparan.">
   <title>Tes Kepribadian — BaZi Intelligence</title>
-  <link rel="icon" href="/public/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/app.css">
   <script type="module" src="/assets/app.js"></script>
 </head>
@@ -50,7 +50,7 @@
           <li>Big Five adalah kuesioner laporan diri, bukan diagnosis klinis atau medis.</li>
           <li>Validitas prediktif BaZi dan Zi Wei Dou Shu belum terbukti secara memadai; aplikasi ini tidak menganggap keduanya benar.</li>
           <li>Partisipasi beta bersifat sukarela dan hanya untuk orang dewasa berusia 18 tahun ke atas.</li>
-          <li>Data beta disimpan terenkripsi paling lama 30 hari untuk debugging/QA aplikasi, lalu dihapus. Data ini tidak otomatis menjadi data penelitian formal.</li>
+          <li>Data beta disimpan terenkripsi dengan masa retensi terjadwal 30 hari. Setelah deployment, pembersihan otomatis dijalankan harian; Anda juga dapat menghapus data lebih cepat menggunakan token. Data ini tidak otomatis menjadi data penelitian formal.</li>
           <li>Anda dapat mengikuti tes psikologi tanpa mengirim data kelahiran.</li>
         </ul>
       </div>
@@ -62,7 +62,7 @@
         </label>
         <label class="check-row">
           <input id="personality-consent" type="checkbox" required>
-          <span>Saya setuju jawaban tes diproses untuk menghasilkan profil Big Five dan disimpan terenkripsi paling lama 30 hari untuk uji coba serta perbaikan aplikasi.</span>
+          <span>Saya setuju jawaban tes diproses untuk menghasilkan profil Big Five dan disimpan terenkripsi dengan masa retensi terjadwal 30 hari untuk uji coba serta perbaikan aplikasi. Saya dapat menghapus lebih cepat menggunakan token.</span>
         </label>
         <div class="optional-consent">
           <label class="check-row">
@@ -190,7 +190,7 @@
 
   <footer class="footer">
     <div><strong>PERSONALITY LAB</strong><span>Beta aplikasi · Tidak untuk diagnosis atau keputusan penting.</span></div>
-    <a href="https://github.com/koenbroto25/bazi" target="_blank" rel="noopener noreferrer">Tentang proyek di GitHub ↗</a>
+    <span><a href="/privacy.html">Privasi & penggunaan data</a> · <a href="https://github.com/koenbroto25/bazi" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span>
   </footer>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>
