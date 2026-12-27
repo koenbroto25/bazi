@@ -64,6 +64,17 @@ test("headless browser completes the Big Five-only participant journey", async (
   assert.equal(await page.locator("#start-button").isDisabled(), true);
   await page.locator("#adult-confirm").check();
   await page.locator("#personality-consent").check();
+  try {
+    await page.waitForFunction(() => !document.querySelector("#start-button").disabled, null, { timeout: 5000 });
+  } catch {
+    const diagnostics = await page.evaluate(() => ({
+      adultConfirmed: document.querySelector("#adult-confirm").checked,
+      personalityConsent: document.querySelector("#personality-consent").checked,
+      buttonText: document.querySelector("#start-button").textContent,
+      toast: document.querySelector("#toast").textContent
+    }));
+    throw new Error("Consent/start readiness failed: " + JSON.stringify(diagnostics));
+  }
   await page.locator("#start-button").click();
   await page.locator("#question-panel").waitFor({ state: "visible" });
 
@@ -89,6 +100,17 @@ test("headless browser recovers an opted-in draft and deletes it with server con
   await page.locator("#adult-confirm").check();
   await page.locator("#personality-consent").check();
   await page.locator("#draft-consent").check();
+  try {
+    await page.waitForFunction(() => !document.querySelector("#start-button").disabled, null, { timeout: 5000 });
+  } catch {
+    const diagnostics = await page.evaluate(() => ({
+      adultConfirmed: document.querySelector("#adult-confirm").checked,
+      personalityConsent: document.querySelector("#personality-consent").checked,
+      buttonText: document.querySelector("#start-button").textContent,
+      toast: document.querySelector("#toast").textContent
+    }));
+    throw new Error("Draft consent/start readiness failed: " + JSON.stringify(diagnostics));
+  }
   await page.locator("#start-button").click();
   await page.locator("#question-panel").waitFor({ state: "visible" });
   await page.locator("#draft-code").waitFor();
