@@ -100,3 +100,13 @@ test("participant can export a result summary without raw answers, birth data, o
   assert.match(js, /chartResults: data\.chartResults \|\| null/);
   assert.doesNotMatch(js.slice(js.indexOf("function downloadResultSummary"), js.indexOf("function isAtLeast18")), /answers:|birthData:|deletionToken:|participantId:/);
 });
+
+
+test("privacy notice matches active consent version and accurately states self-service rights", async () => {
+  const privacy = await read("../public/privacy.html");
+  assert.match(privacy, /BZI-BETA-2026-12-27-v2/);
+  assert.match(privacy, /Kontrol mandiri yang tersedia saat ini adalah penghapusan menggunakan token/);
+  assert.match(privacy, /bukan ekspor lengkap seluruh catatan tersimpan/);
+  assert.match(privacy, /belum tersedia sebagai alur mandiri/);
+  assert.match(privacy, /Jangan mengirim token, jawaban tes, atau data kelahiran melalui issue publik/);
+});

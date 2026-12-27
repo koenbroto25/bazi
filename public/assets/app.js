@@ -548,7 +548,7 @@ function downloadResultSummary() {
   document.body.append(link);
   link.click();
   link.remove();
-  URL.revokeObjectURL(url);
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   status.textContent = "Ringkasan hasil berhasil disiapkan. Periksa folder unduhan perangkat Anda.";
 }
 
