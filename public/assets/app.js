@@ -117,17 +117,27 @@ function queueDraftSave(extra = {}) {
   return state.draftQueue;
 }
 
-async function removeDraft() {
+async function removeDraft({ strict = false } = {}) {
   if (state.draftToken) {
-    await fetch("/api/draft", {
-      method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "delete", resumeToken: state.draftToken })
-    }).catch(() => {});
+    try {
+      const response = await fetch("/api/draft", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "delete", resumeToken: state.draftToken })
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error || "Server belum mengonfirmasi penghapusan draft.");
+      if (typeof data.deleted !== "boolean") throw new Error("Respons penghapusan draft tidak valid.");
+    } catch (error) {
+      setDraftStatus("Penghapusan draft belum terkonfirmasi. Kode pemulihan tetap disimpan agar Anda masih dapat mengelola draft. " + error.message);
+      if (strict) throw error;
+      return false;
+    }
   }
   state.draftToken = null;
   state.draftConsent = false;
   sessionStorage.removeItem("bzi-draft-resume");
   updateDraftCode();
+  return true;
 }
 
 async function recoverDraft() {
@@ -737,8 +747,9 @@ async function submitAssessment(birthData) {
         (data.chartStatus !== "not_requested" && !data.chartResults)) {
       throw new Error("Respons hasil belum lengkap. Silakan coba kembali.");
     }
-    await removeDraft();
+    const draftRemoved = await removeDraft();
     renderResults(data);
+    if (!draftRemoved) toast("Hasil berhasil disimpan, tetapi penghapusan draft belum terkonfirmasi. Draft terenkripsi akan kedaluwarsa otomatis.");
   } catch (error) {
     state.submitting = false;
     if (birthData) {
@@ -1013,8 +1024,12 @@ document.querySelector("#resume-code").value = sessionStorage.getItem("bzi-draft
 document.querySelector("#copy-draft-code").addEventListener("click", () =>
   copyValue(document.querySelector("#draft-code").value, document.querySelector("#draft-status")));
 document.querySelector("#delete-draft").addEventListener("click", async () => {
-  await removeDraft();
-  setDraftStatus("Draft dihapus dari penyimpanan.");
+  try {
+    await removeDraft({ strict: true });
+    setDraftStatus("Server telah mengonfirmasi draft tidak lagi tersedia.");
+  } catch (error) {
+    setDraftStatus("Draft belum berhasil dihapus. Kode pemulihan tetap tersedia. " + error.message);
+  }
 });
 document.querySelector("#copy-access-token").addEventListener("click", () =>
   copyValue(document.querySelector("#participant-access-token").textContent, document.querySelector("#access-token-status")));
@@ -1022,8 +1037,13 @@ document.querySelector("#full-export-button").addEventListener("click", download
 document.querySelector("#apply-correction-button").addEventListener("click", applyParticipantCorrection);
 document.querySelector("#withdraw-button").addEventListener("click", withdrawParticipantConsent);
 
-document.querySelector("#restart-button").addEventListener("click", () => {
-  removeDraft();
+document.querySelector("#restart-button").addEventListener("click", async () => {
+  try {
+    await removeDraft({ strict: true });
+  } catch (error) {
+    toast("Tes belum direset karena penghapusan draft belum terkonfirmasi: " + error.message);
+    return;
+  }
   state.answers = {};
   state.result = null;
   state.page = 0;
