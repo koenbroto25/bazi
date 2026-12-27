@@ -136,7 +136,7 @@ test("participant UI exposes separately consented draft recovery, full rights, a
   assert.match(html, /id="full-export-button"/);
   assert.match(html, /id="apply-correction-button"/);
   assert.match(html, /id="withdraw-button"/);
-  assert.match(privacy, /daftar kota Indonesia yang terkurasi/);
+  assert.match(privacy, /[Dd]aftar kota Indonesia yang terkurasi/);
   assert.match(privacy, /Offset historis zona waktu dihitung/);
   assert.match(support, /KANAL BANTUAN PRIVAT/);
   assert.match(admin, /Token admin/);
