@@ -83,7 +83,7 @@ The full application requires protected backend compute for Node API handlers, B
 - [Vercel + Neon production verification](docs/VERCEL_NEON_PRODUCTION_VERIFICATION.md)
 - [P1 implementation design](docs/P1_IMPLEMENTATION_DESIGN.md)
 - [Operations, security, backup and incident runbook](docs/OPERATIONS_SECURITY_RUNBOOK.md)
-- [Optional local developer smoke test](docs/WINDOWS_NEON_VERIFICATION_RUNBOOK.md)
+- [Retired local verification runbook — superseded; do not execute](docs/WINDOWS_NEON_VERIFICATION_RUNBOOK.md)
 - [Research protocol BZI-RP-001](docs/RESEARCH_PROTOCOL_BAZI_ZIWEI_BIG_FIVE.md)
 - [Research traceability matrix](docs/RESEARCH_TRACEABILITY_MATRIX.md)
 - [Research data dictionary](docs/RESEARCH_DATA_DICTIONARY.md)

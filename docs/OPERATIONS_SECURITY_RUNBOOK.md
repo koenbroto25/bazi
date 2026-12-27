@@ -16,13 +16,7 @@
 
 No administrator token or role secret is required.
 
-Generate random values in a trusted local terminal:
-
-```bash
-node -e "const c=require('node:crypto'); console.log(c.randomBytes(48).toString('base64url'))"
-```
-
-Never put secret values in Git, issue comments, logs, screenshots or chat.
+Create each secret only through an approved secure secret-generation/password-manager facility and enter it directly into the authorized hosting secret manager. Do not generate, paste, or store Production secrets on the user's laptop. Never put secret values in Git, issue comments, logs, screenshots or chat. Any test-environment secrets must be separate from Production secrets and scoped to an isolated non-production database.
 
 **Rotation impact**
 - Rotating `DATA_ENCRYPTION_KEY_HEX` without versioned re-encryption makes existing ciphertext unreadable.
