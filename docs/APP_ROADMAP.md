@@ -749,11 +749,12 @@ The first engineering sequence should be:
 - Participant API, encrypted payload design, access/deletion credentials, draft/recovery and participant-rights routes, rate limiting, and metadata-only audit events.
 - GitHub Actions with pinned Node.js 22 dependencies, exact-HEAD regression tests, and remote-runner HTTP smoke coverage.
 - CI #166: **59 tests passed, 0 failed, 0 skipped** for exact HEAD `9ddab4290f3557809c57a51d258b400e3daffb93`; the transient server smoke test passed using isolated in-memory synthetic data.
+- CI #169: **59 tests passed, 0 failed, 0 skipped** for exact HEAD `4714f532efc5a073ed586c77de1f53f00130a11d`; remote HTTP journey exercised synthetic Big Five submission, encrypted record export, correction/versioning, deletion and post-delete access denial, plus draft create/save/recovery/token rotation/stale-token rejection/deletion and cross-origin/consent rejection. All data used isolated in-memory storage; no Neon connection or real participant data.
 - GitHub Actions updated to `actions/checkout@v5` and `actions/setup-node@v5`; no Node 20 deprecation warning in CI #166.
 - Repository and roadmap explicitly prohibit laptop execution and Vercel deployment before finalization plus explicit owner approval.
 
 **Still open before product acceptance / volunteer usability testing:**
-- Broader browser-level interaction, accessibility, mobile viewport, and end-to-end participant-journey coverage in remote CI.
+- Browser-level interaction, accessibility automation, and mobile viewport QA remain open. HTTP-level synthetic participant journeys now run in remote CI, but they do not simulate a real browser or prove responsive layout/assistive-technology behavior.
 - Verify persistent Neon behavior only in an approved isolated remote environment; current CI runtime smoke uses in-memory storage and does not prove Neon connectivity or persistence.
 - Review migration 0002, secret readiness, backup/PITR configuration, retention scheduling, and isolated restore evidence. Do not apply migrations or mutate Neon Production without separate explicit approval.
 - Complete security/privacy/operational review and resolve any P0/P1 defects.
@@ -1606,5 +1607,6 @@ This section records the product owner's explicit clarification and supersedes a
 ### 31.4 Verified evidence at this correction
 
 - Commit `28f0af33dee725ce2b6151774099d21280011a2e` had GitHub Actions run #160 **SUCCESS**: 59 tests passed, 0 failed, 0 skipped. This is exact-HEAD CI evidence only, not deployment or Production acceptance. [Run #160](https://github.com/koenbroto25/bazi/actions/runs/52053988058).
-- The runtime smoke test verifies page/assets responses, required security headers, 50 unique questionnaire items, no-store behavior, health readiness in isolated in-memory mode, unsupported API method rejection, and 404 behavior. CI #166: **SUCCESS — 59 tests passed, 0 failed, 0 skipped** for exact HEAD `9ddab4290f3557809c57a51d258b400e3daffb93`. The run also confirms the smoke test passed and the deprecated Node 20 action warning is gone. [Run #166](https://github.com/koenbroto25/bazi/actions/runs/52075662675).
+- CI #166 verified the base runtime smoke path: page/assets, headers, instrument, health/readiness, unsupported methods, and 404 behavior. [Run #166](https://github.com/koenbroto25/bazi/actions/runs/52075662675).
+- CI #169 extends the same remote HTTP smoke test with complete synthetic participant and draft lifecycles, including export, correction, deletion, recovery-token rotation, stale-token rejection, consent enforcement, and cross-origin rejection. **59 tests passed, 0 failed, 0 skipped** at exact HEAD `4714f532efc5a073ed586c77de1f53f00130a11d`. [Run #169](https://github.com/koenbroto25/bazi/actions/runs/52135902381).
 - No Vercel deployment, Preview project, Production change, or Neon Production migration was performed or authorized.
