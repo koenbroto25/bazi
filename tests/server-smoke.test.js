@@ -86,4 +86,125 @@ test("GitHub Actions runtime serves participant pages, assets, health and reject
   assert.equal(missing.status, 404);
   assert.equal(admin.status, 404);
   assert.equal(support.status, 404);
+
+  const originHeaders = { "Content-Type": "application/json", Origin: base };
+  const post = (path, body) => fetch(`${base}${path}`, {
+    method: "POST",
+    headers: originHeaders,
+    body: JSON.stringify(body)
+  });
+
+  const answers = Object.fromEntries(Array.from({ length: 50 }, (_, index) => [String(index + 1), 3]));
+  const assessment = await post("/api/assessment", {
+    adultConfirmed: true,
+    personalityConsent: true,
+    instrumentVersion: "IPIP-BFM-50-ID-v1",
+    answers,
+    birthChartConsent: false
+  });
+  assert.equal(assessment.status, 201, "synthetic Big Five assessment should persist in isolated memory");
+  const assessmentData = await assessment.json();
+  assert.equal(assessmentData.chartStatus, "not_requested");
+  assert.equal(assessmentData.chartResults, null);
+  assert.equal(assessmentData.personality.instrumentVersion, "IPIP-BFM-50-ID-v1");
+  assert.equal(Object.hasOwn(assessmentData, "answers"), false, "raw answers must not be echoed");
+  assert.equal(typeof assessmentData.accessToken, "string");
+  assert.equal(typeof assessmentData.deletionToken, "string");
+
+  const exported = await post("/api/participant", {
+    action: "export",
+    accessToken: assessmentData.accessToken
+  });
+  assert.equal(exported.status, 200);
+  const exportData = await exported.json();
+  assert.equal(exportData.format, "BZI-PARTICIPANT-EXPORT-V1");
+  assert.deepEqual(exportData.record.answers, answers);
+  assert.equal(exportData.record.birthData, null);
+  assert.equal(Object.hasOwn(exportData, "payload_ciphertext"), false);
+
+  const correctedAnswers = Object.fromEntries(Array.from({ length: 50 }, (_, index) => [String(index + 1), 4]));
+  const correction = await post("/api/participant", {
+    action: "correct",
+    accessToken: assessmentData.accessToken,
+    correction: { answers: correctedAnswers }
+  });
+  assert.equal(correction.status, 200);
+  assert.equal((await correction.json()).correctionVersion, 1);
+
+  const correctedExport = await post("/api/participant", {
+    action: "access",
+    accessToken: assessmentData.accessToken
+  });
+  assert.equal(correctedExport.status, 200);
+  assert.deepEqual((await correctedExport.json()).record.answers, correctedAnswers);
+
+  const deleted = await post("/api/delete", { token: assessmentData.deletionToken });
+  assert.equal(deleted.status, 200);
+  assert.equal((await deleted.json()).deleted, true);
+  const afterDelete = await post("/api/participant", {
+    action: "export",
+    accessToken: assessmentData.accessToken
+  });
+  assert.equal(afterDelete.status, 404, "deleted participant record must no longer be accessible");
+
+  const draftCreate = await post("/api/draft", {
+    action: "create",
+    draftConsent: true,
+    adultConfirmed: true,
+    personalityConsent: true,
+    answers: { "1": 2, "2": 4 },
+    page: 1,
+    chartConsent: false
+  });
+  assert.equal(draftCreate.status, 201);
+  const firstResumeToken = (await draftCreate.json()).resumeToken;
+  assert.equal(typeof firstResumeToken, "string");
+
+  const draftSave = await post("/api/draft", {
+    action: "save",
+    resumeToken: firstResumeToken,
+    answers: { "1": 2, "2": 4, "3": 5 },
+    page: 2,
+    chartConsent: false
+  });
+  assert.equal(draftSave.status, 200);
+
+  const draftRecovery = await post("/api/draft", {
+    action: "recover",
+    resumeToken: firstResumeToken
+  });
+  assert.equal(draftRecovery.status, 200);
+  const recovered = await draftRecovery.json();
+  assert.deepEqual(recovered.draft.answers, { "1": 2, "2": 4, "3": 5 });
+  assert.equal(recovered.draft.page, 2);
+  assert.notEqual(recovered.resumeToken, firstResumeToken, "recovery must rotate the resume token");
+
+  const staleRecovery = await post("/api/draft", {
+    action: "recover",
+    resumeToken: firstResumeToken
+  });
+  assert.equal(staleRecovery.status, 404, "rotated resume token must be single-use");
+
+  const draftDelete = await post("/api/draft", {
+    action: "delete",
+    resumeToken: recovered.resumeToken
+  });
+  assert.equal(draftDelete.status, 200);
+  assert.equal((await draftDelete.json()).deleted, true);
+
+  const crossOrigin = await fetch(`${base}/api/draft`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Origin: "https://attacker.example" },
+    body: JSON.stringify({ action: "create", draftConsent: true, adultConfirmed: true, personalityConsent: true, answers: {} })
+  });
+  assert.equal(crossOrigin.status, 403, "cross-origin state changes must be rejected");
+
+  const missingConsent = await post("/api/draft", {
+    action: "create",
+    draftConsent: false,
+    adultConfirmed: true,
+    personalityConsent: true,
+    answers: {}
+  });
+  assert.equal(missingConsent.status, 400, "draft storage requires separate explicit consent");
 });
