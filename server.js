@@ -6,6 +6,7 @@ import {
   handleDelete,
   handleHealth
 } from "./lib/http-handlers.js";
+import { handleDraft, handleParticipantRights, handleSupport, handleAdmin } from "./lib/participant-handlers.js";
 
 const port = Number(process.env.PORT || 3000);
 const SECURITY_HEADERS = {
@@ -48,12 +49,18 @@ async function readJsonBody(req, res) {
 }
 
 const server = createServer(async (req, res) => {
-  const pathname = new URL(req.url || "/", "http://127.0.0.1").pathname;
+  const parsedUrl = new URL(req.url || "/", "http://127.0.0.1");
+  const pathname = parsedUrl.pathname;
+  req.query = Object.fromEntries(parsedUrl.searchParams.entries());
   const apiHandlers = {
     "/api/health": handleHealth,
     "/api/assessment": handleAssessment,
     "/api/delete": handleDelete,
-    "/api/cleanup": handleCleanup
+    "/api/cleanup": handleCleanup,
+    "/api/draft": handleDraft,
+    "/api/participant": handleParticipantRights,
+    "/api/support": handleSupport,
+    "/api/admin": handleAdmin
   };
 
   if (apiHandlers[pathname]) {
