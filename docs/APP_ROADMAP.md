@@ -1264,3 +1264,68 @@ This section is the current execution addendum. It does not change the applicati
 - Neon write gate: explicitly not authorized. No migration, database write, cleanup invocation, or database configuration change was performed.
 - Hosting configuration, deployment, volunteer sessions and product-owner acceptance: remain on hold.
 - Research R0–R8 remain deferred.
+
+
+---
+
+## 24. Production-runtime correction and cloud verification — 27 December 2026
+
+This section supersedes earlier wording in Sections 22–23 that made a Windows laptop run or laptop-based Neon check a P0 production gate.
+
+### 24.1 Correct runtime boundary
+
+- Production architecture is Vercel static hosting + Vercel serverless API functions + Neon PostgreSQL.
+- The API entry points are api/assessment.js, api/delete.js, api/health.js and api/cleanup.js.
+- server.js is a local development/test harness only. There is no always-on production backend process that must run on the owner's laptop.
+- Laptop Node.js execution is optional developer tooling for reproducing defects. It is not a release gate and must not delay cloud verification.
+- Production acceptance must be based on the deployed Vercel project, deployed commit SHA, Production environment-variable inventory, live API/asset responses, browser behavior and Neon service state.
+
+### 24.2 Verification evidence completed in this session
+
+| Area | Result | Evidence / boundary |
+|---|---|---|
+| CI #103 | PASS | GitHub Actions run 52028204471 for commit e000f591b45dd6b82e3543d2d584cc0b60c1724b completed SUCCESS. |
+| Neon project | PASS — read-only | Project bazi-intelligence-beta, ID dark-dew-08749689. |
+| Neon branch | PASS — read-only | main, ID br-raspy-hall-bsji353u, default=true, state=ready. |
+| Neon database | PASS — read-only | neondb, PostgreSQL 17. |
+| Neon schema | PASS — read-only | public.beta_submissions exists with 11 expected columns, four indexes and chart_status CHECK constraint. |
+| Neon data | NOT READ | No participant rows or payloads were queried. |
+| Neon writes | NOT PERFORMED | No migration, INSERT, UPDATE, DELETE, cleanup, role/grant or project setting change. |
+| Vercel project identity | BLOCKED — access/scope | Connected Vercel team listing did not expose a BaZi project; project search returned zero BaZi projects. Visible deployments belonged to another project and were not used. |
+| Live deployment SHA/health/headers | NOT VERIFIED | Requires correct Vercel team/project scope and production URL. No deploy was triggered. |
+| Browser/accessibility | PENDING | Requires approved live Vercel URL and actual browser/screen-reader execution. |
+| Laptop execution | OPTIONAL | No longer treated as production prerequisite. |
+
+### 24.3 Documentation and architecture updates
+
+- Added docs/VERCEL_NEON_PRODUCTION_VERIFICATION.md with cloud-first read-only checks.
+- Added docs/P1_IMPLEMENTATION_DESIGN.md covering serverless-safe draft resume, IANA timezone normalization, participant rights/support, rate limiting, backup/restore and operational controls.
+- Reframed docs/WINDOWS_NEON_VERIFICATION_RUNBOOK.md as an optional local developer smoke test.
+- Updated README.md to identify Vercel serverless functions as the production runtime and to remove the laptop-runtime prerequisite.
+- These are documentation/architecture changes only. P1 application features are not yet represented as shipped code.
+
+### 24.4 Updated release gates
+
+| Gate | Updated state |
+|---|---|
+| Local laptop runtime | OPTIONAL developer diagnostic; not a production gate. |
+| Neon read-only project/schema verification | COMPLETE for project dark-dew-08749689 / main / neondb. |
+| Vercel project identity and deployed SHA | BLOCKED until the correct Vercel team/project is accessible. |
+| Production environment-variable inventory | PENDING Vercel project access; values must never be disclosed. |
+| Live health, static/API headers and runtime logs | PENDING approved Vercel project URL. |
+| Browser, mobile, keyboard, 200% zoom, screen reader | PENDING approved live URL and browser execution. |
+| Draft resume, timezone normalization, participant rights/support, rate limiting, backup/restore | DESIGN BASELINE DOCUMENTED; implementation and tests remain P1 work. |
+| Neon write/migration tests | NOT AUTHORIZED; no writes were attempted. |
+| Volunteer rounds and final owner acceptance | DEFERRED until cloud/browser/privacy/security gates close. |
+
+### 24.5 Required next execution
+
+1. Resolve the exact Vercel team and project connected to repository koenbroto25/bazi. Do not substitute unrelated deployments.
+2. Verify deployed Production SHA equals the approved GitHub main SHA.
+3. Verify required Production environment-variable names without revealing values.
+4. Run read-only GET checks for /, /privacy.html, /items.json and /api/health; inspect final response headers.
+5. Complete browser and accessibility checks against the live Vercel URL.
+6. Implement P1 features in separate reviewed code batches with isolated tests. Do not apply Neon migrations or run write tests without explicit authorization.
+7. Only after safety gates close, run approved synthetic write/delete tests, adult usability feedback rounds, regression and owner acceptance.
+
+No deployment, Neon write, migration, cleanup invocation, participant contact or volunteer session was performed in this batch.
