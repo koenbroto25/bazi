@@ -1,0 +1,110 @@
+import test, { before, after } from "node:test";
+import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
+import { chromium } from "playwright";
+
+let child;
+let browser;
+let baseUrl;
+let serverOutput = "";
+
+before(async () => {
+  child = spawn(process.execPath, ["server.js"], {
+    cwd: process.cwd(),
+    env: {
+      ...process.env,
+      PORT: "0",
+      NODE_ENV: "test",
+      DATABASE_URL: "",
+      ALLOW_IN_MEMORY_DEV: "true"
+    },
+    stdio: ["ignore", "pipe", "pipe"]
+  });
+  child.stdout.setEncoding("utf8");
+  child.stderr.setEncoding("utf8");
+  child.stdout.on("data", (chunk) => { serverOutput += chunk; });
+  child.stderr.on("data", (chunk) => { serverOutput += chunk; });
+
+  const deadline = Date.now() + 10000;
+  while (!baseUrl && Date.now() < deadline) {
+    const match = serverOutput.match(/http:\/\/127\.0\.0\.1:(\d+)/);
+    if (match) {
+      baseUrl = match[0];
+      break;
+    }
+    if (child.exitCode !== null) throw new Error(`Remote CI app server exited early: ${serverOutput}`);
+    await new Promise((resolve) => setTimeout(resolve, 50));
+  }
+  assert.ok(baseUrl, `Remote CI app server did not start: ${serverOutput}`);
+  browser = await chromium.launch({ headless: true });
+});
+
+after(async () => {
+  if (browser) await browser.close();
+  if (child && child.exitCode === null) child.kill("SIGTERM");
+});
+
+test("headless browser verifies keyboard entry and responsive viewport widths", async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await page.goto(baseUrl, { waitUntil: "networkidle" });
+  await page.keyboard.press("Tab");
+  assert.equal(await page.evaluate(() => document.activeElement.classList.contains("skip-link")), true);
+
+  for (const width of [320, 390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 844 });
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+    assert.equal(overflow, false, `page must not overflow horizontally at ${width}px`);
+  }
+  await page.close();
+});
+
+test("headless browser completes the Big Five-only participant journey", async () => {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  await page.goto(baseUrl, { waitUntil: "networkidle" });
+  assert.equal(await page.locator("#start-button").isDisabled(), true);
+  await page.locator("#adult-confirm").check();
+  await page.locator("#personality-consent").check();
+  await page.locator("#start-button").click();
+  await page.locator("#question-panel").waitFor({ state: "visible" });
+
+  for (let id = 1; id <= 50; id += 1) {
+    await page.locator(`#question-list input[name="q-${id}"][value="3"]`).check();
+    if (id % 5 === 0 && id < 50) await page.locator("#next-button").click();
+  }
+
+  await page.locator("#next-button").click();
+  await page.locator("#review-panel").waitFor({ state: "visible" });
+  assert.equal((await page.locator("#review-count").textContent()).trim(), "50 / 50");
+  await page.locator("#review-submit").click();
+  await page.locator("#result-panel").waitFor({ state: "visible", timeout: 15000 });
+  assert.equal(await page.locator("#scores-container .score-card").count(), 5);
+  assert.match(await page.locator("#chart-status").textContent(), /tidak diminta|tidak diproses|Big Five/i);
+  assert.ok((await page.locator("#deletion-token").textContent()).trim().length >= 20);
+  await page.close();
+});
+
+test("headless browser recovers an opted-in draft and deletes it with server confirmation", async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  await page.goto(baseUrl, { waitUntil: "networkidle" });
+  await page.locator("#adult-confirm").check();
+  await page.locator("#personality-consent").check();
+  await page.locator("#draft-consent").check();
+  await page.locator("#start-button").click();
+  await page.locator("#question-panel").waitFor({ state: "visible" });
+  await page.locator("#draft-code").waitFor();
+  await page.waitForFunction(() => document.querySelector("#draft-code").value.length >= 32);
+
+  await page.locator('#question-list input[name="q-1"][value="4"]').check();
+  await page.waitForFunction(() => document.querySelector("#draft-status").textContent.includes("Draft terakhir disimpan"));
+
+  await page.reload({ waitUntil: "networkidle" });
+  assert.ok((await page.locator("#resume-code").inputValue()).length >= 32);
+  await page.locator("#resume-button").click();
+  await page.locator("#question-panel").waitFor({ state: "visible" });
+  assert.equal(await page.locator('#question-list input[name="q-1"][value="4"]').isChecked(), true);
+
+  await page.locator("#delete-draft").click();
+  await page.waitForFunction(() => document.querySelector("#draft-status").textContent.includes("Server telah mengonfirmasi"));
+  assert.equal(await page.evaluate(() => sessionStorage.getItem("bzi-draft-resume")), null);
+  await page.close();
+});
