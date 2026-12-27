@@ -72,7 +72,19 @@ Chart output is a structured feature extraction from library results, not a byte
 - The initial beta does not collect name, email address, or phone number as participant fields.
 - Use synthetic birth details and response profiles for development/CI.
 
-## 5. What is and is not complete
+## 5. Participant operations schema added in migration 0002
+
+Migration `db/migrations/0002_participant_operations.sql` defines:
+- `access_token_hash` on completed submissions; only the HMAC digest is stored.
+- `beta_submission_versions` for encrypted pre-correction versions; participant deletion/expiry also removes these versions.
+- `beta_drafts` for separately consented encrypted partial answers and optional chart-consented birth data; 24-hour expiry and rotating one-time recovery digests.
+- `api_rate_limits` for HMACed route/identity buckets with atomic counters and expiry.
+- `support_tickets` for encrypted support messages and optional reply contacts with 30-day expiry.
+- `operational_audit_events` for metadata-only events, actor role and outcome.
+
+Completed records issue separate deletion and access credentials. The access credential supports full export, versioned correction, withdrawal and deletion. Raw credentials are returned once; only digests are persisted.
+
+## 6. What is and is not complete
 
 ### Complete for MVP persistence
 - A row can retain Big Five answers and results.
@@ -90,7 +102,7 @@ Chart output is a structured feature extraction from library results, not a byte
 
 Do not add an unprotected endpoint to list or decrypt submissions. A later export process must be separately authorized, access-controlled, audited, and designed to minimize re-identification risk.
 
-## 6. Live database verification snapshot
+## 7. Live database verification snapshot
 
 The Neon main branch was inspected read-only on 27 December 2026:
 
@@ -106,7 +118,7 @@ Zero records are expected before beta recruitment. Schema readiness must not be 
 
 A read-only schema/count check is not the same as running npm run db:verify from the local application runtime with the private Neon DATABASE_URL. That local environment check remains a release gate.
 
-## 7. Versioning policy
+## 8. Versioning policy
 
 - Use a new payload schema version when changing the JSON contract incompatibly.
 - Keep instrument, scoring, feature-schema, engine, convention, and encryption versions separate.
