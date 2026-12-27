@@ -25,10 +25,8 @@ document.querySelector("#admin-login").addEventListener("submit", async (event) 
     }
     document.querySelector("#admin-workspace").classList.remove("hidden");
     status.textContent = "Terautentikasi sebagai role " + adminRole + ".";
-    if (adminRole === "ops") {
-      document.querySelector("#load-tickets").disabled = true;
-      document.querySelector("#load-tickets").title = "Role ops tidak memiliki akses ke tiket bantuan.";
-    }
+    document.querySelector("#load-tickets").disabled = adminRole === "ops";
+    document.querySelector("#load-tickets").title = adminRole === "ops" ? "Role ops tidak memiliki akses ke tiket bantuan." : "";
   } catch (error) {
     adminToken = ""; adminRole = ""; document.querySelector("#admin-token").value = ""; status.textContent = error.message;
   }

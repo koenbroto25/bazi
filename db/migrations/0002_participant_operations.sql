@@ -1,5 +1,6 @@
 ALTER TABLE beta_submissions
-  ADD COLUMN IF NOT EXISTS access_token_hash TEXT;
+  ADD COLUMN IF NOT EXISTS access_token_hash TEXT,
+  ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW();
 
 CREATE UNIQUE INDEX IF NOT EXISTS beta_submissions_access_token_hash_uidx
   ON beta_submissions (access_token_hash)
