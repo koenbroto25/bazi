@@ -1389,3 +1389,40 @@ Regression tests can be added while implementing a feature, but the comprehensiv
 - The current CI result must be read from the exact candidate commit; queued, pending, cancelled or stale runs are not PASS evidence.
 - Product P0/P1 inventory remains the implementation checklist. Each item must be closed with code and a concrete acceptance criterion, not documentation-only status changes.
 - No deployment, Neon Production write, volunteer data collection or formal research execution is authorized by this roadmap update.
+
+
+---
+
+## 26. Product implementation register — 27 December 2026
+
+This register records code-backed progress without changing the governing sequence in Section 25.
+
+### 26.1 Implemented in the current product-finalization work
+
+| Area | Implemented change | Evidence | Boundary |
+|---|---|---|---|
+| Participant result portability | Added a JSON download for the participant-visible Big Five scores and available structured chart results. | `public/index.html`, `public/assets/app.js`, mirrored root assets; regression assertions in `tests/participant-ux.test.js`. | Explicit field allowlist excludes raw answers, entered birth data, participant ID and deletion token. This is a result summary, not a full-record export. |
+| Deletion privacy | Successful deletion now clears rendered scores, chart output, provenance, deletion token and participant record from the current page. | `public/assets/app.js`; regression assertions in `tests/participant-ux.test.js`. | Does not erase browser downloads or screenshots the participant previously saved. |
+| Privacy notice accuracy | Privacy notice now matches consent version `BZI-BETA-2026-12-27-v2` and clearly states which participant rights controls are and are not available. | `public/privacy.html`; privacy assertions in `tests/participant-ux.test.js`. | Full access, correction and withdrawal workflows are still not implemented; the page warns against posting sensitive details in public repository issues. |
+| Repository asset parity | Root compatibility HTML/JS assets are kept byte-aligned with the deployed `public/` assets. | Existing parity test plus mirrored file updates. | CI evidence must match the final candidate SHA. |
+
+### 26.2 Remaining product implementation — open, not accepted
+
+| Workstream | Current state | Required implementation before product freeze |
+|---|---|---|
+| Safe resume | Not implemented. Answers currently remain in page memory and are lost after reload/closing the tab. | Explicit separate draft-save consent, encrypted server-side draft storage, opaque high-entropy recovery credential, 24-hour expiry, rotation, atomic recovery/deletion, completion cleanup and isolated migration/API tests. |
+| Participant full data rights | Partial. Deletion token workflow exists; result-summary download is available. | Verified access/full export, correction, withdrawal and consent-history workflows with privacy-safe support handling. |
+| Timezone/location | Manual selection of Asia/Jakarta, Asia/Makassar or Asia/Jayapura; no location resolver. | Reviewed IANA time-zone resolution, historical offset handling, ambiguous-place confirmation and convention/version provenance, or a deliberate documented MVP limitation approved by the owner. |
+| Admin workspace | No production-grade admin interface or identity boundary. | Decide the actual operator identity/authentication model, least-privilege authorization, audit events and safe operational actions before building UI. Do not use hidden routes or static shared passwords. |
+| Rate limiting | Not implemented as a trusted distributed control. | Select and implement a trusted Vercel edge/API or database-backed strategy, with abuse limits, 429 behavior and tests. |
+| Backup/restore and incident response | Operational evidence remains incomplete. | Document backup guarantees, RPO/RTO, access boundaries, secret rotation and incident workflow; perform restore drill only against an isolated target. |
+| Help/support | Privacy notice describes the public-repository contact route but prohibits sending sensitive information there. | Establish a private support/data-rights channel and operational response procedure before wider beta access. |
+| Browser/accessibility acceptance | Automated/static coverage exists; real browser, screen-reader and device checks remain pending. | Execute the full keyboard, screen-reader, responsive, zoom and browser matrix against the approved candidate/runtime. |
+
+### 26.3 CI and release boundary
+
+- CI #112: SUCCESS for commit `017f6facf3f46223cb10296e70d74a7cda189b24`; it includes the result-summary export implementation and its initial regression assertions. [Run #112](https://github.com/koenbroto25/bazi/actions/runs/52030389956).
+- CI #113: SUCCESS for commit `4eda5083eb75cd8eadc51057bf4db83140277a7c); it includes the privacy notice alignment and its regression assertions. [Run #113](https://github.com/koenbroto25/bazi/actions/runs/52030455835).
+- CI #114 is the run associated with the subsequent local-result-clearing commit; its state must be checked before treating that change as CI-verified. [Run #114](https://github.com/koenbroto25/bazi/actions/runs/52030509495).
+- None of these individual CI passes means the product is complete or that the comprehensive post-freeze test phase has started.
+- No Vercel deployment, Neon Production write/migration, cleanup invocation, participant contact or formal research execution was performed.

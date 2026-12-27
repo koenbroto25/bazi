@@ -61,6 +61,13 @@ The design should feel current without imitating a social-media interface or tur
 - [ ] Result, deletion-token copy, and deletion-request controls work on desktop and mobile.
 - [ ] Automated unit/static checks pass; manual keyboard, screen-reader, and real-device checks are still required before public beta.
 
-## 6. Release boundary
+## 6.1 Additional participant controls implemented during product finalization
+
+- The result page provides a JSON summary download containing the participant-visible Big Five scores and available chart outputs. It excludes raw questionnaire answers, entered birth details, participant identifiers and deletion credentials. It is not a full-record export.
+- After the server confirms deletion, the page clears locally rendered scores, chart results, provenance and the deletion credential. This does not erase copies previously downloaded or captured by the participant.
+- The privacy notice uses the active consent version and explicitly states that full access, correction and withdrawal are not yet available as self-service workflows.
+- These changes have regression assertions in `tests/participant-ux.test.js`; the final candidate still requires CI and comprehensive browser/privacy/accessibility acceptance.
+
+## 7. Release boundary
 
 This specification covers participant UX and frontend interaction. It does not activate formal research recruitment, establish psychometric norms, validate predictive claims about BaZi or Zi Wei Dou Shu, or authorize deployment. Product-owner acceptance, local Neon verification, browser/device QA, privacy/security checks, and deployment eligibility remain separate release gates.
