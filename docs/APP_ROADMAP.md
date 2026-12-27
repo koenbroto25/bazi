@@ -1333,41 +1333,59 @@ No deployment, Neon write, migration, cleanup invocation, participant contact or
 
 ---
 
-## 25. Synthetic-first application completion — 27 December 2026
+## 25. Product finalization first, testing second — 27 December 2026
 
-This section sets the active execution order. It supersedes deployment-first interpretations of earlier release-gate wording.
+This section establishes the governing delivery sequence and supersedes any earlier wording that makes synthetic test completion a prerequisite to finishing product functionality.
 
-### 25.1 Delivery order
+### 25.1 Governing order
 
-1. Complete repository-level product requirements and serverless API contracts.
-2. Expand synthetic end-to-end tests across participant journeys, validation, chart engines, encryption, deletion, retention, failure handling and asset integrity.
-3. Fix every reproducible P0/P1 defect found by those tests; add a regression test for each fix.
-4. Complete participant UX, accessibility and responsive behavior through automated checks and synthetic browser fixtures.
-5. Verify code/asset synchronization, CI and security checks on the single main branch.
-6. Prepare a final synthetic acceptance report and owner review.
-7. **Only after application completeness is accepted, configure and deploy to Vercel as the final release stage**, then perform the approved Neon production connection checks.
+1. **Finalize the product.** Complete all agreed application functionality and user journeys across Big Five, BaZi, Zi Wei, participant UX, privacy controls, admin operations, and runtime/operational features.
+2. Close the product implementation gaps recorded as P0/P1. Update code, UX, API contracts, and documentation together. Regression tests may be added alongside code changes to prevent known defects from returning, but the comprehensive test-and-acceptance phase does not start until the product candidate is functionally complete.
+3. **Freeze a product candidate.** Record the implemented feature inventory, known limitations, dependencies, environment assumptions, and outstanding external gates. Do not describe unimplemented features as complete.
+4. **Test after product finalization.** Run the comprehensive synthetic test suite across unit, integration, end-to-end, security, privacy, accessibility, responsive UX, failure recovery, and serverless behavior.
+5. Fix test findings and repeat relevant tests until all product acceptance criteria pass. CI evidence must correspond to the final candidate commit.
+6. Complete approved local/device/browser verification and owner review where required.
+7. **Deploy to Vercel only as the final stage**, after product acceptance and explicit owner authorization. Production Neon changes remain separately gated by explicit approval.
 
-### 25.2 Explicit deployment hold
+### 25.2 Product finalization scope
 
-- Vercel deployment, project configuration, Production environment-variable changes and domain changes are deferred to the final stage.
-- Do not trigger deployment or modify Vercel settings while completing synthetic tests.
-- Neon Production remains read-only and is not used for synthetic write/delete/retention tests.
-- Synthetic persistence and retention tests use the isolated in-memory adapter or a disposable test database only.
-- Local laptop runtime is optional. CI and automated test fixtures are the primary repeatable engineering evidence.
-- Adult volunteer usability rounds and owner acceptance happen after safety, privacy and synthetic regression gates; they are not replaced by synthetic tests.
+Product implementation must close the following functional areas before the comprehensive test phase:
 
-### 25.3 Synthetic API hardening batch
+- Big Five: consent, 50-item questionnaire, review/edit, scoring, result presentation, recovery and deletion.
+- BaZi and Zi Wei: birth-data flow, explicit optional consent, calculation adapters, structured results, independent engine status, convention/version provenance, and partial-failure handling.
+- Participant experience: complete navigation, clear validation, result and privacy controls, responsive layouts, accessible semantics, and help/support path.
+- Privacy and participant rights: data minimization, access/export/correction/withdrawal/deletion workflows, consent-version records, retention behavior and participant-facing explanations.
+- Admin/operations: least-privilege role boundaries, operational status, minimal audit trail, issue handling, duplicate controls and safe administrative actions.
+- Runtime/security: request validation and limits, same-origin protection, rate limiting, safe error behavior, secrets/configuration handling, backup/restore and incident procedures appropriate to the chosen hosting architecture.
+- Data and time handling: supported timezone conventions, explicit limitations, normalization policy, and traceable calculation inputs without collecting unnecessary location detail.
 
-- Assessment and deletion handlers now independently require application/json, even when the hosting platform has already parsed the body.
-- Both handlers enforce a 96 KiB serialized request-body limit for object and string body representations.
-- Oversized requests return HTTP 413; malformed/missing bodies return HTTP 400; unsupported media types return HTTP 415.
-- Added synthetic regression coverage for method, content-type, malformed/oversized body, cross-origin, adult/consent/answer validation, privacy of Big Five-only responses, deletion idempotency, and protected expiry cleanup.
-- These checks use only synthetic payloads and the in-memory adapter. They do not connect to Neon or call production cleanup.
+### 25.3 Comprehensive testing phase — starts after product candidate freeze
 
-### 25.4 Current state and next gates
+The post-finalization test phase uses synthetic fixtures and isolated test storage. It covers:
 
-- Implementation commit: pending CI result.
-- Synthetic API negative-path and retention suite: added; CI must report its final count before this batch is marked verified.
-- Full P1 application scope remains open: safe draft resume, timezone normalization, participant rights/export/correction/withdrawal, minimal admin/audit, duplicate handling, support route, rate limiting, backup/restore and incident operations.
-- P1 features must be implemented as product functionality, not closed by documentation alone.
-- Deployment remains the final stage and is not part of the current work batch.
+- unit and deterministic calculation tests for Big Five, BaZi and Zi Wei;
+- full participant journeys for Big Five-only and chart-consented submissions;
+- invalid, boundary, malformed, oversized, duplicate and replayed requests;
+- partial engine failure, storage failure, timeout and retry behavior;
+- consent enforcement, adult eligibility, data minimization, encryption, access controls, deletion and expiry;
+- admin authorization, auditability and abuse controls;
+- keyboard, screen-reader, mobile/responsive and browser compatibility checks;
+- serverless function contracts, cron authorization and deployment artifact integrity.
+
+Regression tests can be added while implementing a feature, but the comprehensive pass/fail acceptance run occurs against the frozen product candidate. A passing CI run on an earlier commit does not certify a later candidate.
+
+### 25.4 Deployment and production hold
+
+- Vercel deployment, project configuration, production environment-variable changes and domain changes are deferred until the final deployment stage.
+- Do not trigger deployment or modify Vercel settings during product implementation or synthetic testing.
+- Neon Production must not be used for synthetic writes, deletion, retention cleanup, migrations or destructive verification.
+- Synthetic persistence and retention tests use in-memory storage or a disposable test database.
+- Local laptop runtime is optional during product implementation; it may be used for the later approved device/browser verification.
+- Adult-volunteer product usability rounds and owner acceptance are subsequent release gates; synthetic tests do not replace them.
+
+### 25.5 Current implementation evidence
+
+- The serverless API hardening batch and eight synthetic API/retention tests have been added to the repository. These are regression safeguards created during implementation, not a declaration that the comprehensive test phase has begun or passed.
+- The current CI result must be read from the exact candidate commit; queued, pending, cancelled or stale runs are not PASS evidence.
+- Product P0/P1 inventory remains the implementation checklist. Each item must be closed with code and a concrete acceptance criterion, not documentation-only status changes.
+- No deployment, Neon Production write, volunteer data collection or formal research execution is authorized by this roadmap update.
