@@ -26,9 +26,12 @@ function answers(value = 3) {
   return Object.fromEntries(Array.from({ length: 50 }, (_, i) => [String(i + 1), value]));
 }
 
+let syntheticRequestSequence = 0;
 function request(body, overrides = {}) {
+  syntheticRequestSequence += 1;
   return {
     method: "POST",
+    ip: "198.51.100." + syntheticRequestSequence,
     headers: {
       host: "bazi.example.test",
       origin: "https://bazi.example.test",

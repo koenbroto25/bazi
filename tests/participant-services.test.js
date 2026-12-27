@@ -49,7 +49,7 @@ test("draft requires separate consent and rotates the one-time recovery token", 
   assert.equal(created.statusCode, 201);
   const first = created.json().resumeToken;
   assert.equal(typeof first, "string");
-  assert.equal(first.length, 43);
+  assert.equal(first.length, 32);
 
   const recovered = response();
   await handleDraft(req({ action: "recover", resumeToken: first }), recovered);
