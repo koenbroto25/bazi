@@ -93,7 +93,7 @@ async function createDraft() {
   setDraftStatus("Draft tersimpan terenkripsi sampai " + new Date(data.expiresAt).toLocaleString("id-ID") + ". Kode pemulihan ditampilkan satu kali dan telah disimpan di session tab ini.");
 }
 
-function queueDraftSave() {
+function queueDraftSave(extra = {}) {
   if (!state.draftConsent || !state.draftToken) return;
   state.draftQueue = state.draftQueue.catch(() => {}).then(async () => {
     const currentToken = state.draftToken;
@@ -862,7 +862,7 @@ document.querySelector("#birth-date").max = (function localDateString() {
   return today.getFullYear() + "-" + pad(today.getMonth() + 1) + "-" + pad(today.getDate());
 })();
 
-document.querySelector("#birth-form").addEventListener("submit", (event) => {
+document.querySelector("#birth-form").addEventListener("submit", async (event) => {
   event.preventDefault();
   const birthData = {
     date: document.querySelector("#birth-date").value,
