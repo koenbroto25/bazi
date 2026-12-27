@@ -110,7 +110,7 @@ test("private support requests are encrypted and role-gated admin can review the
   await handleSupport(req({
     category: "technical", message: "Tombol navigasi tidak merespons pada perangkat saya.", contact: "participant@example.test"
   }), support);
-  assert.equal(support.statusCode, 201);
+  assert.equal(support.statusCode, 201, JSON.stringify(support.json()));
   const ticketId = support.json().ticketReference;
 
   const ownerToken = "synthetic-owner-admin-token-that-is-long-enough";
