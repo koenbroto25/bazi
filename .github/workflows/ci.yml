@@ -23,6 +23,10 @@ jobs:
           cache: npm
       - name: Install pinned application dependencies
         run: npm ci --no-audit --no-fund
+      - name: Install pinned headless browser runtime
+        run: |
+          npm install --no-save --package-lock=false --ignore-scripts playwright@1.57.0
+          npx playwright install --with-deps chromium
       - name: Run unit and engine fixture tests
         run: npm test
         env:
