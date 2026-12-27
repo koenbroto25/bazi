@@ -1466,6 +1466,13 @@ This section records code-backed progress for the six P1 areas. It does not waiv
 
 - CI #142: SUCCESS — 54 tests passed, 0 failed, 0 skipped, for commit `3f75be04d3568ca3fcd87a504183d71984d84034`. [Run #142](https://github.com/koenbroto25/bazi/actions/runs/52037538565).
 - CI #143: SUCCESS for commit `474c7c178131a23e10ce12636d9b4d4e9a2ef990`. [Run #143](https://github.com/koenbroto25/bazi/actions/runs/52037576932).
-- Later commits add Indonesian city mapping and correct its validation implementation; their exact-head CI result must be checked before acceptance.
+- CI #149: SUCCESS — 60 tests passed, 0 failed, 0 skipped, for exact HEAD commit `e74fa7b45e2d67fe34cc79d99d9735ed36dd0031`. [Run #149](https://github.com/koenbroto25/bazi/actions/runs/52037926459). This includes the Indonesian city mapping and validation-order correction.
 - This is implementation regression evidence, not the comprehensive post-freeze acceptance phase.
 - Vercel deployment, Neon Production migration, secret configuration, backup/restore drill, live browser verification, support-operator assignment and owner acceptance remain open.
+
+
+### 27.5 Latest implementation hardening
+
+- Successful participant deletion/withdrawal now also clears the in-memory answer object, birth form values, access/deletion credentials and rendered results.
+- Readiness now checks the presence of the participant-operations schema, including submission update timestamps and audit role attribution; it returns a generic not-ready state rather than database errors.
+- The exact-head CI #149 evidence above covers the city/time normalization implementation. Subsequent hardening commits require their own exact-head CI result.

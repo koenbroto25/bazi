@@ -93,14 +93,13 @@ Completed records issue separate deletion and access credentials. The access cre
 - Consent version, instrument version, encryption version, deletion digest, and expiry are recorded.
 - AES-GCM round-trip and schema-contract tests validate the stored bundle.
 
-### Not yet implemented
-- Admin retrieval/decryption interface.
-- Participant export/research export pipeline.
-- Normalized analytic tables or SQL-queryable trait/chart feature columns.
-- Role-based admin access and audit trail for reading sensitive results.
-- Backups/restore verification and formal research data governance.
+### Remaining external/advanced gates
+- Per-person SSO and named administrator identity; current admin access is role-scoped bearer-token authentication.
+- Backup/PITR policy verification and an isolated restore drill; repository procedures do not substitute for Neon provider configuration or measured RPO/RTO.
+- Normalized analytic tables or SQL-queryable trait/chart feature columns; these remain outside the application beta scope.
+- Formal research data governance and a separate research export pipeline.
 
-Do not add an unprotected endpoint to list or decrypt submissions. A later export process must be separately authorized, access-controlled, audited, and designed to minimize re-identification risk.
+There is no admin endpoint to list or decrypt all participant submissions. Participant exports require the participant's own high-entropy access credential; admin APIs expose only aggregate counts and support tickets under role authorization.
 
 ## 7. Live database verification snapshot
 
