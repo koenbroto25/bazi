@@ -1426,3 +1426,46 @@ This register records code-backed progress without changing the governing sequen
 - CI #114 is the run associated with the subsequent local-result-clearing commit; its state must be checked before treating that change as CI-verified. [Run #114](https://github.com/koenbroto25/bazi/actions/runs/52030509495).
 - None of these individual CI passes means the product is complete or that the comprehensive post-freeze test phase has started.
 - No Vercel deployment, Neon Production write/migration, cleanup invocation, participant contact or formal research execution was performed.
+
+
+---
+
+## 27. Participant and operations P1 implementation batch — 27 December 2026
+
+This section records code-backed progress for the six P1 areas. It does not waive the post-finalization comprehensive test, production migration, operational or owner-approval gates.
+
+### 27.1 Implemented in repository code
+
+| Area | Code-backed implementation | Evidence |
+|---|---|---|
+| 1. Safe resume | Separate optional draft consent; AES-256-GCM encrypted draft payload; 24-hour rolling expiry; opaque high-entropy recovery code; HMAC-only token storage; recovery rotates the code; autosave updates the payload without rotating the active code on every keystroke; cleanup removes expired drafts. Drafts may include birth data only when chart consent is also active. | `lib/participant-handlers.js`, `lib/db.js`, `db/migrations/0002_participant_operations.sql`, participant UI in `public/assets/app.js`. |
+| 2. Participant rights | Separate access credential; full encrypted-record export after proof of control; correction by importing a corrected export, archiving the previous ciphertext version; withdrawal and deletion; successful deletion clears locally rendered results and credentials. | `/api/participant`, `lib/participant-handlers.js`, `lib/db.js`, `public/assets/app.js`. |
+| 3. Location/time normalization | NFKC/canonical whitespace normalization for entered location; curated mapping for common Indonesian cities to WIB/WITA/WIT with mismatch rejection; IANA zone validation; historical offset conversion at the birth date; nonexistent and ambiguous wall-clock times rejected. | `lib/validation.js`, `lib/engines.js`, `tests/validation.test.js`. |
+| 4. Admin/auth/audit | Role-scoped bearer authentication for owner/privacy/ops using SHA-256 token digests and constant-time comparison; owner/ops aggregate summary; owner/privacy support inbox; metadata-only audit events with actor role; no admin endpoint for global raw participant retrieval. | `/api/admin`, `public/admin.html`, `public/assets/admin.js`, `lib/participant-security.js`, `lib/db.js`. |
+| 5. Rate limits/monitoring | Per-route atomic database-backed limits; HMACed request identity; fail-closed behavior if trusted request IP or rate-limit storage is missing; cleanup for expired buckets; redacted operational event logs; readiness checks verify the new schema. | `lib/db.js`, `lib/http-handlers.js`, `lib/participant-handlers.js`, `lib/observability.js`. |
+| 6. Private support | Private participant form; encrypted message and optional reply email; 30-day expiry; privacy/owner-only ticket read/status workflow; no tokens or assessment payloads accepted in the support message. | `/support.html`, `/admin.html`, `/api/support`, `/api/admin`, `lib/participant-handlers.js`. |
+
+### 27.2 Explicit design boundaries and limitations
+
+- The Indonesian city map is curated, not a global geocoder. Known Indonesian city names are checked against their mapped time zone. Unknown or international places require the participant to choose and confirm the correct IANA zone. No silent geocoding or guessed coordinates are used.
+- BaZi receives the selected IANA zone and historical normalized offset. Zi Wei continues to use the local civil wall-clock input required by the pinned `iztro` adapter; no true-solar-time correction is claimed.
+- Admin access is role-scoped shared bearer-token authentication, not per-person SSO. Owner/privacy/ops secrets must be generated separately and stored as SHA-256 digests in the correct secret manager.
+- Support tickets do not send email notifications. A designated privacy/owner operator must monitor the admin workspace and arrange private replies.
+- Rate limiting requires a trusted `req.ip` supplied by the Vercel adapter. If it is absent, Production requests fail closed; do not trust arbitrary forwarded headers as a workaround.
+- Backup policy, Neon PITR entitlement, approved RPO/RTO and a real restore drill cannot be completed from repository code alone. They require owner-controlled Neon/hosting configuration and an isolated restore target.
+
+### 27.3 Migration and production gate
+
+- Migration `db/migrations/0002_participant_operations.sql` is committed and includes access-token hashes, encrypted draft and support tables, encrypted correction versions, rate-limit buckets, role-attributed audit events and update timestamps.
+- Migration 0002 has **not** been applied to Neon Production. No Production write, migration, cleanup or restore operation was performed.
+- Production must have `PARTICIPANT_TOKEN_HMAC_SECRET`, independent admin role token digests, encryption/deletion/cron secrets and the approved Neon connection string configured before the new APIs can become ready.
+- `/api/health` now reports participant-operations schema readiness without exposing database errors or participant data.
+- The operations runbook is `docs/OPERATIONS_SECURITY_RUNBOOK.md`; it contains secret rotation, role matrix, backup/restore and incident procedures.
+
+### 27.4 Verification evidence and current state
+
+- CI #142: SUCCESS — 54 tests passed, 0 failed, 0 skipped, for commit `3f75be04d3568ca3fcd87a504183d71984d84034`. [Run #142](https://github.com/koenbroto25/bazi/actions/runs/52037538565).
+- CI #143: SUCCESS for commit `474c7c178131a23e10ce12636d9b4d4e9a2ef990`. [Run #143](https://github.com/koenbroto25/bazi/actions/runs/52037576932).
+- Later commits add Indonesian city mapping and correct its validation implementation; their exact-head CI result must be checked before acceptance.
+- This is implementation regression evidence, not the comprehensive post-freeze acceptance phase.
+- Vercel deployment, Neon Production migration, secret configuration, backup/restore drill, live browser verification, support-operator assignment and owner acceptance remain open.

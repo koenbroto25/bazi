@@ -121,3 +121,23 @@ test("successful participant deletion clears locally rendered sensitive results"
   assert.match(js, /participant-record.*classList\.add\("hidden"\)/s);
   assert.match(js, /if \(data\.deleted\) clearLocalResultsAfterDeletion\(\)/);
 });
+
+
+test("participant UI exposes separately consented draft recovery, full rights, and private support", async () => {
+  const [html, privacy, support, admin] = await Promise.all([
+    read("../public/index.html"),
+    read("../public/privacy.html"),
+    read("../public/support.html"),
+    read("../public/admin.html")
+  ]);
+  assert.match(html, /id="draft-consent"/);
+  assert.match(html, /id="resume-code"/);
+  assert.match(html, /id="participant-access-token"/);
+  assert.match(html, /id="full-export-button"/);
+  assert.match(html, /id="apply-correction-button"/);
+  assert.match(html, /id="withdraw-button"/);
+  assert.match(privacy, /daftar kota Indonesia yang terkurasi/);
+  assert.match(privacy, /Offset historis zona waktu dihitung/);
+  assert.match(support, /KANAL BANTUAN PRIVAT/);
+  assert.match(admin, /Token admin/);
+});

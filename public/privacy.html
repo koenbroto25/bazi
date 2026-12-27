@@ -79,7 +79,7 @@
           <h2>Data yang diproses</h2>
           <ul>
             <li><strong>Jawaban IPIP-BFM-50:</strong> 50 jawaban untuk menghitung lima skor Big Five. Draft parsial hanya disimpan bila Anda memberi persetujuan draft terpisah; draft terenkripsi kedaluwarsa setelah 24 jam.</li>
-            <li><strong>Data kelahiran:</strong> tanggal, jam, kota/area dan negara kelahiran, zona waktu IANA yang dipilih, kategori jenis kelamin yang dibutuhkan engine, dan kepastian jam lahir — hanya setelah persetujuan chart. Lokasi disimpan sebagai konteks terenkripsi dan tidak otomatis di-geocode. Offset historis zona waktu dihitung pada tanggal kelahiran melalui Intl/IANA runtime; waktu lokal ambigu atau tidak ada akibat transisi jam ditolak. Tidak ada koreksi waktu matahari sejati.</li>
+            <li><strong>Data kelahiran:</strong> tanggal, jam, kota/area dan negara kelahiran, zona waktu IANA yang dipilih, kategori jenis kelamin yang dibutuhkan engine, dan kepastian jam lahir — hanya setelah persetujuan chart. Lokasi disimpan sebagai konteks terenkripsi dan tidak otomatis di-geocode. Nama lokasi dinormalisasi. Daftar kota Indonesia yang terkurasi memeriksa kecocokan zona WIB/WITA/WIT; lokasi lain memerlukan pilihan zona IANA secara manual. Offset historis zona waktu dihitung pada tanggal kelahiran melalui Intl/IANA runtime; waktu lokal ambigu atau tidak ada akibat transisi jam ditolak. Tidak ada koreksi waktu matahari sejati.</li>
             <li><strong>Hasil engine:</strong> skor Big Five dan fitur terstruktur BaZi serta Zi Wei Dou Shu, berikut versi serta status perhitungannya.</li>
             <li><strong>Metadata teknis:</strong> versi instrumen, versi persetujuan, waktu pembuatan, masa retensi, serta status pemrosesan.</li>
           </ul>
