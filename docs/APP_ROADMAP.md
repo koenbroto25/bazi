@@ -1496,6 +1496,46 @@ This section records code-backed progress for the six P1 areas. It does not waiv
 - The admin API, admin page, role-token verification and administrator secrets are removed from the active product.
 - The support-ticket intake/inbox is also deferred because there is no operator workspace to process it. The privacy page must not claim that such a channel exists.
 - Participant privacy functions remain: separate consent, safe resume, own-record access/export/correction/withdrawal/deletion, encryption, retention and rate limiting.
-- The next milestone is local/runtime operability and end-to-end participant acceptance: start the app, complete Big Five, optionally calculate BaZi/Zi Wei, view/export results, recover/delete drafts, and exercise participant data rights using synthetic fixtures.
+- The next milestone is remote-hosted runtime operability and end-to-end participant acceptance: the app must be opened and tested through an online test URL, never by running or testing it on the user's laptop. Complete Big Five, optionally calculate BaZi/Zi Wei, view/export results, recover/delete drafts, and exercise participant data rights using synthetic fixtures.
 - Only after the participant product is shown to work well in trial and passes acceptance may the owner decide whether any operational/admin role is actually needed.
 - No production migration, Neon write, Vercel deployment or environment-secret change is authorized by this scope simplification.
+
+
+---
+
+# 29. MANDATORY TEST ENVIRONMENT RULE — ONLINE ONLY, NEVER ON LAPTOP
+
+<aside>
+**HARD RULE — DO NOT RUN OR TEST THIS APPLICATION ON THE USER'S LAPTOP.**
+
+**ALL application execution, manual QA, browser testing, end-to-end testing, and trial validation MUST happen on a remote, online environment and be accessed through its URL. A laptop may be used only as a browser/client to open that URL; it must not host, build, serve, run, or execute the application or its test suite.**
+</aside>
+
+This rule supersedes every earlier roadmap, runbook, checklist, or assistant suggestion that says to run locally, start the app on a laptop, use localhost, or test on the user's machine.
+
+## 29.1 Required test topology
+
+1. **Remote application runtime:** deploy/run the candidate build on a hosted test environment with a stable HTTPS URL. Use a remote preview/staging environment, not a local development server.
+2. **Isolated test data:** connect only to a disposable, non-production database or isolated test branch approved for testing. Use synthetic participant records only.
+3. **Remote browser QA:** execute browser automation and end-to-end tests against the hosted URL from remote CI/browser infrastructure. Manual visual review is also through the online URL.
+4. **Production isolation:** do not connect tests to Neon Production, do not run migrations against Production, and do not change Production secrets or data. A staging deployment is not permission to deploy to Production.
+5. **Laptop boundary:** do not ask the user to install dependencies, run terminal commands, launch a local server, run test commands, or open `localhost`. The user may only visit the supplied online test URL and report observations if manual review is needed.
+
+## 29.2 Online acceptance sequence
+
+- **Gate A — hosted smoke test:** HTTPS URL loads; static assets, API routing, health/readiness and error handling behave correctly.
+- **Gate B — participant journey:** complete the full Big Five flow, consent handling, optional birth-data flow, result rendering and result export.
+- **Gate C — calculation correctness:** run versioned synthetic fixtures through BaZi and Zi Wei; verify timezone/location provenance, boundary dates, invalid inputs and deterministic outputs.
+- **Gate D — privacy lifecycle:** test consent separation, draft save/recovery/token rotation/expiry, participant export/correction/withdrawal/deletion, encryption and retention using synthetic records.
+- **Gate E — quality:** remote browser tests for desktop/mobile layouts, accessibility, navigation, validation, network failures, API errors and security/rate-limit behavior.
+- **Gate F — trial readiness:** publish a concise evidence report with tested URL/build commit, environment identity, test counts, passed/failed cases, screenshots or redacted artifacts, defects and remaining blockers.
+
+## 29.3 Deployment authorization and gates
+
+- The remote test environment must be isolated from Production and must not consume or mutate Production data.
+- Use the least-cost supported hosted test environment. Do not enable a paid resource or change account billing without explicit approval.
+- If the existing Vercel quota/pause restriction prevents an online test deployment, do not fall back to the laptop. Identify an alternative remote runner/hosting option and report the blocker for approval.
+- Do not deploy to the Production domain, apply migration 0002 to Neon Production, configure Production secrets, or run a Production restore without separate explicit approval.
+- A green unit-test CI is not evidence that the online application works. Acceptance requires the hosted URL and remote browser/API evidence described above.
+
+**Acceptance principle:** first make the participant-only application run online and prove it works end to end. Only after the online trial is good may role design be reconsidered. No administrator roles are in scope before that decision.
