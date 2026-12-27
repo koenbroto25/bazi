@@ -119,6 +119,8 @@ test("successful participant deletion clears locally rendered sensitive results"
   assert.match(js, /scores-container.*replaceChildren/s);
   assert.match(js, /chart-results.*classList\.add\("hidden"\)/s);
   assert.match(js, /participant-record.*classList\.add\("hidden"\)/s);
+  assert.match(js, /state\.answers = \{\}/);
+  assert.match(js, /state\.chartConsent = false/);
   assert.match(js, /if \(data\.deleted\) clearLocalResultsAfterDeletion\(\)/);
 });
 

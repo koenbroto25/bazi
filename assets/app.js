@@ -687,6 +687,12 @@ function isAtLeast18(dateString) {
 
 function clearLocalResultsAfterDeletion() {
   state.result = null;
+  state.answers = {};
+  state.chartConsent = false;
+  state.draftConsent = false;
+  state.draftToken = null;
+  sessionStorage.removeItem("bzi-draft-resume");
+  document.querySelector("#birth-form").reset();
   document.querySelector("#scores-container").replaceChildren();
   document.querySelector("#chart-results").classList.add("hidden");
   document.querySelector("#bazi-result-content").replaceChildren();
