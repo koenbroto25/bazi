@@ -565,6 +565,20 @@ function isAtLeast18(dateString) {
   return age >= 18;
 }
 
+function clearLocalResultsAfterDeletion() {
+  state.result = null;
+  document.querySelector("#scores-container").replaceChildren();
+  document.querySelector("#chart-results").classList.add("hidden");
+  document.querySelector("#bazi-result-content").replaceChildren();
+  document.querySelector("#ziwei-result-content").replaceChildren();
+  document.querySelector("#chart-provenance-content").replaceChildren();
+  document.querySelector("#chart-status").textContent =
+    "Catatan beta telah dihapus dari penyimpanan dan hasil yang tampil telah dibersihkan dari halaman ini.";
+  document.querySelector(".participant-record").classList.add("hidden");
+  document.querySelector("#deletion-token").textContent = "";
+  document.querySelector("#delete-token-input").value = "";
+}
+
 async function submitAssessment(birthData) {
   if (state.submitting) return;
   state.submitting = true;
@@ -769,7 +783,7 @@ document.querySelector("#delete-button").addEventListener("click", async () => {
     message.textContent = data.deleted
       ? "Data beta berhasil dihapus."
       : "Token tidak ditemukan atau data telah dihapus.";
-    if (data.deleted) document.querySelector("#delete-token-input").value = "";
+    if (data.deleted) clearLocalResultsAfterDeletion();
   } catch (error) {
     message.textContent = error.message;
   } finally {

@@ -110,3 +110,14 @@ test("privacy notice matches active consent version and accurately states self-s
   assert.match(privacy, /belum tersedia sebagai alur mandiri/);
   assert.match(privacy, /Jangan mengirim token, jawaban tes, atau data kelahiran melalui issue publik/);
 });
+
+
+test("successful participant deletion clears locally rendered sensitive results", async () => {
+  const js = await read("../public/assets/app.js");
+  assert.match(js, /function clearLocalResultsAfterDeletion\(\)/);
+  assert.match(js, /state\.result = null/);
+  assert.match(js, /scores-container.*replaceChildren/s);
+  assert.match(js, /chart-results.*classList\.add\("hidden"\)/s);
+  assert.match(js, /participant-record.*classList\.add\("hidden"\)/s);
+  assert.match(js, /if \(data\.deleted\) clearLocalResultsAfterDeletion\(\)/);
+});
