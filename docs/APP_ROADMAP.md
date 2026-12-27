@@ -1329,3 +1329,45 @@ This section supersedes earlier wording in Sections 22–23 that made a Windows 
 7. Only after safety gates close, run approved synthetic write/delete tests, adult usability feedback rounds, regression and owner acceptance.
 
 No deployment, Neon write, migration, cleanup invocation, participant contact or volunteer session was performed in this batch.
+
+
+---
+
+## 25. Synthetic-first application completion — 27 December 2026
+
+This section sets the active execution order. It supersedes deployment-first interpretations of earlier release-gate wording.
+
+### 25.1 Delivery order
+
+1. Complete repository-level product requirements and serverless API contracts.
+2. Expand synthetic end-to-end tests across participant journeys, validation, chart engines, encryption, deletion, retention, failure handling and asset integrity.
+3. Fix every reproducible P0/P1 defect found by those tests; add a regression test for each fix.
+4. Complete participant UX, accessibility and responsive behavior through automated checks and synthetic browser fixtures.
+5. Verify code/asset synchronization, CI and security checks on the single main branch.
+6. Prepare a final synthetic acceptance report and owner review.
+7. **Only after application completeness is accepted, configure and deploy to Vercel as the final release stage**, then perform the approved Neon production connection checks.
+
+### 25.2 Explicit deployment hold
+
+- Vercel deployment, project configuration, Production environment-variable changes and domain changes are deferred to the final stage.
+- Do not trigger deployment or modify Vercel settings while completing synthetic tests.
+- Neon Production remains read-only and is not used for synthetic write/delete/retention tests.
+- Synthetic persistence and retention tests use the isolated in-memory adapter or a disposable test database only.
+- Local laptop runtime is optional. CI and automated test fixtures are the primary repeatable engineering evidence.
+- Adult volunteer usability rounds and owner acceptance happen after safety, privacy and synthetic regression gates; they are not replaced by synthetic tests.
+
+### 25.3 Synthetic API hardening batch
+
+- Assessment and deletion handlers now independently require application/json, even when the hosting platform has already parsed the body.
+- Both handlers enforce a 96 KiB serialized request-body limit for object and string body representations.
+- Oversized requests return HTTP 413; malformed/missing bodies return HTTP 400; unsupported media types return HTTP 415.
+- Added synthetic regression coverage for method, content-type, malformed/oversized body, cross-origin, adult/consent/answer validation, privacy of Big Five-only responses, deletion idempotency, and protected expiry cleanup.
+- These checks use only synthetic payloads and the in-memory adapter. They do not connect to Neon or call production cleanup.
+
+### 25.4 Current state and next gates
+
+- Implementation commit: pending CI result.
+- Synthetic API negative-path and retention suite: added; CI must report its final count before this batch is marked verified.
+- Full P1 application scope remains open: safe draft resume, timezone normalization, participant rights/export/correction/withdrawal, minimal admin/audit, duplicate handling, support route, rate limiting, backup/restore and incident operations.
+- P1 features must be implemented as product functionality, not closed by documentation alone.
+- Deployment remains the final stage and is not part of the current work batch.
