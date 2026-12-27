@@ -11,7 +11,7 @@ This beta is application usability/technical testing only. It is **not** a forma
 
 ## Status
 
-The current project phase is application development, not research execution. Application finalization requires all agreed Big Five, BaZi, and Zi Wei participant flows to run end to end; local database/runtime verification; browser, mobile, accessibility, security and privacy QA; usability testing with adult product volunteers; feedback-driven fixes; regression testing; and explicit product-owner acceptance. Research hypotheses, statistical thresholds, power analysis, feature-admission rules, preregistration, and formal research governance are later-phase work and must not block application completion. Do not publish or invite product volunteers until the application is safe and ready for controlled usability testing.
+The current project phase is application development, not research execution. Application finalization requires Vercel serverless deployment verification; Neon schema/connectivity verification; browser, mobile, accessibility, security and privacy QA; usability testing with adult product volunteers in an approved environment; feedback-driven fixes; regression testing; and explicit product-owner acceptance. Local laptop execution is an optional developer diagnostic, not a production gate. Research hypotheses, statistical thresholds, power analysis, feature-admission rules, preregistration, and formal research governance are later-phase work and must not block application completion. Do not publish or invite product volunteers until the application is safe and ready for controlled usability testing.
 
 ## Participant experience
 
@@ -24,13 +24,15 @@ The encrypted beta submission bundle stores Big Five outputs and, when separatel
 ## Stack
 
 - Static HTML/CSS/JavaScript participant UI.
-- Node.js 22 API handlers (protected backend required; hosting provider not selected).
+- Node.js 22 serverless API handlers deployed on Vercel; no always-on application server is required.
 - Neon PostgreSQL through `@neondatabase/serverless`.
 - `@openfate/bazi-engine@2.2.0`.
 - `iztro@2.7.1`.
 - Node's built-in crypto and test runner.
 
-## Local setup
+## Optional local developer setup
+
+Local execution is only for reproducing defects and running the repository test suite; it is not required for production runtime or acceptance. Production uses Vercel serverless functions and Neon.
 
 1. Install Node.js 22.12 or newer.
 2. Copy `.env.example` to `.env`.
@@ -68,7 +70,7 @@ For local persistent testing:
 5. Set `ALLOW_IN_MEMORY_DEV=false` when using Neon. Keep secrets only in local `.env` or the hosting provider's protected environment settings.
 6. Run `npm run db:verify` to confirm connectivity and the expected table without reading or writing participant data.
 
-The schema migration is `db/migrations/0001_initial.sql`. Do not create preview branches or reuse any other application's Neon project. The GitHub Pages publishing workflow is not configured. The full application backend host remains unselected and deployment remains deferred.
+The schema migration is `db/migrations/0001_initial.sql`. Do not create preview branches or reuse any other application's Neon project. The GitHub Pages publishing workflow is not configured. Vercel is the production runtime target for static assets and serverless API handlers. The owner reports that the application is deployed there. Automated inspection in this session could not identify the BaZi project under the connected Vercel team, so the live project identity, deployed commit SHA, Production environment variables, and live health/header responses still need verification. Do not use another Vercel project as a substitute.
 
 ## Participant and data rules
 
@@ -100,7 +102,9 @@ GitHub Pages is the preferred option for publishing a static frontend, but the f
 ## Project operating documents
 
 - [Application roadmap](docs/APP_ROADMAP.md)
-- [Windows + Neon verification runbook](docs/WINDOWS_NEON_VERIFICATION_RUNBOOK.md)
+- [Vercel + Neon production verification](docs/VERCEL_NEON_PRODUCTION_VERIFICATION.md)
+- [P1 implementation design](docs/P1_IMPLEMENTATION_DESIGN.md)
+- [Optional local developer smoke test](docs/WINDOWS_NEON_VERIFICATION_RUNBOOK.md)
 - [Research protocol BZI-RP-001](docs/RESEARCH_PROTOCOL_BAZI_ZIWEI_BIG_FIVE.md)
 - [Research traceability matrix](docs/RESEARCH_TRACEABILITY_MATRIX.md)
 - [Research data dictionary](docs/RESEARCH_DATA_DICTIONARY.md)
