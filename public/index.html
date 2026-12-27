@@ -134,6 +134,12 @@
           <span class="required-tag">WAJIB</span>
         </label>
         <label class="consent-card consent-optional">
+          <input id="draft-consent" type="checkbox">
+          <span class="custom-check" aria-hidden="true"></span>
+          <span class="consent-copy"><strong>Simpan draft sementara <em>— opsional dan terpisah</em></strong><span>Jika dipilih, jawaban sementara disimpan terenkripsi maksimal 24 jam. Kode pemulihan acak akan ditampilkan; hanya kode ini yang boleh disimpan di tab browser atau disalin. Anda dapat menghapus draft kapan saja. Persetujuan ini terpisah dari persetujuan tes dan chart.</span></span>
+          <span class="optional-tag">PILIHAN</span>
+        </label>
+        <label class="consent-card consent-optional">
           <input id="chart-consent" type="checkbox">
           <span class="custom-check" aria-hidden="true"></span>
           <span class="consent-copy"><strong>Tambahkan perhitungan chart tradisional <em>— opsional</em></strong><span>Saya juga setuju data tanggal, jam, kota/area dan negara kelahiran, zona waktu pilihan, kategori yang diperlukan engine, serta sumber/kepastian jam lahir diproses oleh engine BaZi dan Zi Wei Dou Shu. Data disimpan terenkripsi paling lama 30 hari. Lokasi dicatat sebagai konteks; zona waktu tetap dipilih secara manual dan tidak ada koreksi waktu matahari sejati. Saya memahami hasil chart bukan penilaian psikologis tervalidasi.</span></span>
@@ -142,6 +148,14 @@
         <p class="field-help consent-help">Tanpa persetujuan opsional ini, Anda tetap dapat menyelesaikan tes Big Five tanpa mengisi data kelahiran.</p>
         <button id="start-button" class="button primary button-wide" type="submit" disabled>Mulai tes <span aria-hidden="true">→</span></button>
       </form>
+
+      <div class="notice notice-neutral" aria-labelledby="resume-draft-heading">
+        <strong id="resume-draft-heading">Lanjutkan draft tersimpan</strong>
+        <p>Masukkan kode pemulihan draft. Kode akan dirotasi setelah pemulihan berhasil sehingga kode lama tidak dapat digunakan kembali.</p>
+        <label class="field"><span>Kode pemulihan</span><input id="resume-code" type="password" autocomplete="off" spellcheck="false" maxlength="100" placeholder="Tempel kode pemulihan"></label>
+        <div class="question-actions"><button id="resume-button" class="button secondary" type="button">Pulihkan draft</button></div>
+        <p id="resume-status" class="field-help" role="status" aria-live="polite"></p>
+      </div>
 
       <p class="microcopy">Instrumen: IPIP Big-Five Factor Markers 50 item. Terjemahan Bahasa Indonesia diatribusikan kepada Hanif Akhtar. <a href="https://ipip.ori.org/IndonesianBFM.htm" target="_blank" rel="noopener noreferrer">Lihat sumber item</a>.</p>
     </section>
@@ -176,6 +190,13 @@
       </div>
 
       <div id="question-list" class="question-list"></div>
+      <div id="draft-tools" class="notice notice-neutral hidden" aria-label="Kontrol draft">
+        <strong>Draft tersimpan terenkripsi · berlaku 24 jam</strong>
+        <p id="draft-status" class="field-help" role="status" aria-live="polite">Draft belum dibuat.</p>
+        <label class="field"><span>Kode pemulihan sekali pakai</span><input id="draft-code" type="text" readonly autocomplete="off" spellcheck="false"></label>
+        <div class="question-actions"><button id="copy-draft-code" class="button secondary button-small" type="button">Salin kode</button><button id="delete-draft" class="button danger button-small" type="button">Hapus draft</button></div>
+      </div>
+
       <div class="question-footer">
         <p id="page-feedback" class="field-help" role="status" aria-live="polite">0 dari 5 pernyataan terjawab pada bagian ini.</p>
         <div class="question-actions">
@@ -241,13 +262,18 @@
             <small>Masukkan nama kota/area saja, bukan alamat lengkap. Lokasi disimpan sebagai konteks kelahiran; zona waktu tetap dipilih secara eksplisit di bawah.</small>
           </label>
           <label class="field">
-            <span>Zona waktu saat lahir</span>
-            <select id="birth-timezone" required>
-              <option value="">Pilih zona waktu</option>
-              <option value="Asia/Jakarta">WIB — Indonesia Barat</option>
-              <option value="Asia/Makassar">WITA — Indonesia Tengah</option>
-              <option value="Asia/Jayapura">WIT — Indonesia Timur</option>
-            </select>
+            <span>Zona waktu IANA saat lahir</span>
+            <input id="birth-timezone" type="text" list="iana-timezones" maxlength="80" placeholder="Contoh: Asia/Jakarta" required>
+            <datalist id="iana-timezones">
+              <option value="Asia/Jakarta"></option><option value="Asia/Makassar"></option><option value="Asia/Jayapura"></option>
+              <option value="Asia/Singapore"></option><option value="Asia/Kuala_Lumpur"></option><option value="Asia/Bangkok"></option>
+              <option value="Asia/Tokyo"></option><option value="Asia/Seoul"></option><option value="Asia/Shanghai"></option>
+              <option value="Asia/Kolkata"></option><option value="Asia/Dubai"></option><option value="Europe/London"></option>
+              <option value="Europe/Paris"></option><option value="Europe/Berlin"></option><option value="America/New_York"></option>
+              <option value="America/Los_Angeles"></option><option value="America/Chicago"></option><option value="Australia/Sydney"></option>
+              <option value="Pacific/Auckland"></option><option value="UTC"></option>
+            </datalist>
+            <small>Pilih zona waktu IANA yang benar untuk kota dan tanggal kelahiran. Aplikasi memeriksa offset historis pada tanggal tersebut; nama kota tidak otomatis di-geocode dan harus Anda cocokkan sendiri.</small>
           </label>
           <label class="field">
             <span>Kategori jenis kelamin untuk metode chart</span>
@@ -331,6 +357,22 @@
         <code id="deletion-token"></code>
         <button id="copy-token" class="button secondary button-small" type="button">Salin token</button>
         <p id="copy-token-status" class="field-help" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="participant-access-panel">
+        <strong>Kode akses dan hak data peserta</strong>
+        <p>Kode akses ini digunakan untuk mengambil ekspor lengkap, mengoreksi jawaban/data chart, atau menarik persetujuan dan menghapus catatan. Simpan terpisah dari kode penghapusan.</p>
+        <code id="participant-access-token"></code>
+        <button id="copy-access-token" class="button secondary button-small" type="button">Salin kode akses</button>
+        <p id="access-token-status" class="field-help" role="status" aria-live="polite"></p>
+        <label class="field"><span>Kode akses peserta</span><input id="rights-access-token" type="password" autocomplete="off" spellcheck="false" maxlength="100" placeholder="Masukkan kode akses"></label>
+        <div class="question-actions">
+          <button id="full-export-button" class="button secondary" type="button">Akses / ekspor lengkap</button>
+          <button id="withdraw-button" class="button danger" type="button">Tarik persetujuan & hapus</button>
+        </div>
+        <label class="field"><span>Impor file ekspor yang telah dikoreksi (JSON)</span><input id="correction-file" type="file" accept="application/json,.json"></label>
+        <button id="apply-correction-button" class="button secondary" type="button">Kirim koreksi</button>
+        <p id="rights-message" class="field-help" role="status" aria-live="polite"></p>
       </div>
 
       <div class="delete-box">

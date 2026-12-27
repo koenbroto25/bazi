@@ -14,7 +14,10 @@ const state = {
   chartConsent: false,
   result: null,
   submitting: false,
-  initialized: false
+  initialized: false,
+  draftConsent: false,
+  draftToken: null,
+  draftQueue: Promise.resolve()
 };
 
 const PAGE_SIZE = 5;
@@ -46,6 +49,93 @@ function toast(message) {
   element.textContent = message;
   element.classList.add("show");
   window.setTimeout(() => element.classList.remove("show"), 2800);
+}
+
+function setDraftStatus(message) {
+  const status = document.querySelector("#draft-status");
+  if (status) status.textContent = message;
+}
+
+function updateDraftCode() {
+  const panel = document.querySelector("#draft-tools");
+  const input = document.querySelector("#draft-code");
+  if (!panel || !input) return;
+  panel.classList.toggle("hidden", !state.draftConsent);
+  input.value = state.draftToken || "";
+}
+
+async function createDraft() {
+  const response = await fetch("/api/draft", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      action: "create", draftConsent: true, adultConfirmed: true, personalityConsent: true,
+      answers: state.answers, page: state.page, chartConsent: state.chartConsent
+    })
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error || "Draft belum dapat disimpan.");
+  state.draftToken = data.resumeToken;
+  sessionStorage.setItem("bzi-draft-resume", state.draftToken);
+  updateDraftCode();
+  setDraftStatus("Draft tersimpan terenkripsi sampai " + new Date(data.expiresAt).toLocaleString("id-ID") + ". Kode pemulihan ditampilkan satu kali dan telah disimpan di session tab ini.");
+}
+
+function queueDraftSave() {
+  if (!state.draftConsent || !state.draftToken) return;
+  state.draftQueue = state.draftQueue.catch(() => {}).then(async () => {
+    const currentToken = state.draftToken;
+    const response = await fetch("/api/draft", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        action: "save", resumeToken: currentToken, answers: state.answers,
+        page: state.page, chartConsent: state.chartConsent
+      })
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || "Penyimpanan draft gagal.");
+    state.draftToken = data.resumeToken;
+    sessionStorage.setItem("bzi-draft-resume", state.draftToken);
+    updateDraftCode();
+    setDraftStatus("Draft terakhir disimpan. Masa simpan diperbarui sampai " + new Date(data.expiresAt).toLocaleString("id-ID") + ".");
+  }).catch((error) => {
+    setDraftStatus(error.message + " Jawaban saat ini masih ada di memori tab, tetapi belum tersimpan sebagai draft.");
+  });
+}
+
+async function removeDraft() {
+  if (state.draftToken) {
+    await fetch("/api/draft", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "delete", resumeToken: state.draftToken })
+    }).catch(() => {});
+  }
+  state.draftToken = null;
+  state.draftConsent = false;
+  sessionStorage.removeItem("bzi-draft-resume");
+  updateDraftCode();
+}
+
+async function recoverDraft() {
+  const input = document.querySelector("#resume-code");
+  const status = document.querySelector("#resume-status");
+  const resumeToken = input.value.trim();
+  if (!resumeToken) { status.textContent = "Masukkan kode pemulihan terlebih dahulu."; return; }
+  const response = await fetch("/api/draft", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ action: "recover", resumeToken })
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) { status.textContent = data.error || "Draft tidak dapat dipulihkan."; return; }
+  state.answers = data.draft.answers || {};
+  state.page = Number.isInteger(data.draft.page) ? data.draft.page : 0;
+  state.chartConsent = data.draft.chartConsent === true;
+  state.draftConsent = true;
+  state.draftToken = data.resumeToken;
+  sessionStorage.setItem("bzi-draft-resume", state.draftToken);
+  updateDraftCode();
+  setDraftStatus("Draft dipulihkan. Kode lama telah dirotasi; gunakan kode baru jika ingin memulihkan kembali.");
+  renderQuestionPage();
+  showPanel("questions");
 }
 
 function getCurrentPageItems() {
@@ -107,6 +197,7 @@ function renderQuestionPage() {
       input.addEventListener("change", () => {
         state.answers[item.id] = value;
         card.classList.add("answered");
+        queueDraftSave();
         setQuestionProgress();
       });
 
@@ -428,6 +519,10 @@ function renderChartResults(chartResults) {
       ["Engine Zi Wei", chartResults.engineVersions?.ziwei],
       ["Konvensi BaZi", chartResults.conventionProfiles?.bazi],
       ["Konvensi Zi Wei", chartResults.conventionProfiles?.ziwei],
+      ["Zona waktu IANA", chartResults.timeQuality?.timezone],
+      ["Waktu UTC ternormalisasi", chartResults.timeQuality?.utcInstant],
+      ["Offset historis (menit)", chartResults.timeQuality?.utcOffsetMinutes],
+      ["Normalisasi waktu", chartResults.timeQuality?.normalizationVersion],
       ["Dekat batas waktu", chartResults.timeQuality?.boundarySensitive ? "Ya" : "Tidak"],
       ["Jarak ke batas (menit)", chartResults.timeQuality?.nearestBoundaryDistanceMinutes]
     ]);
@@ -513,6 +608,7 @@ function renderResults(data) {
   }
 
   document.querySelector("#deletion-token").textContent = data.deletionToken;
+  document.querySelector("#participant-access-token").textContent = data.accessToken || "";
   document.querySelector("#delete-token-input").value = "";
   document.querySelector("#delete-message").textContent = "";
   document.querySelector("#copy-token-status").textContent = "";
@@ -607,6 +703,7 @@ async function submitAssessment(birthData) {
         (data.chartStatus !== "not_requested" && !data.chartResults)) {
       throw new Error("Respons hasil belum lengkap. Silakan coba kembali.");
     }
+    await removeDraft();
     renderResults(data);
   } catch (error) {
     state.submitting = false;
@@ -651,13 +748,25 @@ function updateStartButton() {
 document.querySelector("#adult-confirm").addEventListener("change", updateStartButton);
 document.querySelector("#personality-consent").addEventListener("change", updateStartButton);
 
-document.querySelector("#consent-form").addEventListener("submit", (event) => {
+document.querySelector("#consent-form").addEventListener("submit", async (event) => {
   event.preventDefault();
   if (!document.querySelector("#adult-confirm").checked ||
       !document.querySelector("#personality-consent").checked) return;
   state.chartConsent = document.querySelector("#chart-consent").checked;
+  state.draftConsent = document.querySelector("#draft-consent").checked;
   state.page = 0;
   state.answers = {};
+  state.draftToken = null;
+  if (state.draftConsent) {
+    try { await createDraft(); }
+    catch (error) {
+      state.draftConsent = false;
+      sessionStorage.removeItem("bzi-draft-resume");
+      toast("Draft tidak aktif: " + error.message + " Tes tetap dapat dilanjutkan tanpa penyimpanan draft.");
+    }
+  } else {
+    sessionStorage.removeItem("bzi-draft-resume");
+  }
   renderQuestionPage();
   showPanel("questions");
 });
@@ -665,6 +774,7 @@ document.querySelector("#consent-form").addEventListener("submit", (event) => {
 document.querySelector("#previous-button").addEventListener("click", () => {
   if (state.page > 0) {
     state.page -= 1;
+    queueDraftSave();
     renderQuestionPage();
     showPanel("questions");
   }
@@ -684,6 +794,7 @@ document.querySelector("#next-button").addEventListener("click", () => {
 
   if (state.page < PAGE_COUNT - 1) {
     state.page += 1;
+    queueDraftSave();
     renderQuestionPage();
     showPanel("questions");
     return;
@@ -695,6 +806,7 @@ document.querySelector("#next-button").addEventListener("click", () => {
 
 document.querySelector("#review-back").addEventListener("click", () => {
   state.page = PAGE_COUNT - 1;
+  queueDraftSave();
   renderQuestionPage();
   showPanel("questions");
 });
@@ -793,11 +905,92 @@ document.querySelector("#delete-button").addEventListener("click", async () => {
 
 document.querySelector("#export-result").addEventListener("click", downloadResultSummary);
 
+async function copyValue(value, status) {
+  try { await navigator.clipboard.writeText(value); status.textContent = "Kode berhasil disalin."; }
+  catch { status.textContent = "Penyalinan otomatis tidak tersedia. Salin teks yang ditampilkan secara manual."; }
+}
+
+async function participantRights(action, extra = {}) {
+  const token = document.querySelector("#rights-access-token").value.trim() ||
+    document.querySelector("#participant-access-token").textContent.trim();
+  const message = document.querySelector("#rights-message");
+  if (!token) { message.textContent = "Masukkan kode akses peserta."; return null; }
+  const response = await fetch("/api/participant", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ action, accessToken: token, ...extra })
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error || "Permintaan hak data gagal.");
+  return data;
+}
+
+async function downloadFullExport() {
+  const message = document.querySelector("#rights-message");
+  try {
+    message.textContent = "Mengambil ekspor lengkap terenkripsi di server...";
+    const data = await participantRights("export");
+    if (!data) return;
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url; link.download = "bazi-intelligence-full-participant-export.json";
+    document.body.append(link); link.click(); link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    message.textContent = "Ekspor lengkap disiapkan. File berisi jawaban dan, bila diberikan, data kelahiran. Simpan secara aman.";
+  } catch (error) { message.textContent = error.message; }
+}
+
+async function applyParticipantCorrection() {
+  const message = document.querySelector("#rights-message");
+  const file = document.querySelector("#correction-file").files[0];
+  if (!file) { message.textContent = "Pilih file ekspor JSON yang telah dikoreksi."; return; }
+  try {
+    const imported = JSON.parse(await file.text());
+    const record = imported.record || imported;
+    if (!record || !record.answers) throw new Error("File tidak memuat struktur jawaban yang dapat dikoreksi.");
+    if (!window.confirm("Kirim koreksi jawaban dan data chart pada file ini? Versi sebelumnya akan dipertahankan sebagai arsip terenkripsi.")) return;
+    const data = await participantRights("correct", {
+      correction: { answers: record.answers, birthData: record.birthData ?? null }
+    });
+    if (data) message.textContent = "Koreksi tersimpan sebagai versi " + data.correctionVersion + ".";
+  } catch (error) { message.textContent = error.message || "File koreksi tidak valid."; }
+}
+
+async function withdrawParticipantConsent() {
+  if (!window.confirm("Tarik persetujuan pemrosesan dan hapus seluruh catatan beta terkait kode akses ini? Tindakan tidak dapat dibatalkan.")) return;
+  try {
+    const data = await participantRights("withdraw");
+    if (data?.deleted) clearLocalResultsAfterDeletion();
+    document.querySelector("#rights-message").textContent = data?.deleted
+      ? "Persetujuan ditarik dan catatan beta dihapus."
+      : "Catatan tidak ditemukan atau sudah dihapus.";
+  } catch (error) { document.querySelector("#rights-message").textContent = error.message; }
+}
+
+document.querySelector("#resume-button").addEventListener("click", () => {
+  recoverDraft().catch((error) => { document.querySelector("#resume-status").textContent = error.message; });
+});
+document.querySelector("#resume-code").value = sessionStorage.getItem("bzi-draft-resume") || "";
+document.querySelector("#copy-draft-code").addEventListener("click", () =>
+  copyValue(document.querySelector("#draft-code").value, document.querySelector("#draft-status")));
+document.querySelector("#delete-draft").addEventListener("click", async () => {
+  await removeDraft();
+  setDraftStatus("Draft dihapus dari penyimpanan.");
+});
+document.querySelector("#copy-access-token").addEventListener("click", () =>
+  copyValue(document.querySelector("#participant-access-token").textContent, document.querySelector("#access-token-status")));
+document.querySelector("#full-export-button").addEventListener("click", downloadFullExport);
+document.querySelector("#apply-correction-button").addEventListener("click", applyParticipantCorrection);
+document.querySelector("#withdraw-button").addEventListener("click", withdrawParticipantConsent);
+
 document.querySelector("#restart-button").addEventListener("click", () => {
+  removeDraft();
   state.answers = {};
   state.result = null;
   state.page = 0;
   state.chartConsent = false;
+  state.draftConsent = false;
+  state.draftToken = null;
   state.submitting = false;
   document.querySelector("#consent-form").reset();
   document.querySelector("#birth-form").reset();
