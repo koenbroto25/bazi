@@ -1476,3 +1476,10 @@ This section records code-backed progress for the six P1 areas. It does not waiv
 - Successful participant deletion/withdrawal now also clears the in-memory answer object, birth form values, access/deletion credentials and rendered results.
 - Readiness now checks the presence of the participant-operations schema, including submission update timestamps and audit role attribution; it returns a generic not-ready state rather than database errors.
 - The exact-head CI #149 evidence above covers the city/time normalization implementation. Subsequent hardening commits require their own exact-head CI result.
+
+
+### 27.6 Exact-head verification — 27 December 2026
+
+- CI #153: **SUCCESS — 61 tests passed, 0 failed, 0 skipped** for commit `706fe4da96bade1200fa32d371999cb3cb0842d3`. [GitHub Actions #153](https://github.com/koenbroto25/bazi/actions/runs/52038257282).
+- The run includes the trusted Vercel Proxy `x-real-ip` identity adapter and fail-closed handling when participant HMAC secrets are not configured.
+- This confirms repository regression tests only. It does not verify live Vercel headers, Neon migration 0002, production secrets, provider backup guarantees, restore recovery, human support monitoring or browser accessibility.
