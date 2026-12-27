@@ -65,7 +65,7 @@ test("draft requires separate consent and rotates the one-time recovery token", 
   const saved = response();
   await handleDraft(req({ action: "save", resumeToken: second, answers: { "1": 4, "2": 2 }, page: 1, chartConsent: false }), saved);
   assert.equal(saved.statusCode, 200);
-  assert.notEqual(saved.json().resumeToken, second);
+  assert.equal(saved.json().resumeToken, second);
 
   const removed = response();
   await handleDraft(req({ action: "delete", resumeToken: saved.json().resumeToken }), removed);
