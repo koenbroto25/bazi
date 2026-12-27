@@ -52,7 +52,7 @@ test("progress, validation and asynchronous status messages expose accessible se
 test("keyboard focus and reduced-motion preferences are respected", () => {
   assert.match(css, /:focus-visible/);
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
-  assert.match(app, /prefers-reduced-motion:\\s*reduce/);
+  assert.match(app, /prefers-reduced-motion:\s*reduce/);
 });
 
 test("draft recovery stores only a tab-scoped resume token, never raw answers in browser storage", () => {
