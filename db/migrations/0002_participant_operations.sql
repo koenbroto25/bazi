@@ -63,6 +63,7 @@ CREATE TABLE IF NOT EXISTS operational_audit_events (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   event_type TEXT NOT NULL,
   actor_type TEXT NOT NULL CHECK (actor_type IN ('participant', 'admin', 'system')),
+  actor_role TEXT CHECK (actor_role IN ('owner', 'privacy', 'ops')),
   target_type TEXT,
   outcome TEXT NOT NULL CHECK (outcome IN ('success', 'denied', 'failed'))
 );
