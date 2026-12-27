@@ -60,6 +60,9 @@ test("headless browser verifies keyboard entry and responsive viewport widths", 
 
 test("headless browser completes the Big Five-only participant journey", async () => {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  const pageErrors = [];
+  page.on("pageerror", (error) => pageErrors.push(error.message));
+  page.on("requestfailed", (request) => pageErrors.push(request.url() + ": " + request.failure()?.errorText));
   await page.goto(baseUrl, { waitUntil: "networkidle" });
   assert.equal(await page.locator("#start-button").isDisabled(), true);
   await page.locator("#adult-confirm").check();
@@ -70,10 +73,12 @@ test("headless browser completes the Big Five-only participant journey", async (
     const diagnostics = await page.evaluate(() => ({
       adultConfirmed: document.querySelector("#adult-confirm").checked,
       personalityConsent: document.querySelector("#personality-consent").checked,
+      buttonDisabled: document.querySelector("#start-button").disabled,
       buttonText: document.querySelector("#start-button").textContent,
-      toast: document.querySelector("#toast").textContent
+      toast: document.querySelector("#toast").textContent,
+      scriptResources: performance.getEntriesByType("resource").filter((entry) => entry.name.includes("app.js") || entry.name.includes("items.json")).map((entry) => entry.name)
     }));
-    throw new Error("Consent/start readiness failed: " + JSON.stringify(diagnostics));
+    throw new Error("Consent/start readiness failed: " + JSON.stringify({ diagnostics, pageErrors }));
   }
   await page.locator("#start-button").click();
   await page.locator("#question-panel").waitFor({ state: "visible" });
@@ -96,6 +101,9 @@ test("headless browser completes the Big Five-only participant journey", async (
 
 test("headless browser recovers an opted-in draft and deletes it with server confirmation", async () => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  const pageErrors = [];
+  page.on("pageerror", (error) => pageErrors.push(error.message));
+  page.on("requestfailed", (request) => pageErrors.push(request.url() + ": " + request.failure()?.errorText));
   await page.goto(baseUrl, { waitUntil: "networkidle" });
   await page.locator("#adult-confirm").check();
   await page.locator("#personality-consent").check();
@@ -106,10 +114,12 @@ test("headless browser recovers an opted-in draft and deletes it with server con
     const diagnostics = await page.evaluate(() => ({
       adultConfirmed: document.querySelector("#adult-confirm").checked,
       personalityConsent: document.querySelector("#personality-consent").checked,
+      buttonDisabled: document.querySelector("#start-button").disabled,
       buttonText: document.querySelector("#start-button").textContent,
-      toast: document.querySelector("#toast").textContent
+      toast: document.querySelector("#toast").textContent,
+      scriptResources: performance.getEntriesByType("resource").filter((entry) => entry.name.includes("app.js") || entry.name.includes("items.json")).map((entry) => entry.name)
     }));
-    throw new Error("Draft consent/start readiness failed: " + JSON.stringify(diagnostics));
+    throw new Error("Draft consent/start readiness failed: " + JSON.stringify({ diagnostics, pageErrors }));
   }
   await page.locator("#start-button").click();
   await page.locator("#question-panel").waitFor({ state: "visible" });
