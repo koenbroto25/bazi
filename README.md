@@ -11,7 +11,7 @@ This beta is application usability/technical testing only. It is **not** a forma
 
 ## Status
 
-The current project phase is application development, not research execution. Application finalization requires a remote hosted test URL, isolated non-production data, hosted runtime/API verification, remote browser/mobile/accessibility/security/privacy QA, feedback-driven fixes, regression testing, and explicit product-owner acceptance. ONLINE ONLY: never run, build, serve, or test this application on the user's laptop; never use localhost. The laptop may only open the approved hosted test URL as a browser client. Research hypotheses, statistical thresholds, power analysis, feature-admission rules, preregistration, and formal research governance are later-phase work and must not block application completion. Do not publish or invite product volunteers until the application is safe and ready for controlled usability testing.
+The current project phase is application development, not research execution. Application finalization uses GitHub-hosted CI runners for remote automated tests during development. No Vercel Preview, staging, or Production deployment is permitted before the application is final and the owner explicitly approves deployment. Runtime checks that require a deployed URL remain post-finalization release gates. ONLINE ONLY: never run, build, serve, or test this application on the user's laptop; never use localhost. The laptop may only open the approved hosted test URL as a browser client. Research hypotheses, statistical thresholds, power analysis, feature-admission rules, preregistration, and formal research governance are later-phase work and must not block application completion. Do not publish or invite product volunteers until the application is safe and ready for controlled usability testing.
 
 ## Participant experience
 
@@ -32,7 +32,7 @@ The encrypted beta submission bundle stores Big Five outputs and, when separatel
 
 ## Application execution and testing
 
-**ONLINE ONLY — NEVER ON THE USER'S LAPTOP.** Do not install dependencies, run npm, start server.js, execute tests, build or serve the application on the user's laptop. Do not use localhost. Repository regression tests run only in GitHub Actions. Hosted application and browser acceptance must run on a remote HTTPS test environment with synthetic data and an isolated non-production database. The user may open the approved HTTPS URL in a browser for visual review; no local setup is required.
+**ONLINE ONLY — NEVER ON THE USER'S LAPTOP.** Do not install dependencies, run npm, start server.js, execute tests, build or serve the application on the user's laptop. Do not use localhost. Repository and transient HTTP runtime smoke tests run only in GitHub Actions on remote runners, using synthetic/in-memory data. These checks do not create a public deployment or use Neon Production. Vercel Preview, staging, and Production deployment are all prohibited until the application is final and the owner explicitly approves. No local setup is required.
 
 ## Neon database
 
@@ -48,7 +48,7 @@ A dedicated Neon Free project has been created for this application:
 
 **Online verification only:** do not run the Neon verification script or connect from the user's laptop. Connectivity and schema checks must run from approved remote CI or the hosted test environment against an isolated non-production database. Never use Neon Production for test execution. Migration 0002 remains unapplied to Production until separate explicit approval.
 
-The schema migration is `db/migrations/0001_initial.sql`. Do not create preview branches or reuse any other application's Neon project. The GitHub Pages publishing workflow is not configured. Vercel is the production runtime target for static assets and serverless API handlers. The owner reports that the application is deployed there. Automated inspection in this session could not identify the BaZi project under the connected Vercel team, so the live project identity, deployed commit SHA, Production environment variables, and live health/header responses still need verification. Do not use another Vercel project as a substitute.
+The schema migration is `db/migrations/0001_initial.sql`. Do not create preview branches or reuse any other application's Neon project. The GitHub Pages publishing workflow is not configured. Vercel is the production runtime target for static assets and serverless API handlers. The application is not to be deployed to Vercel before finalization and explicit owner approval. No live project URL is expected during the development phase. Do not create, link, or use another Vercel project as a substitute.
 
 ## Participant and data rules
 
@@ -75,7 +75,7 @@ The app credits the translation and links to the source. The response anchors sh
 
 ## Deployment and online test environment
 
-The full application requires protected backend compute for Node API handlers, BaZi/Zi Wei calculation, encrypted Neon persistence, participant rights and cleanup. The required remote test deployment is not yet verified. The connected Vercel team currently reports no Git-linked projects, so no existing Vercel project can be safely identified for this repository. Do not create or deploy a replacement project, change environment variables, or consume paid resources without owner approval. Do not use GitHub Pages as a substitute for the backend. Never place Neon credentials or encryption secrets in browser code. See `docs/APP_ROADMAP.md` and `docs/COST_MODEL.md`.
+The full application requires protected backend compute for Node API handlers, BaZi/Zi Wei calculation, encrypted Neon persistence, participant rights and cleanup. No remote Vercel test deployment is authorized before finalization. Development verification runs in GitHub Actions only. After the product is final, deployment still requires explicit owner approval; do not create/link a replacement project, change environment variables, or consume paid resources before that approval. Do not use GitHub Pages as a substitute for the backend. Never place Neon credentials or encryption secrets in browser code. See `docs/APP_ROADMAP.md` and `docs/COST_MODEL.md`.
 
 ## Project operating documents
 
