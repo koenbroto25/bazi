@@ -27,7 +27,7 @@ test("GitHub Actions runtime serves participant pages, assets, health and reject
     }, 8000);
     child.stdout.on("data", (chunk) => {
       output += chunk.toString();
-      const match = output.match(/127\\.0\\.0\\.1:(\\d+)/);
+      const match = output.match(/127\.0\.0\.1:(\d+)/);
       if (match) {
         clearTimeout(timeout);
         resolve(Number(match[1]));
