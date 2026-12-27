@@ -107,8 +107,8 @@ test("privacy notice matches active consent version and accurately states self-s
   assert.match(privacy, /BZI-BETA-2026-12-27-v3/);
   assert.match(privacy, /Halaman hasil menampilkan kode akses peserta/);
   assert.match(privacy, /ekspor lengkap catatan tersimpan/);
-  assert.match(privacy, /kanal bantuan privat/);
-  assert.match(privacy, /Jangan mengirim token akses\/penghapusan, kata sandi, jawaban mentah atau data kelahiran ke pesan bantuan/);
+  assert.match(privacy, /belum menyediakan akun administrator atau kotak masuk bantuan di dalam aplikasi/);
+  assert.doesNotMatch(privacy, /support\.html|workspace admin|token role/);
 });
 
 
@@ -125,12 +125,10 @@ test("successful participant deletion clears locally rendered sensitive results"
 });
 
 
-test("participant UI exposes separately consented draft recovery, full rights, and private support", async () => {
-  const [html, privacy, support, admin] = await Promise.all([
+test("participant UI exposes draft recovery and data rights without admin or support workspaces", async () => {
+  const [html, privacy] = await Promise.all([
     read("../public/index.html"),
-    read("../public/privacy.html"),
-    read("../public/support.html"),
-    read("../public/admin.html")
+    read("../public/privacy.html")
   ]);
   assert.match(html, /id="draft-consent"/);
   assert.match(html, /id="resume-code"/);
@@ -140,6 +138,5 @@ test("participant UI exposes separately consented draft recovery, full rights, a
   assert.match(html, /id="withdraw-button"/);
   assert.match(privacy, /[Dd]aftar kota Indonesia yang terkurasi/);
   assert.match(privacy, /Offset historis zona waktu dihitung/);
-  assert.match(support, /KANAL BANTUAN PRIVAT/);
-  assert.match(admin, /Token admin/);
+  assert.doesNotMatch(html + privacy, /admin\.html|support\.html|Token admin|role admin/i);
 });

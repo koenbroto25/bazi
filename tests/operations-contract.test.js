@@ -42,7 +42,7 @@ test("operations runbook records external backup and restore evidence as open ga
   assert.match(doc, /Restore drill — not executed/);
   assert.match(doc, /RPO and RTO/);
   assert.match(doc, /Migration is committed but \*\*not applied\*\*/);
-  assert.match(doc, /no administrator roles/i);
+  assert.match(doc, /no administrator accounts, administrator roles/i);
 });
 
 test("rate limiting trusts only Vercel Proxy x-real-ip in production runtime", () => {
