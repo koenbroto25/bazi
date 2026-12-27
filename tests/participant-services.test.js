@@ -1,8 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { handleDraft, handleParticipantRights, handleSupport, handleAdmin } from "../lib/participant-handlers.js";
+import { handleDraft, handleParticipantRights } from "../lib/participant-handlers.js";
 import { handleAssessment } from "../lib/http-handlers.js";
-import { hashAdminToken } from "../lib/participant-security.js";
 
 process.env.NODE_ENV = "test";
 process.env.ALLOW_IN_MEMORY_DEV = "true";
@@ -103,50 +102,6 @@ test("participant access token supports full export, correction and withdrawal",
   const after = response();
   await handleParticipantRights(req({ action: "export", accessToken }, { ip: "198.51.100.26" }), after);
   assert.equal(after.statusCode, 404);
-});
-
-test("private support requests are encrypted and role-gated admin can review them", async () => {
-  const support = response();
-  await handleSupport(req({
-    category: "technical", message: "Tombol navigasi tidak merespons pada perangkat saya.", contact: "participant@example.test"
-  }), support);
-  assert.equal(support.statusCode, 201, JSON.stringify(support.json()));
-  const ticketId = support.json().ticketReference;
-
-  const ownerToken = "synthetic-owner-admin-token-that-is-long-enough";
-  process.env.ADMIN_OWNER_TOKEN_SHA256 = hashAdminToken(ownerToken);
-  const adminReq = (query, method = "GET", body) => ({
-    method, ip: "198.51.100.31", query,
-    headers: { host: "bazi.example.test", origin: "https://bazi.example.test", authorization: "Bearer " + ownerToken, "content-type": "application/json" },
-    body
-  });
-
-  const list = response();
-  await handleAdmin(adminReq({ view: "support" }), list);
-  assert.equal(list.statusCode, 200);
-  assert.ok(list.json().tickets.some((ticket) => ticket.ticketId === ticketId));
-
-  const detail = response();
-  await handleAdmin(adminReq({ view: "ticket", id: ticketId }), detail);
-  assert.equal(detail.statusCode, 200);
-  assert.match(detail.json().ticket.message, /navigasi/);
-
-  const status = response();
-  await handleAdmin(adminReq({ view: "support" }, "POST", { ticketId, status: "resolved" }), status);
-  assert.equal(status.statusCode, 200);
-  delete process.env.ADMIN_OWNER_TOKEN_SHA256;
-});
-
-test("admin role permissions deny operations summary to privacy-only token", async () => {
-  const token = "synthetic-privacy-admin-token-long-enough-123";
-  process.env.ADMIN_PRIVACY_TOKEN_SHA256 = hashAdminToken(token);
-  const res = response();
-  await handleAdmin({
-    method: "GET", ip: "198.51.100.41", query: { view: "summary" },
-    headers: { host: "bazi.example.test", origin: "https://bazi.example.test", authorization: "Bearer " + token }
-  }, res);
-  assert.equal(res.statusCode, 403);
-  delete process.env.ADMIN_PRIVACY_TOKEN_SHA256;
 });
 
 test("assessment endpoint returns independent participant access credential", async () => {

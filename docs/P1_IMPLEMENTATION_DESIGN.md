@@ -101,3 +101,8 @@ Still externally gated:
 ## 8. Explicit non-goals
 
 No migration is applied, no Neon row is inserted/updated/deleted, no cleanup endpoint is invoked, no Vercel environment variable is changed, no deployment is triggered, and no participant or volunteer is contacted by this design document.
+
+
+## 10. Scope decision — participant-only MVP (27 December 2026)
+
+This section supersedes the earlier admin/support design notes above for the active MVP. The product has one application user category: participant. Do not implement owner/privacy/ops roles, administrator bearer tokens, an admin dashboard, or an in-app support inbox before the participant application has been run and accepted. Participant access and deletion credentials are scoped to the participant's own record and are not administrator roles. Keep the existing participant privacy controls, encryption, rate limiting, and metadata-only participant/system audit. Reconsider operational roles only after successful product trial and acceptance.

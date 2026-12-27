@@ -45,26 +45,11 @@ CREATE TABLE IF NOT EXISTS api_rate_limits (
 );
 CREATE INDEX IF NOT EXISTS api_rate_limits_expires_at_idx ON api_rate_limits (expires_at);
 
-CREATE TABLE IF NOT EXISTS support_tickets (
-  ticket_id UUID PRIMARY KEY,
-  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-  expires_at TIMESTAMPTZ NOT NULL,
-  category TEXT NOT NULL CHECK (category IN ('technical', 'privacy', 'access', 'correction', 'withdrawal')),
-  status TEXT NOT NULL CHECK (status IN ('open', 'in_progress', 'resolved', 'closed')),
-  crypto_version TEXT NOT NULL,
-  payload_ciphertext TEXT NOT NULL,
-  payload_iv TEXT NOT NULL,
-  payload_auth_tag TEXT NOT NULL
-);
-CREATE INDEX IF NOT EXISTS support_tickets_status_created_idx ON support_tickets (status, created_at DESC);
-CREATE INDEX IF NOT EXISTS support_tickets_expires_at_idx ON support_tickets (expires_at);
-
 CREATE TABLE IF NOT EXISTS operational_audit_events (
   event_id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   event_type TEXT NOT NULL,
-  actor_type TEXT NOT NULL CHECK (actor_type IN ('participant', 'admin', 'system')),
-  actor_role TEXT CHECK (actor_role IN ('owner', 'privacy', 'ops')),
+  actor_type TEXT NOT NULL CHECK (actor_type IN ('participant', 'system')),
   target_type TEXT,
   outcome TEXT NOT NULL CHECK (outcome IN ('success', 'denied', 'failed'))
 );
@@ -73,7 +58,3 @@ CREATE INDEX IF NOT EXISTS operational_audit_events_created_idx
 
 COMMENT ON TABLE beta_drafts IS
   'Encrypted, consented incomplete assessment drafts. Recovery tokens are HMAC digests only; 24-hour expiry.';
-COMMENT ON TABLE support_tickets IS
-  'Encrypted support requests with minimal metadata and bounded retention. Never store raw participant payloads in metadata.';
-COMMENT ON TABLE operational_audit_events IS
-  'Metadata-only operational audit trail. Never include participant identifiers, tokens, request bodies or birth details.';

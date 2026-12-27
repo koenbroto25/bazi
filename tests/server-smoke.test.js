@@ -39,11 +39,13 @@ test("local Node server serves participant app, items, privacy page and API heal
   });
 
   const base = `http://127.0.0.1:${port}`;
-  const [home, items, privacy, health] = await Promise.all([
+  const [home, items, privacy, health, admin, support] = await Promise.all([
     fetch(base),
     fetch(`${base}/items.json`),
     fetch(`${base}/privacy.html`),
-    fetch(`${base}/api/health`)
+    fetch(`${base}/api/health`),
+    fetch(`${base}/admin.html`),
+    fetch(`${base}/support.html`)
   ]);
 
   assert.equal(home.status, 200);
@@ -54,6 +56,8 @@ test("local Node server serves participant app, items, privacy page and API heal
   assert.equal(items.status, 200);
   assert.equal((await items.json()).length, 50);
   assert.equal(privacy.status, 200);
+  assert.equal(admin.status, 404);
+  assert.equal(support.status, 404);
   assert.match(await privacy.text(), /Data yang diproses/);
   assert.equal(health.status, 200);
   assert.equal(health.headers.get("content-security-policy"), "default-src 'none'; frame-ancestors 'none'; base-uri 'none'");

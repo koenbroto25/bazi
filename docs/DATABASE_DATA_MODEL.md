@@ -123,3 +123,7 @@ A read-only schema/count check is not the same as running npm run db:verify from
 - Keep instrument, scoring, feature-schema, engine, convention, and encryption versions separate.
 - Do not reinterpret historic records using a newer engine without a separately versioned recalculation record.
 - Preserve synthetic fixtures for deterministic tests.
+
+## MVP scope decision — no administrator roles
+
+The active beta is participant-only. Administrator accounts, owner/privacy/ops roles, admin APIs, support-ticket inbox tables, and role-attributed audit data are deferred until after successful product trial and acceptance. Participant access/deletion/recovery credentials are scoped to the participant's own record and are not roles. The current audit actor type is limited to `participant` and `system`.

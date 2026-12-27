@@ -78,7 +78,7 @@ The schema migration is `db/migrations/0001_initial.sql`. Do not create preview 
 - Personality consent and birth-chart consent are separate.
 - A participant can take the personality assessment without sending birth data.
 - Birth data and chart features are encrypted at application level before storage.
-- The assessment does not request a name, email or phone number. The separate private support form may accept an optional reply email, encrypted in a support ticket. The application HMACs request IP identities for rate limiting and does not persist raw IP addresses in its own rate-limit table. Hosting/database providers may process operational metadata under their own policies; no analytics tracker is installed.
+- The assessment does not request a name, email or phone number. The current MVP is participant-only and does not provide an administrator workspace or in-app support inbox. The application HMACs request IP identities for rate limiting and does not persist raw IP addresses in its own rate-limit table. Hosting/database providers may process operational metadata under their own policies; no analytics tracker is installed.
 - Each submission receives a one-time deletion token.
 - Beta data is separated from formal research data and receives a 30-day expiry timestamp; automatic cleanup is activated only after deployment and CRON_SECRET setup.
 - Participant results display Big Five scores and, only after separate chart consent, available structured BaZi and Zi Wei engine outputs with independent status, engine versions, feature schema, convention profiles and time-quality provenance. The app does not present a chart-to-personality match score, psychological interpretation, fortune prediction, or claim of scientific validity.

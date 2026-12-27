@@ -1483,3 +1483,19 @@ This section records code-backed progress for the six P1 areas. It does not waiv
 - CI #153: **SUCCESS — 61 tests passed, 0 failed, 0 skipped** for commit `706fe4da96bade1200fa32d371999cb3cb0842d3`. [GitHub Actions #153](https://github.com/koenbroto25/bazi/actions/runs/52038257282).
 - The run includes the trusted Vercel Proxy `x-real-ip` identity adapter and fail-closed handling when participant HMAC secrets are not configured.
 - This confirms repository regression tests only. It does not verify live Vercel headers, Neon migration 0002, production secrets, provider backup guarantees, restore recovery, human support monitoring or browser accessibility.
+
+
+---
+
+## 28. Simplified MVP — participant-only, no administrator roles
+
+**Decision recorded 27 December 2026:** The active product objective is a simple participant application that runs reliably and can be evaluated. Do not build administrator roles, role permissions, admin accounts, SSO, an admin dashboard, or an in-app support inbox during this MVP.
+
+- The participant is the only application user category. Participant access/deletion/recovery credentials are record-level security controls, not user roles.
+- Historical admin/owner/privacy/ops items in earlier roadmap sections are deferred and superseded for the current MVP.
+- The admin API, admin page, role-token verification and administrator secrets are removed from the active product.
+- The support-ticket intake/inbox is also deferred because there is no operator workspace to process it. The privacy page must not claim that such a channel exists.
+- Participant privacy functions remain: separate consent, safe resume, own-record access/export/correction/withdrawal/deletion, encryption, retention and rate limiting.
+- The next milestone is local/runtime operability and end-to-end participant acceptance: start the app, complete Big Five, optionally calculate BaZi/Zi Wei, view/export results, recover/delete drafts, and exercise participant data rights using synthetic fixtures.
+- Only after the participant product is shown to work well in trial and passes acceptance may the owner decide whether any operational/admin role is actually needed.
+- No production migration, Neon write, Vercel deployment or environment-secret change is authorized by this scope simplification.

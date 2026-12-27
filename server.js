@@ -6,7 +6,7 @@ import {
   handleDelete,
   handleHealth
 } from "./lib/http-handlers.js";
-import { handleDraft, handleParticipantRights, handleSupport, handleAdmin } from "./lib/participant-handlers.js";
+import { handleDraft, handleParticipantRights } from "./lib/participant-handlers.js";
 
 const port = Number(process.env.PORT || 3000);
 const SECURITY_HEADERS = {
@@ -23,11 +23,7 @@ const assets = new Map([
   ["/assets/app.js", ["./public/assets/app.js", "text/javascript; charset=utf-8"]],
   ["/items.json", ["./public/items.json", "application/json; charset=utf-8"]],
   ["/favicon.svg", ["./public/favicon.svg", "image/svg+xml"]],
-  ["/privacy.html", ["./public/privacy.html", "text/html; charset=utf-8"]],
-  ["/support.html", ["./public/support.html", "text/html; charset=utf-8"]],
-  ["/admin.html", ["./public/admin.html", "text/html; charset=utf-8"]],
-  ["/assets/support.js", ["./public/assets/support.js", "text/javascript; charset=utf-8"]],
-  ["/assets/admin.js", ["./public/assets/admin.js", "text/javascript; charset=utf-8"]]
+  ["/privacy.html", ["./public/privacy.html", "text/html; charset=utf-8"]]
 ]);
 
 async function readJsonBody(req, res) {
@@ -62,9 +58,7 @@ const server = createServer(async (req, res) => {
     "/api/delete": handleDelete,
     "/api/cleanup": handleCleanup,
     "/api/draft": handleDraft,
-    "/api/participant": handleParticipantRights,
-    "/api/support": handleSupport,
-    "/api/admin": handleAdmin
+    "/api/participant": handleParticipantRights
   };
 
   if (apiHandlers[pathname]) {
