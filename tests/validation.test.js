@@ -29,7 +29,7 @@ test("validates a psychology-only beta submission without birth data", () => {
     birthChartConsent: false
   }, new Date("2026-12-27T00:00:00Z"));
   assert.equal(result.consentVersion, CONSENT_VERSION);
-  assert.equal(CONSENT_VERSION, "BZI-BETA-2026-12-27-v2");
+  assert.equal(CONSENT_VERSION, "BZI-BETA-2026-12-27-v3");
   assert.equal(result.birthData, null);
   assert.equal(result.birthChartConsent, false);
 });

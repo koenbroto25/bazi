@@ -51,7 +51,7 @@
           <span>TRANSPARANSI</span>
           <strong>Tujuan terbuka.<br>Pilihan terpisah.</strong>
         </div>
-        <div class="visual-footnote">BZI-BETA-2026-12-27-v2</div>
+        <div class="visual-footnote">BZI-BETA-2026-12-27-v3</div>
       </aside>
     </section>
 
@@ -78,8 +78,8 @@
           <span class="privacy-card-index">01 / DATA</span>
           <h2>Data yang diproses</h2>
           <ul>
-            <li><strong>Jawaban IPIP-BFM-50:</strong> 50 jawaban untuk menghitung lima skor Big Five.</li>
-            <li><strong>Data kelahiran:</strong> tanggal, jam, kota/area dan negara kelahiran, zona waktu yang dipilih, kategori jenis kelamin yang dibutuhkan engine, dan kepastian jam lahir — hanya setelah persetujuan chart. Lokasi disimpan sebagai konteks terenkripsi; kalkulasi saat ini menggunakan waktu sipil dan zona waktu pilihan, bukan geocoding atau koreksi waktu matahari sejati.</li>
+            <li><strong>Jawaban IPIP-BFM-50:</strong> 50 jawaban untuk menghitung lima skor Big Five. Draft parsial hanya disimpan bila Anda memberi persetujuan draft terpisah; draft terenkripsi kedaluwarsa setelah 24 jam.</li>
+            <li><strong>Data kelahiran:</strong> tanggal, jam, kota/area dan negara kelahiran, zona waktu IANA yang dipilih, kategori jenis kelamin yang dibutuhkan engine, dan kepastian jam lahir — hanya setelah persetujuan chart. Lokasi disimpan sebagai konteks terenkripsi dan tidak otomatis di-geocode. Offset historis zona waktu dihitung pada tanggal kelahiran melalui Intl/IANA runtime; waktu lokal ambigu atau tidak ada akibat transisi jam ditolak. Tidak ada koreksi waktu matahari sejati.</li>
             <li><strong>Hasil engine:</strong> skor Big Five dan fitur terstruktur BaZi serta Zi Wei Dou Shu, berikut versi serta status perhitungannya.</li>
             <li><strong>Metadata teknis:</strong> versi instrumen, versi persetujuan, waktu pembuatan, masa retensi, serta status pemrosesan.</li>
           </ul>
@@ -122,8 +122,8 @@
         <p class="eyebrow">PENGHAPUSAN & PERTANYAAN</p>
         <h2>Kelola kiriman beta Anda.</h2>
         <p>Token penghapusan ditampilkan satu kali setelah pengiriman. Simpan token tersebut. Pada halaman hasil, masukkan token lalu pilih “Hapus data saya”. Token tidak dapat dipulihkan bila hilang.</p>
-        <p>Kontrol mandiri yang tersedia saat ini adalah penghapusan menggunakan token. Pada halaman hasil, Anda juga dapat mengunduh ringkasan skor Big Five dan keluaran chart dalam format JSON ke perangkat Anda. File ringkasan tersebut tidak memuat jawaban mentah, data kelahiran yang dimasukkan, identitas peserta, atau token penghapusan; fitur ini bukan ekspor lengkap seluruh catatan tersimpan.</p>
-        <p>Permintaan akses lengkap, koreksi catatan tersimpan, dan penarikan persetujuan belum tersedia sebagai alur mandiri di aplikasi beta ini. Jangan mengirim token, jawaban tes, atau data kelahiran melalui issue publik repository. Sebelum beta dibuka lebih luas, pengelola harus menyediakan kanal privat dan prosedur terverifikasi untuk permintaan hak data tersebut.</p>
+        <p>Halaman hasil menampilkan kode akses peserta terpisah dari token penghapusan. Dengan kode akses tersebut, Anda dapat mengakses dan mengunduh ekspor lengkap catatan tersimpan, mengimpor file ekspor yang telah dikoreksi untuk membuat versi koreksi terenkripsi, atau menarik persetujuan dan menghapus catatan. Kode akses hanya ditampilkan pada hasil; simpan secara aman.</p>
+        <p>Untuk bantuan teknis atau permintaan privasi, gunakan <a href="/support.html">kanal bantuan privat</a>. Pesan bantuan disimpan terenkripsi paling lama 30 hari; kontak email bersifat opsional. Jangan mengirim token akses/penghapusan, kata sandi, jawaban mentah atau data kelahiran ke pesan bantuan. Kanal bantuan ditinjau melalui workspace admin yang memerlukan token role terpisah. Permintaan tidak mengirim notifikasi email otomatis; pengelola harus memantau workspace tersebut.</p>
       </div>
 
       <div class="notice notice-neutral privacy-version">
@@ -132,6 +132,7 @@
       </div>
       <div class="privacy-actions">
         <a class="button secondary" href="/">Kembali ke halaman awal</a>
+        <a class="text-link" href="/support.html">Bantuan privat</a>
         <a class="text-link" href="https://github.com/koenbroto25/bazi" target="_blank" rel="noopener noreferrer">Repositori proyek <span aria-hidden="true">↗</span></a>
       </div>
     </section>
