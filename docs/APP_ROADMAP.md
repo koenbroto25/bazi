@@ -1572,3 +1572,39 @@ This rule supersedes every earlier roadmap, runbook, checklist, or assistant sug
 - No Neon Production connection, migration 0002, data write, secret rotation, cleanup or restore.
 - No participant recruitment or real personal data. Use synthetic records only.
 - Do not claim the application is complete or accepted until the hosted URL and remote end-to-end evidence exist.
+
+
+---
+
+## 31. Binding deployment and test-environment correction — 27 December 2026
+
+This section records the product owner's explicit clarification and supersedes any conflicting instruction in Sections 29–30, earlier README wording, or historical deployment notes.
+
+### 31.1 Deployment authorization
+
+- **No Vercel deployment before the application is final.** This includes Preview, staging, Production, replacement projects, and new Vercel project creation. Do not ask the owner for a Preview URL or treat the absence of a hosted URL as an owner-side blocker during development.
+- No Vercel project linking, deployment, environment-variable changes, billing/quota changes, or paid resource activation before the owner has reviewed the finalization evidence and explicitly approved deployment.
+- Production remains a separate release gate. A successful GitHub CI run does not authorize deployment, Neon Production migration, secret configuration, or Production data operations.
+
+### 31.2 Active verification during development
+
+- The active application-development test environment is **GitHub Actions on the single main branch**. GitHub-hosted runners are remote infrastructure; they are not the user's laptop.
+- CI may install pinned dependencies, run unit/engine/security tests, and start the application transiently inside the GitHub-hosted runner for HTTP smoke tests. Any loopback address used internally by that remote runner is not a local-laptop test and must never be requested from the user.
+- Runtime smoke tests must use only synthetic/in-memory data (`ALLOW_IN_MEMORY_DEV=true`) and must not connect to Neon Production or any real participant dataset.
+- No manual laptop build, local server, localhost access, local browser automation, or user-run terminal command is permitted.
+- Add automated coverage for application routes, static assets, security headers, health/readiness, API method rejection, and missing routes to GitHub Actions. Expand deeper browser/accessibility/security scenarios in remote CI where feasible without creating a public deployment.
+
+### 31.3 Runtime and release sequence
+
+1. Finish code and documentation on main; resolve all P0/P1 defects and add regression tests.
+2. Require exact-HEAD GitHub Actions success for every implementation change. Record test counts and warnings from actual logs.
+3. Complete remote-runner integration checks using synthetic data, with no public URL and no deployment.
+4. Prepare final product acceptance evidence and identify any checks that inherently require a deployed runtime, external database, or human usability trial.
+5. Present those post-finalization checks as explicit release gates. Wait for the owner's separate approval before any Vercel deployment or Production change.
+6. Only after deployment approval, use the approved Production environment for the authorized release verification; do not infer authorization for migrations, cleanup, restore, or participant data writes.
+
+### 31.4 Verified evidence at this correction
+
+- Commit `28f0af33dee725ce2b6151774099d21280011a2e` had GitHub Actions run #160 **SUCCESS**: 59 tests passed, 0 failed, 0 skipped. This is exact-HEAD CI evidence only, not deployment or Production acceptance. [Run #160](https://github.com/koenbroto25/bazi/actions/runs/52053988058).
+- The existing runtime smoke test was expanded to verify page/assets responses, all required security headers, 50 unique questionnaire items, no-store behavior, health readiness in isolated in-memory mode, unsupported API method rejection, and 404 behavior. Its new exact-HEAD CI result is pending and must be recorded only after GitHub reports it.
+- No Vercel deployment, Preview project, Production change, or Neon Production migration was performed or authorized.
