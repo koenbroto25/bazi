@@ -104,11 +104,11 @@ test("participant can export a result summary without raw answers, birth data, o
 
 test("privacy notice matches active consent version and accurately states self-service rights", async () => {
   const privacy = await read("../public/privacy.html");
-  assert.match(privacy, /BZI-BETA-2026-12-27-v2/);
-  assert.match(privacy, /Kontrol mandiri yang tersedia saat ini adalah penghapusan menggunakan token/);
-  assert.match(privacy, /bukan ekspor lengkap seluruh catatan tersimpan/);
-  assert.match(privacy, /belum tersedia sebagai alur mandiri/);
-  assert.match(privacy, /Jangan mengirim token, jawaban tes, atau data kelahiran melalui issue publik/);
+  assert.match(privacy, /BZI-BETA-2026-12-27-v3/);
+  assert.match(privacy, /Halaman hasil menampilkan kode akses peserta/);
+  assert.match(privacy, /ekspor lengkap catatan tersimpan/);
+  assert.match(privacy, /kanal bantuan privat/);
+  assert.match(privacy, /Jangan mengirim token akses\/penghapusan, kata sandi, jawaban mentah atau data kelahiran ke pesan bantuan/);
 });
 
 
