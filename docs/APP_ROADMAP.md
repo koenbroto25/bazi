@@ -1539,3 +1539,36 @@ This rule supersedes every earlier roadmap, runbook, checklist, or assistant sug
 - A green unit-test CI is not evidence that the online application works. Acceptance requires the hosted URL and remote browser/API evidence described above.
 
 **Acceptance principle:** first make the participant-only application run online and prove it works end to end. Only after the online trial is good may role design be reconsidered. No administrator roles are in scope before that decision.
+
+
+---
+
+## 30. Online test environment execution status — 27 December 2026
+
+### 30.1 Verified evidence
+
+- CI #158: **SUCCESS** for commit `11d3bcd6a0bcb79436b5ef1803ef38c9cbd58318`. This validates the documentation-only online-testing rule update; it is not hosted application acceptance. [GitHub Actions #158](https://github.com/koenbroto25/bazi/actions/runs/52053693490).
+- The latest participant-only regression result remains CI #157: **59 tests passed, 0 failed, 0 skipped**, for commit `aad283c2924aacc84f4761aadc0dbc8866f29bed`. This is repository CI evidence, not live browser evidence. [GitHub Actions #157](https://github.com/koenbroto25/bazi/actions/runs/52052329127).
+- Read-only Vercel deployment-context inspection returned the connected Hobby team with **zero Git-linked projects**. No existing Vercel project for `koenbroto25/bazi` was available to identify safely.
+- The repository still contains Vercel serverless configuration, but that alone does not establish a live deployment or an isolated preview environment.
+
+### 30.2 Current blocker — hosted runtime not provisioned
+
+**BLOCKED — no verified remote HTTPS test URL.** A hosted application cannot be tested until an authorized remote project/environment is linked or provisioned. The current connected Vercel team has no linked project for this repository. Creating a project, linking a Git repository, changing hosting configuration, or provisioning a database/environment could consume quota or change account resources; none is performed without owner approval.
+
+### 30.3 Next execution sequence after authorization
+
+1. Owner authorizes the specific least-cost hosting provider/project and confirms whether a new isolated preview project may be created or an existing project linked.
+2. Provision only a non-production test environment and disposable database; do not use Neon Production. Confirm provider region, access controls, data retention and resource cost before use.
+3. Configure test-only secrets in the remote secret manager. Never expose secrets in GitHub files, browser code, chat, or laptop storage.
+4. Deploy the main candidate to a preview/staging URL only; record the deployed commit SHA and build identity.
+5. Run hosted smoke/API tests and remote browser acceptance for participant consent, Big Five, optional BaZi/Zi Wei, result export, draft lifecycle, participant data rights, rate limiting, mobile layout and accessibility.
+6. Publish evidence with URL, commit, environment identity, test counts, artifacts, defects and unresolved blockers. Production remains untouched.
+
+### 30.4 Hard boundaries
+
+- No laptop execution, local build, localhost, local browser automation, or local test commands.
+- No Vercel project creation/linking/deployment or paid resource activation until the hosting choice is explicitly authorized.
+- No Neon Production connection, migration 0002, data write, secret rotation, cleanup or restore.
+- No participant recruitment or real personal data. Use synthetic records only.
+- Do not claim the application is complete or accepted until the hosted URL and remote end-to-end evidence exist.

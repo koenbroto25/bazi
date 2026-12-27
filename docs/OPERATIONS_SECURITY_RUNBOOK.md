@@ -1,6 +1,6 @@
 # Operations, Security, Backup & Incident Runbook
 
-**Runtime:** Vercel serverless + Neon PostgreSQL  
+**Runtime:** hosted serverless API + isolated PostgreSQL for test; Production configuration remains separately gated  
 **Product scope:** participant-only beta. No administrator accounts, administrator roles, admin workspace, or admin API are part of the current MVP.  
 **Status:** repository controls are prepared; production configuration and restore evidence remain external release gates.
 

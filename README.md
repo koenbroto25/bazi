@@ -11,7 +11,7 @@ This beta is application usability/technical testing only. It is **not** a forma
 
 ## Status
 
-The current project phase is application development, not research execution. Application finalization requires Vercel serverless deployment verification; Neon schema/connectivity verification; browser, mobile, accessibility, security and privacy QA; usability testing with adult product volunteers in an approved environment; feedback-driven fixes; regression testing; and explicit product-owner acceptance. Local laptop execution is an optional developer diagnostic, not a production gate. Research hypotheses, statistical thresholds, power analysis, feature-admission rules, preregistration, and formal research governance are later-phase work and must not block application completion. Do not publish or invite product volunteers until the application is safe and ready for controlled usability testing.
+The current project phase is application development, not research execution. Application finalization requires a remote hosted test URL, isolated non-production data, hosted runtime/API verification, remote browser/mobile/accessibility/security/privacy QA, feedback-driven fixes, regression testing, and explicit product-owner acceptance. ONLINE ONLY: never run, build, serve, or test this application on the user's laptop; never use localhost. The laptop may only open the approved hosted test URL as a browser client. Research hypotheses, statistical thresholds, power analysis, feature-admission rules, preregistration, and formal research governance are later-phase work and must not block application completion. Do not publish or invite product volunteers until the application is safe and ready for controlled usability testing.
 
 ## Participant experience
 
@@ -30,25 +30,9 @@ The encrypted beta submission bundle stores Big Five outputs and, when separatel
 - `iztro@2.7.1`.
 - Node's built-in crypto and test runner.
 
-## Optional local developer setup
+## Application execution and testing
 
-Local execution is only for reproducing defects and running the repository test suite; it is not required for production runtime or acceptance. Production uses Vercel serverless functions and Neon.
-
-1. Install Node.js 22.12 or newer.
-2. Copy `.env.example` to `.env`.
-3. For a UI/scoring-only local preview, keep `ALLOW_IN_MEMORY_DEV=true`. This stores only in process memory and is cleared when the server stops.
-4. For persistent local testing, set `DATABASE_URL`, `DATA_ENCRYPTION_KEY_HEX` (64 hex characters), and `DELETE_TOKEN_HMAC_SECRET` in the private `.env` file.
-5. Run:
-
-```bash
-npm ci
-npm test
-npm run dev
-```
-
-Then open http://localhost:3000.
-
-Do not put real volunteer data in local development. Use synthetic test inputs only.
+**ONLINE ONLY — NEVER ON THE USER'S LAPTOP.** Do not install dependencies, run npm, start server.js, execute tests, build or serve the application on the user's laptop. Do not use localhost. Repository regression tests run only in GitHub Actions. Hosted application and browser acceptance must run on a remote HTTPS test environment with synthetic data and an isolated non-production database. The user may open the approved HTTPS URL in a browser for visual review; no local setup is required.
 
 ## Neon database
 
@@ -62,13 +46,7 @@ A dedicated Neon Free project has been created for this application:
 - Default and only branch: `main`
 - Migration `db/migrations/0001_initial.sql`: applied and verified.
 
-For local persistent testing:
-1. Copy `.env.example` to `.env`.
-2. Copy the project connection string from the Neon console into `DATABASE_URL`. Use the `main` branch and `neondb` database. Never commit this value.
-3. Generate a 32-byte encryption key with `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"` and put it in `DATA_ENCRYPTION_KEY_HEX`.
-4. Generate a separate deletion-token secret with `node -e "console.log(require('node:crypto').randomBytes(48).toString('base64url'))"` and put it in `DELETE_TOKEN_HMAC_SECRET`.
-5. Set `ALLOW_IN_MEMORY_DEV=false` when using Neon. Keep secrets only in local `.env` or the hosting provider's protected environment settings.
-6. Run `npm run db:verify` to confirm connectivity and the expected table without reading or writing participant data.
+**Online verification only:** do not run the Neon verification script or connect from the user's laptop. Connectivity and schema checks must run from approved remote CI or the hosted test environment against an isolated non-production database. Never use Neon Production for test execution. Migration 0002 remains unapplied to Production until separate explicit approval.
 
 The schema migration is `db/migrations/0001_initial.sql`. Do not create preview branches or reuse any other application's Neon project. The GitHub Pages publishing workflow is not configured. Vercel is the production runtime target for static assets and serverless API handlers. The owner reports that the application is deployed there. Automated inspection in this session could not identify the BaZi project under the connected Vercel team, so the live project identity, deployed commit SHA, Production environment variables, and live health/header responses still need verification. Do not use another Vercel project as a substitute.
 
@@ -95,9 +73,9 @@ https://ipip.ori.org/IndonesianBFM.htm
 
 The app credits the translation and links to the source. The response anchors shown in this beta are clearly marked for review before formal study; do not treat beta usability scores as a validated new norm.
 
-## Deployment
+## Deployment and online test environment
 
-GitHub Pages is the preferred option for publishing a static frontend, but the full application is not Pages-only compatible: the current Node API handlers, BaZi/Zi Wei calculation, encrypted Neon persistence, deletion endpoint, and cleanup require protected backend compute. No Pages publishing workflow or backend provider has been configured, and no deployment is authorized. Never place Neon credentials or encryption secrets in browser code. See `docs/APP_ROADMAP.md` and `docs/COST_MODEL.md`.
+The full application requires protected backend compute for Node API handlers, BaZi/Zi Wei calculation, encrypted Neon persistence, participant rights and cleanup. The required remote test deployment is not yet verified. The connected Vercel team currently reports no Git-linked projects, so no existing Vercel project can be safely identified for this repository. Do not create or deploy a replacement project, change environment variables, or consume paid resources without owner approval. Do not use GitHub Pages as a substitute for the backend. Never place Neon credentials or encryption secrets in browser code. See `docs/APP_ROADMAP.md` and `docs/COST_MODEL.md`.
 
 ## Project operating documents
 
