@@ -23,7 +23,11 @@ const assets = new Map([
   ["/assets/app.js", ["./public/assets/app.js", "text/javascript; charset=utf-8"]],
   ["/items.json", ["./public/items.json", "application/json; charset=utf-8"]],
   ["/favicon.svg", ["./public/favicon.svg", "image/svg+xml"]],
-  ["/privacy.html", ["./public/privacy.html", "text/html; charset=utf-8"]]
+  ["/privacy.html", ["./public/privacy.html", "text/html; charset=utf-8"]],
+  ["/support.html", ["./public/support.html", "text/html; charset=utf-8"]],
+  ["/admin.html", ["./public/admin.html", "text/html; charset=utf-8"]],
+  ["/assets/support.js", ["./public/assets/support.js", "text/javascript; charset=utf-8"]],
+  ["/assets/admin.js", ["./public/assets/admin.js", "text/javascript; charset=utf-8"]]
 ]);
 
 async function readJsonBody(req, res) {

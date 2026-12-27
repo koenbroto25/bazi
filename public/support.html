@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light"><title>Bantuan Privat — BaZi Intelligence</title>
+  <link rel="stylesheet" href="/assets/app.css"><script type="module" src="/assets/support.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+  <header class="topbar"><a class="brand" href="/"><span class="brand-mark"><span>B</span></span><span class="brand-copy"><strong>BAZI INTELLIGENCE</strong><small>PERSONALITY LAB</small></span></a><div class="header-actions"><a class="header-link" href="/privacy.html">Privasi</a></div></header>
+  <main id="main" class="shell">
+    <section class="panel">
+      <p class="eyebrow">KANAL BANTUAN PRIVAT</p><h1>Bantuan peserta.</h1>
+      <p>Gunakan formulir ini untuk masalah teknis atau permintaan terkait privasi dan hak data. Pesan disimpan terenkripsi dengan masa simpan maksimal 30 hari. Kontak bersifat opsional.</p>
+      <div class="notice notice-info"><strong>Jangan kirim informasi sensitif.</strong><p>Jangan masukkan kode akses/penghapusan, kata sandi, jawaban tes, data kelahiran, alamat rumah, atau nomor identitas ke dalam pesan. Untuk verifikasi hak data, pengelola akan memberikan prosedur privat terpisah.</p></div>
+      <form id="support-form" class="birth-form">
+        <label class="field"><span>Kategori permintaan</span><select id="support-category" required><option value="">Pilih kategori</option><option value="technical">Masalah teknis</option><option value="privacy">Pertanyaan privasi</option><option value="access">Akses/ekspor data</option><option value="correction">Koreksi data</option><option value="withdrawal">Penarikan persetujuan</option></select></label>
+        <label class="field"><span>Pesan (10–2.000 karakter)</span><textarea id="support-message" minlength="10" maxlength="2000" rows="6" required></textarea></label>
+        <label class="field"><span>Email untuk balasan (opsional)</span><input id="support-contact" type="email" maxlength="254" autocomplete="email"></label>
+        <button id="support-submit" class="button primary" type="submit">Kirim permintaan</button>
+        <p id="support-status" class="field-help" role="status" aria-live="polite"></p>
+      </form>
+      <a class="text-link" href="/">Kembali ke aplikasi</a>
+    </section>
+  </main>
+</body>
+</html>
