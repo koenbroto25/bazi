@@ -32,7 +32,7 @@ The encrypted beta submission bundle stores Big Five outputs and, when separatel
 
 ## Application execution and testing
 
-**ONLINE ONLY — NEVER ON THE USER'S LAPTOP.** Do not install dependencies, run npm, start server.js, execute tests, build or serve the application on the user's laptop. Do not use localhost. Repository and transient HTTP runtime smoke tests run only in GitHub Actions on remote runners, using synthetic/in-memory data. These checks do not create a public deployment or use Neon Production. Vercel Preview, staging, and Production deployment are all prohibited until the application is final and the owner explicitly approves. No local setup is required.
+**ONLINE ONLY — NEVER ON THE USER'S LAPTOP.** Do not install dependencies, run npm, start server.js, execute tests, build or serve the application on the user's laptop. Do not use localhost. Repository and transient HTTP runtime smoke tests run only in GitHub Actions on remote runners, using synthetic/in-memory data. These checks do not create a public deployment or use Neon Production. Vercel Preview, staging, and Production deployment are all prohibited until the application is final and the owner explicitly approves. No local setup is required. GitHub Actions also runs pinned Playwright/Chromium headless tests on Ubuntu 24.04 for keyboard entry, mobile/tablet/desktop viewport overflow, Big Five-only submission, and encrypted draft recovery/deletion; these flows use synthetic in-memory data only. CI #186 passed 67/67 tests at commit `63d7106a44058274775504887ea2c8157f08f1e4` ([run](https://github.com/koenbroto25/bazi/actions/runs/52137543120)).
 
 ## Neon database
 
