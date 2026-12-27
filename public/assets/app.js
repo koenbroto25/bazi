@@ -51,6 +51,19 @@ function toast(message) {
   window.setTimeout(() => element.classList.remove("show"), 2800);
 }
 
+function readBirthDataIfComplete() {
+  if (!state.chartConsent) return null;
+  const fields = {
+    date: document.querySelector("#birth-date").value,
+    time: document.querySelector("#birth-time").value,
+    location: document.querySelector("#birth-location").value,
+    timezone: document.querySelector("#birth-timezone").value,
+    gender: document.querySelector("#birth-gender").value,
+    timeConfidence: document.querySelector("#time-confidence").value
+  };
+  return Object.values(fields).every(Boolean) ? fields : null;
+}
+
 function setDraftStatus(message) {
   const status = document.querySelector("#draft-status");
   if (status) status.textContent = message;
@@ -88,7 +101,8 @@ function queueDraftSave() {
       method: "POST", headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         action: "save", resumeToken: currentToken, answers: state.answers,
-        page: state.page, chartConsent: state.chartConsent
+        page: state.page, chartConsent: state.chartConsent,
+        birthData: extra.birthData || readBirthDataIfComplete()
       })
     });
     const data = await response.json().catch(() => ({}));
@@ -100,6 +114,7 @@ function queueDraftSave() {
   }).catch((error) => {
     setDraftStatus(error.message + " Jawaban saat ini masih ada di memori tab, tetapi belum tersimpan sebagai draft.");
   });
+  return state.draftQueue;
 }
 
 async function removeDraft() {
@@ -129,13 +144,22 @@ async function recoverDraft() {
   state.answers = data.draft.answers || {};
   state.page = Number.isInteger(data.draft.page) ? data.draft.page : 0;
   state.chartConsent = data.draft.chartConsent === true;
+  if (data.draft.birthData) {
+    document.querySelector("#birth-date").value = data.draft.birthData.date || "";
+    document.querySelector("#birth-time").value = data.draft.birthData.time || "";
+    document.querySelector("#birth-location").value = data.draft.birthData.location || "";
+    document.querySelector("#birth-timezone").value = data.draft.birthData.timezone || "";
+    document.querySelector("#birth-gender").value = data.draft.birthData.gender || "";
+    document.querySelector("#time-confidence").value = data.draft.birthData.timeConfidence || "";
+  }
   state.draftConsent = true;
   state.draftToken = data.resumeToken;
   sessionStorage.setItem("bzi-draft-resume", state.draftToken);
   updateDraftCode();
   setDraftStatus("Draft dipulihkan. Kode lama telah dirotasi; gunakan kode baru jika ingin memulihkan kembali.");
   renderQuestionPage();
-  showPanel("questions");
+  if (data.draft.birthData) { renderReview(); showPanel("birth"); }
+  else showPanel("questions");
 }
 
 function getCurrentPageItems() {
@@ -671,6 +695,10 @@ function clearLocalResultsAfterDeletion() {
   document.querySelector("#chart-status").textContent =
     "Catatan beta telah dihapus dari penyimpanan dan hasil yang tampil telah dibersihkan dari halaman ini.";
   document.querySelector(".participant-record").classList.add("hidden");
+  document.querySelector(".participant-access-panel").classList.add("hidden");
+  document.querySelector("#participant-access-token").textContent = "";
+  document.querySelector("#rights-access-token").value = "";
+  document.querySelector("#rights-message").textContent = "";
   document.querySelector("#deletion-token").textContent = "";
   document.querySelector("#delete-token-input").value = "";
 }
@@ -853,6 +881,7 @@ document.querySelector("#birth-form").addEventListener("submit", (event) => {
   }
 
   document.querySelector("#birth-error").textContent = "";
+  await queueDraftSave({ birthData });
   submitAssessment(birthData);
 });
 
