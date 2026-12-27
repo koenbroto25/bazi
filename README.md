@@ -78,7 +78,7 @@ The schema migration is `db/migrations/0001_initial.sql`. Do not create preview 
 - Personality consent and birth-chart consent are separate.
 - A participant can take the personality assessment without sending birth data.
 - Birth data and chart features are encrypted at application level before storage.
-- No name, email, phone number, or IP address is requested or stored as a participant field by this MVP. Hosting/database providers may process operational metadata under their own policies; no analytics tracker is installed.
+- The assessment does not request a name, email or phone number. The separate private support form may accept an optional reply email, encrypted in a support ticket. The application HMACs request IP identities for rate limiting and does not persist raw IP addresses in its own rate-limit table. Hosting/database providers may process operational metadata under their own policies; no analytics tracker is installed.
 - Each submission receives a one-time deletion token.
 - Beta data is separated from formal research data and receives a 30-day expiry timestamp; automatic cleanup is activated only after deployment and CRON_SECRET setup.
 - Participant results display Big Five scores and, only after separate chart consent, available structured BaZi and Zi Wei engine outputs with independent status, engine versions, feature schema, convention profiles and time-quality provenance. The app does not present a chart-to-personality match score, psychological interpretation, fortune prediction, or claim of scientific validity.
@@ -104,6 +104,7 @@ GitHub Pages is the preferred option for publishing a static frontend, but the f
 - [Application roadmap](docs/APP_ROADMAP.md)
 - [Vercel + Neon production verification](docs/VERCEL_NEON_PRODUCTION_VERIFICATION.md)
 - [P1 implementation design](docs/P1_IMPLEMENTATION_DESIGN.md)
+- [Operations, security, backup and incident runbook](docs/OPERATIONS_SECURITY_RUNBOOK.md)
 - [Optional local developer smoke test](docs/WINDOWS_NEON_VERIFICATION_RUNBOOK.md)
 - [Research protocol BZI-RP-001](docs/RESEARCH_PROTOCOL_BAZI_ZIWEI_BIG_FIVE.md)
 - [Research traceability matrix](docs/RESEARCH_TRACEABILITY_MATRIX.md)

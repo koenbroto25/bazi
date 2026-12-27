@@ -1,6 +1,6 @@
 # P1 Implementation Design — Vercel + Neon
 
-**Status:** Architecture baseline; not a claim that these features have shipped.  
+**Status:** Core participant/backend controls implemented in code; production migration, secret configuration, restore drill and live runtime verification remain open.  
 **Runtime:** Vercel serverless functions and Neon PostgreSQL. No always-on backend process.
 
 ## 1. Design principles
@@ -80,6 +80,24 @@ Consent absent/revoked; invalid/replayed credential; tampered ciphertext; expire
 | P1-G | Browser, keyboard, screen-reader and responsive QA | Critical/serious issues closed |
 | P1-H | Approved synthetic end-to-end write test, adult product usability rounds, regression and owner acceptance | Explicit approval and evidence pack |
 
-## 7. Explicit non-goals
+## 7. Implementation evidence and external gates
+
+Implemented in repository code:
+- Encrypted 24-hour draft persistence with separate consent, one-time recovery code, rotation on recovery/save, expiry cleanup, and optional encrypted birth data only when chart consent is active.
+- Participant access/export, correction with encrypted version archive, withdrawal/deletion and separate deletion credential.
+- IANA zone validation and historical wall-clock-to-UTC normalization; ambiguous/nonexistent local times are rejected. City-to-timezone geocoding is deliberately not automatic; participants must confirm the correct IANA zone.
+- Role-gated owner/privacy/ops admin workspace and metadata-only role-attributed audit events.
+- HMACed per-route rate limiting using trusted request IP, encrypted private support tickets, safe aggregate operations summary, and retention cleanup.
+- Support UI and admin inbox/status workflow.
+
+Still externally gated:
+- Apply migration 0002 to Neon only after explicit owner approval; no production migration has been run.
+- Configure `PARTICIPANT_TOKEN_HMAC_SECRET`, admin role token digests and all other production secrets in the correct Vercel project.
+- Verify Vercel supplies a trusted `req.ip` property; the API fails closed if it does not.
+- Confirm Neon PITR/backup guarantees, choose RPO/RTO, and perform a restore drill against an isolated target.
+- Assign a human operator to monitor the support inbox; the app does not send email notifications.
+- Confirm live browser, accessibility, privacy and serverless behavior after an approved deployment.
+
+## 8. Explicit non-goals
 
 No migration is applied, no Neon row is inserted/updated/deleted, no cleanup endpoint is invoked, no Vercel environment variable is changed, no deployment is triggered, and no participant or volunteer is contacted by this design document.
