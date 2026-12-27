@@ -54,6 +54,24 @@ test("requires adult, valid timezone and a declared gender only for chart consen
   assert.equal(validateAssessmentBody(base, new Date("2026-12-27T00:00:00Z")).birthData.date, "1990-01-01");
   assert.equal(validateAssessmentBody({ ...base, birthData: { ...base.birthData, location: "  Bandung   ,  Indonesia  " } }, new Date("2026-12-27T00:00:00Z")).birthData.location, "Bandung, Indonesia");
   assert.throws(() => validateAssessmentBody({ ...base, birthData: { ...base.birthData, location: " " } }, new Date("2026-12-27T00:00:00Z")), /lokasi kelahiran/);
-  assert.throws(() => validateAssessmentBody({ ...base, birthData: { ...base.birthData, timezone: "Europe/London" } }, new Date("2026-12-27T00:00:00Z")), /Zona waktu/);
+  assert.throws(() => validateAssessmentBody({ ...base, birthData: { ...base.birthData, timezone: "Mars/Olympus" } }, new Date("2026-12-27T00:00:00Z")), /Zona waktu IANA/);
   assert.throws(() => validateAssessmentBody({ ...base, birthData: { ...base.birthData, date: "2012-01-01" } }, new Date("2026-12-27T00:00:00Z")), /18 tahun/);
+});
+
+
+test("normalizes historical civil time with the IANA timezone database", async () => {
+  const { normalizeBirthTime } = await import("../lib/validation.js");
+  const winter = normalizeBirthTime("1990-01-01", "08:30", "Europe/London");
+  const summer = normalizeBirthTime("1990-07-01", "08:30", "Europe/London");
+  assert.equal(winter.utcOffsetMinutes, 0);
+  assert.equal(summer.utcOffsetMinutes, 60);
+  assert.equal(winter.utcInstant, "1990-01-01T08:30:00.000Z");
+  assert.equal(summer.utcInstant, "1990-07-01T07:30:00.000Z");
+  assert.equal(winter.normalizationVersion, "IANA_WALLCLOCK_V1");
+});
+
+test("rejects nonexistent and ambiguous civil times around historical DST transitions", async () => {
+  const { normalizeBirthTime } = await import("../lib/validation.js");
+  assert.throws(() => normalizeBirthTime("2024-03-31", "01:30", "Europe/London"), /tidak ada/);
+  assert.throws(() => normalizeBirthTime("2024-10-27", "01:30", "Europe/London"), /ambigu/);
 });
