@@ -61,4 +61,9 @@ test("draft recovery stores only a tab-scoped resume token, never raw answers in
   assert.doesNotMatch(app, /localStorage\s*\./);
   assert.doesNotMatch(app, /sessionStorage\.setItem\([^,]+,\s*JSON\.stringify\(state\.answers/);
   assert.match(home, /Simpan draft sementara[\s\S]{0,220}opsional/i);
+  assert.match(app, /async function removeDraft\(\{ strict = false \} = \{\}\)/);
+  assert.match(app, /if \(!response\.ok\) throw new Error\(data\.error/);
+  assert.match(app, /if \(strict\) throw error/);
+  assert.match(app, /removeDraft\(\{ strict: true \}\)/);
+  assert.match(app, /if \(!draftRemoved\) toast\(/);
 });
