@@ -25,7 +25,7 @@ The design should feel current without imitating a social-media interface or tur
 
 ## 3. Interaction and privacy decisions
 
-- Answers are held in page memory while the participant completes and reviews the questionnaire. They are not written to localStorage or sessionStorage.
+- Raw questionnaire answers remain in page memory during an active session and are never written to localStorage or sessionStorage. If the participant separately opts into encrypted draft recovery, only the rotating resume credential is stored in sessionStorage for the current tab; draft answers and optional birth data are sent to the server and encrypted at rest. The draft expires after 24 hours. The resume credential is a bearer secret and must be cleared on draft deletion or successful final submission.
 - Answers are sent to the assessment API only after the review step and the participant's explicit submission action.
 - Required consents are not preselected. Optional chart consent is visually and semantically separate.
 - Birth-date validation prevents future dates and enforces the existing 18+ chart eligibility rule before submission; server validation remains authoritative.
