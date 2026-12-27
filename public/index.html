@@ -296,6 +296,10 @@
         <strong>Cara membaca hasil</strong>
         <p>Setiap dimensi ditampilkan sebagai skor mentah 10–50 dan rata-rata jawaban 1–5. Beta ini belum menerapkan norma populasi Indonesia; hasil tidak ditampilkan sebagai persentil atau kategori tinggi/rendah. Skor bukan diagnosis dan tidak digunakan untuk keputusan penting.</p>
       </div>
+      <div class="result-export">
+        <button id="export-result" class="button secondary" type="button">Unduh ringkasan hasil (JSON)</button>
+        <p id="export-result-status" class="field-help" role="status" aria-live="polite">File hanya berisi skor dan hasil chart yang ditampilkan. Jawaban mentah, data kelahiran, dan token penghapusan tidak disertakan.</p>
+      </div>
       <div id="chart-status" class="chart-status" role="status" aria-live="polite"></div>
 
       <div id="chart-results" class="chart-results hidden" aria-labelledby="chart-results-heading">

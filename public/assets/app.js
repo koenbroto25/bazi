@@ -519,6 +519,39 @@ function renderResults(data) {
   showPanel("result");
 }
 
+function downloadResultSummary() {
+  const data = state.result;
+  const status = document.querySelector("#export-result-status");
+  if (!data?.personality?.scores) {
+    status.textContent = "Hasil belum tersedia untuk diunduh.";
+    return;
+  }
+
+  // Explicit allowlist: never export raw answers, birth details, participant IDs, or deletion credentials.
+  const summary = {
+    format: "bazi-intelligence-result-v1",
+    exportedAt: new Date().toISOString(),
+    personality: data.personality,
+    chartStatus: data.chartStatus,
+    chartEngineStatus: data.chartEngineStatus || null,
+    timeBoundarySensitive: Boolean(data.timeBoundarySensitive),
+    chartResults: data.chartResults || null
+  };
+  const blob = new Blob([JSON.stringify(summary, null, 2)], {
+    type: "application/json;charset=utf-8"
+  });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "bazi-intelligence-result.json";
+  link.hidden = true;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+  status.textContent = "Ringkasan hasil berhasil disiapkan. Periksa folder unduhan perangkat Anda.";
+}
+
 function isAtLeast18(dateString) {
   if (!dateString) return false;
   const parts = dateString.split("-").map(Number);
@@ -743,6 +776,8 @@ document.querySelector("#delete-button").addEventListener("click", async () => {
     button.disabled = false;
   }
 });
+
+document.querySelector("#export-result").addEventListener("click", downloadResultSummary);
 
 document.querySelector("#restart-button").addEventListener("click", () => {
   state.answers = {};

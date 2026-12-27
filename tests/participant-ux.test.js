@@ -85,3 +85,18 @@ test("participant result view renders factual BaZi and Zi Wei engine outputs sep
   assert.match(css, /\.chart-pillar-grid/);
   assert.match(html, /bukan diagnosis, ramalan, tafsir psikologis/);
 });
+
+
+test("participant can export a result summary without raw answers, birth data, or deletion token", async () => {
+  const [html, js] = await Promise.all([
+    read("../public/index.html"),
+    read("../public/assets/app.js")
+  ]);
+  assert.match(html, /id="export-result"/);
+  assert.match(html, /Jawaban mentah, data kelahiran, dan token penghapusan tidak disertakan/);
+  assert.match(js, /function downloadResultSummary\(\)/);
+  assert.match(js, /Explicit allowlist: never export raw answers, birth details, participant IDs, or deletion credentials/);
+  assert.match(js, /personality: data\.personality/);
+  assert.match(js, /chartResults: data\.chartResults \|\| null/);
+  assert.doesNotMatch(js.slice(js.indexOf("function downloadResultSummary"), js.indexOf("function isAtLeast18")), /answers:|birthData:|deletionToken:|participantId:/);
+});
