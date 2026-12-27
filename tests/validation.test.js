@@ -75,3 +75,23 @@ test("rejects nonexistent and ambiguous civil times around historical DST transi
   assert.throws(() => normalizeBirthTime("2024-03-31", "01:30", "Europe/London"), /tidak ada/);
   assert.throws(() => normalizeBirthTime("2024-10-27", "01:30", "Europe/London"), /ambigu/);
 });
+
+
+test("normalizes known Indonesian city names and rejects a mismatched time zone", () => {
+  const answers = Object.fromEntries(Array.from({ length: 50 }, (_, index) => [String(index + 1), 3]));
+  const base = {
+    adultConfirmed: true, personalityConsent: true, instrumentVersion: "IPIP-BFM-50-ID-v1",
+    answers, birthChartConsent: true,
+    birthData: {
+      date: "1990-01-01", location: "  Banjarmasin   ,  Indonesia ", time: "08:30",
+      timezone: "Asia/Makassar", gender: "female", timeConfidence: "exact_record"
+    }
+  };
+  const result = validateAssessmentBody(base, new Date("2026-12-27T00:00:00Z"));
+  assert.equal(result.birthData.location, "Banjarmasin, Indonesia");
+  assert.equal(result.birthData.locationTimezoneSource, "indonesia_city_map_v1");
+  assert.equal(result.birthData.timezone, "Asia/Makassar");
+  assert.throws(() => validateAssessmentBody({
+    ...base, birthData: { ...base.birthData, timezone: "Asia/Jakarta" }
+  }, new Date("2026-12-27T00:00:00Z")), /Zona waktu tidak cocok/);
+});
