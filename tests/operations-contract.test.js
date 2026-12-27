@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { getTrustedClientIdentity } from "../lib/request-identity.js";
 import { readFile } from "node:fs/promises";
 
 const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
@@ -44,4 +45,23 @@ test("operations runbook records external backup and restore evidence as open ga
   assert.match(doc, /RPO and RTO/);
   assert.match(doc, /Migration is committed but \*\*not applied\*\*/);
   assert.match(doc, /does not send email notifications/);
+});
+
+
+test("rate limiting trusts only Vercel Proxy x-real-ip in production runtime", () => {
+  const previous = process.env.VERCEL;
+  process.env.VERCEL = "1";
+  try {
+    const identity = getTrustedClientIdentity({
+      ip: "192.0.2.90",
+      headers: { "x-real-ip": "203.0.113.17", "x-forwarded-for": "198.51.100.99" }
+    });
+    assert.equal(identity, "203.0.113.17");
+    assert.equal(getTrustedClientIdentity({
+      headers: { "x-forwarded-for": "198.51.100.99" }
+    }), null);
+  } finally {
+    if (previous === undefined) delete process.env.VERCEL;
+    else process.env.VERCEL = previous;
+  }
 });
