@@ -1,4 +1,5 @@
 let adminToken = "";
+let adminRole = "";
 const status = document.querySelector("#admin-status");
 async function adminRequest(url, options = {}) {
   const response = await fetch(url, {
@@ -12,12 +13,24 @@ document.querySelector("#admin-login").addEventListener("submit", async (event) 
   event.preventDefault();
   adminToken = document.querySelector("#admin-token").value;
   try {
-    const data = await adminRequest("/api/admin?view=summary");
+    let data;
+    try {
+      data = await adminRequest("/api/admin?view=summary");
+      adminRole = data.role;
+      document.querySelector("#admin-summary").textContent = JSON.stringify(data.summary, null, 2);
+    } catch (summaryError) {
+      data = await adminRequest("/api/admin?view=support");
+      adminRole = data.role;
+      document.querySelector("#admin-summary").textContent = "Ringkasan operasional tidak diizinkan untuk role ini.";
+    }
     document.querySelector("#admin-workspace").classList.remove("hidden");
-    status.textContent = "Terautentikasi sebagai role " + data.role + ".";
-    document.querySelector("#admin-summary").textContent = JSON.stringify(data.summary, null, 2);
+    status.textContent = "Terautentikasi sebagai role " + adminRole + ".";
+    if (adminRole === "ops") {
+      document.querySelector("#load-tickets").disabled = true;
+      document.querySelector("#load-tickets").title = "Role ops tidak memiliki akses ke tiket bantuan.";
+    }
   } catch (error) {
-    adminToken = ""; document.querySelector("#admin-token").value = ""; status.textContent = error.message;
+    adminToken = ""; adminRole = ""; document.querySelector("#admin-token").value = ""; status.textContent = error.message;
   }
 });
 document.querySelector("#admin-logout").addEventListener("click", () => {

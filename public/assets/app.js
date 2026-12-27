@@ -862,6 +862,10 @@ document.querySelector("#birth-date").max = (function localDateString() {
   return today.getFullYear() + "-" + pad(today.getMonth() + 1) + "-" + pad(today.getDate());
 })();
 
+for (const selector of ["#birth-date", "#birth-time", "#birth-location", "#birth-timezone", "#birth-gender", "#time-confidence"]) {
+  document.querySelector(selector).addEventListener("change", () => queueDraftSave());
+}
+
 document.querySelector("#birth-form").addEventListener("submit", async (event) => {
   event.preventDefault();
   const birthData = {
