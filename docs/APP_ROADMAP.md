@@ -743,26 +743,26 @@ The first engineering sequence should be:
 ## Current status
 
 **Completed on `main`:**
-- Initial responsive participant frontend and privacy page.
-- Node.js API handlers and deterministic IPIP-BFM-50 scoring using the internal versioned `BZI-IPIP-BFM50-SUM-1` engine; no external psychometric package.
-- BaZi and Zi Wei calculation adapters with pinned engine versions and explicit convention profiles.
-- Structured chart features, including BaZi Da Yun and Zi Wei palace/star/transformations metadata.
-- AES-256-GCM encrypted beta payload storage, one-time deletion tokens, consent separation, and 30-day expiry timestamps.
-- Dedicated Neon PostgreSQL 17 project and `main` branch; beta schema and indexes applied and verified.
-- Committed `package-lock.json`; GitHub Actions installs via `npm ci` for reproducible dependency resolution.
-- GitHub Actions CI run #60: 20 tests passed, 0 failed, 0 skipped; local server, scoring integrity, engine calculation, API consent/deletion, public assets, syntax and `.env` guard all passed.
-- Added `npm run db:verify` to check the dedicated Neon database/schema locally without reading participant data.
+- Participant-only responsive frontend, privacy notice, consent separation, and Big Five questionnaire.
+- Versioned deterministic IPIP-BFM-50 scoring and integrity tests.
+- BaZi and Zi Wei adapters with pinned engine versions, convention profiles, structured outputs, and time-quality provenance.
+- Participant API, encrypted payload design, access/deletion credentials, draft/recovery and participant-rights routes, rate limiting, and metadata-only audit events.
+- GitHub Actions with pinned Node.js 22 dependencies, exact-HEAD regression tests, and remote-runner HTTP smoke coverage.
+- CI #166: **59 tests passed, 0 failed, 0 skipped** for exact HEAD `9ddab4290f3557809c57a51d258b400e3daffb93`; the transient server smoke test passed using isolated in-memory synthetic data.
+- GitHub Actions updated to `actions/checkout@v5` and `actions/setup-node@v5`; no Node 20 deprecation warning in CI #166.
+- Repository and roadmap explicitly prohibit laptop execution and Vercel deployment before finalization plus explicit owner approval.
 
-**Still open before inviting adult beta volunteers:**
-- Run the application locally with the dedicated Neon connection configured in a private `.env`; do not put credentials in Git.
-- Run `npm run db:verify` against the dedicated Neon `main` branch using private local secrets.
-- Complete manual browser checks on desktop and mobile.
-- Complete accessibility, security, privacy, and operational review.
-- Check retention/cleanup scheduling and protected environment variables before any deployment.
-- Select and review a protected backend provider; GitHub Pages alone cannot host the current Node API or protect database/encryption secrets.
-- Fix any defects found and obtain product-owner acceptance.
+**Still open before product acceptance / volunteer usability testing:**
+- Broader browser-level interaction, accessibility, mobile viewport, and end-to-end participant-journey coverage in remote CI.
+- Verify persistent Neon behavior only in an approved isolated remote environment; current CI runtime smoke uses in-memory storage and does not prove Neon connectivity or persistence.
+- Review migration 0002, secret readiness, backup/PITR configuration, retention scheduling, and isolated restore evidence. Do not apply migrations or mutate Neon Production without separate explicit approval.
+- Complete security/privacy/operational review and resolve any P0/P1 defects.
+- Conduct adult-volunteer product usability sessions only after the product is safe and the owner authorizes the appropriate hosted test/release path.
+- Incorporate feedback, repeat regression tests, and obtain explicit product-owner acceptance.
 
-**Next active task:** application development and end-to-end completion. Finish the three result experiences and reliable app flows, prove the app runs in its intended runtime, complete browser/mobile/accessibility/security QA, then conduct adult-volunteer product testing, feedback-driven fixes, regression checks, and owner acceptance. Research workstreams R0–R8 are deferred until the owner declares the application suitable as research material.
+**Deployment boundary:** no Vercel Preview, staging, Production, project creation/linking, or environment change before the application is final and the owner explicitly approves. No live URL is expected during the current development phase.
+
+**Next active task:** expand remote GitHub Actions browser/accessibility and participant-journey coverage, audit outstanding P0/P1 product defects, and maintain exact-HEAD CI evidence. Research workstreams R0–R8 remain deferred until the owner declares the application suitable as research material.
 
 **Current project phase:** Phase A — application development and finalization. The project has not entered the research phase.
 
@@ -794,7 +794,7 @@ The following items have been implemented on branch `main`. Status means code/sc
 - Only/default branch: `main`
 - Migration: `0001_initial.sql` applied and table/index presence verified.
 
-The connection string and encryption keys are not stored in the repository. They must be configured as local environment variables for persistent local testing and in protected hosting environment settings only after deployment is approved.
+The connection string and encryption keys are not stored in the repository. Never configure or use them on the user's laptop. Persistent remote testing may use only a separately approved isolated non-production environment and its protected remote secret manager; Production secrets remain gated by explicit approval.
 
 ### Current release restrictions
 
@@ -1578,7 +1578,7 @@ This rule supersedes every earlier roadmap, runbook, checklist, or assistant sug
 
 ## 31. Binding deployment and test-environment correction — 27 December 2026
 
-This section records the product owner's explicit clarification and supersedes any conflicting instruction in Sections 29–30, earlier README wording, or historical deployment notes.
+This section records the product owner's explicit clarification and supersedes all conflicting laptop, local-database, Preview/staging, and pre-final deployment instructions in Sections 1–30, earlier README wording, and historical deployment notes. Older entries remain historical records only and are not executable instructions.
 
 ### 31.1 Deployment authorization
 
