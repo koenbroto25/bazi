@@ -140,3 +140,46 @@ test("headless browser recovers an opted-in draft and deletes it with server con
   assert.equal(await page.evaluate(() => sessionStorage.getItem("bzi-draft-resume")), null);
   await page.close();
 });
+
+
+test("headless browser completes the separately consented BaZi and Zi Wei chart journey", async () => {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  const pageErrors = [];
+  page.on("pageerror", (error) => pageErrors.push(error.message));
+  page.on("requestfailed", (request) => pageErrors.push(request.url() + ": " + request.failure()?.errorText));
+  await page.goto(baseUrl, { waitUntil: "networkidle" });
+  await page.locator("#adult-confirm").check();
+  await page.locator("#personality-consent").check();
+  await page.locator("#chart-consent").check();
+  await page.waitForFunction(() => !document.querySelector("#start-button").disabled);
+  await page.locator("#start-button").click();
+  await page.locator("#question-panel").waitFor({ state: "visible" });
+
+  for (let id = 1; id <= 50; id += 1) {
+    await page.locator(`#question-list input[name="q-${id}"][value="3"]`).check();
+    if (id % 5 === 0 && id < 50) await page.locator("#next-button").click();
+  }
+
+  await page.locator("#next-button").click();
+  await page.locator("#review-panel").waitFor({ state: "visible" });
+  await page.locator("#review-submit").click();
+  await page.locator("#birth-panel").waitFor({ state: "visible" });
+
+  await page.locator("#birth-date").fill("1991-10-18");
+  await page.locator("#birth-time").fill("08:30");
+  await page.locator("#birth-location").fill("Jakarta, Indonesia");
+  await page.locator("#birth-timezone").fill("Asia/Jakarta");
+  await page.locator("#birth-gender").selectOption("female");
+  await page.locator("#time-confidence").selectOption("exact_record");
+  await page.locator("#submit-with-chart").click();
+
+  await page.locator("#result-panel").waitFor({ state: "visible", timeout: 20000 });
+  await page.locator("#chart-results").waitFor({ state: "visible" });
+  await page.locator("#bazi-result").waitFor({ state: "visible" });
+  await page.locator("#ziwei-result").waitFor({ state: "visible" });
+  assert.match(await page.locator("#chart-status").textContent(), /BaZi.*Zi Wei|BaZi|Zi Wei/i);
+  assert.match(await page.locator("#chart-provenance-content").textContent(), /@openfate\/bazi-engine|iztro/i);
+  assert.ok((await page.locator("#deletion-token").textContent()).trim().length >= 20);
+  assert.deepEqual(pageErrors, []);
+  await page.close();
+});
