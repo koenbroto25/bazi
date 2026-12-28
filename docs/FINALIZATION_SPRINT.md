@@ -1,94 +1,73 @@
 # Finalization Sprint — BaZi Intelligence
 
-**Date:** 28 December 2026  
+**Updated:** 28 December 2026  
 **Repository:** `koenbroto25/bazi`  
 **Canonical branch:** `main` only  
-**Execution mode:** parallel workstreams, one integrated acceptance sequence  
-**Environment rule:** GitHub-hosted runners only; never build, serve, or test on the owner's laptop.
+**Execution:** parallel workstreams; one integrated acceptance sequence  
+**Execution environment:** GitHub-hosted runners only. Never build, serve, or test on the owner's laptop.
 
-## 1. Objective
+## 1. Decision
 
-Finish every application-development task that can be completed safely in the repository and remote CI, then produce an evidence-based release-readiness decision. Do not declare the application final merely because CI is green. Final product acceptance requires hosted runtime evidence, adult-volunteer usability feedback, fixes, regression, and the owner's explicit acceptance.
+**NOT READY FOR RELEASE.** Repository work is progressing, but R1's repaired test has not yet been verified by a new exact-HEAD Actions run. R3/R4 require independent convention references and qualified review. R6 has manual accessibility checks outstanding. R7 requires owner-controlled Neon plan/backup evidence and an approved isolated restore target. R8 requires an approved hosted runtime, adult-volunteer usability evidence, and explicit owner acceptance.
 
-Research execution is out of scope. Research hypotheses, statistical thresholds, sample-size/power decisions, preregistration, ethics review, and formal research-data collection must not block application engineering. The beta remains product usability/technical testing, not formal research.
+Do not equate a green CI run with product acceptance.
 
-## 2. Parallel workstreams
+## 2. R1–R8 execution matrix
 
-| Lane | Scope | Current evidence | Remaining exit criteria |
+| ID | Workstream | Current result | Evidence / remaining gate |
 |---|---|---|---|
-| A. CI and code integrity | pinned dependencies, syntax, unit/integration, static contracts, remote browser | CI #193 passed 70 tests, 0 failed, 0 skipped on HEAD `1c52f2d41e213d2b9ba8ea29304c8e7efa10c780`; CI #188 docs run passed | Continue targeted regression on any subsequent code change; no skipped or quarantined release tests |
-| B. Big Five participant UX | adult consent, separate optional consents, 50-item flow, review/edit, scoring, results | Big Five-only Chromium journey passed in #193; keyboard and responsive checks also passed | manual screen-reader/200% zoom review; broader browser/device review |
-| C. BaZi and Zi Wei journey | birth-data validation, separate consent, both engines, chart result/provenance, independent engine status | both engines' complete consented browser journey and provenance display passed in #193; all 24 hours and boundary distances 0/5/6 min covered | independent calendar/solar-term golden fixtures and reviewer sign-off; engine failure UI path review |
-| D. Participant data lifecycle | encrypted submission, access/export/correction, deletion, draft recovery/rotation/expiry | synthetic HTTP lifecycle and draft recovery/deletion pass in prior CI; strict delete confirmation implemented | browser failure-path coverage; verify no secret/raw answer leakage; confirm expiry behavior in isolated test |
-| E. Security and privacy | consent integrity, token handling, encryption boundaries, rate limits, headers, no raw PII in logs/storage | static privacy/accessibility checks and API lifecycle tests exist | review all routes and error paths; verify hosting headers/log redaction on approved live URL |
-| F. Chart conformance | pinned engine versions, timezone, Zi Wei 13 time-index mapping, Li Chun/solar-term boundaries, leap/calendar behavior | deterministic normal fixtures and engine independence tests exist | complete independent golden fixtures and reviewer sign-off; distinguish product calculation behavior from scientific validity |
-| G. Database and operations | schema, migration 0002, secrets, backup/PITR, retention, restore, cron, incident response | Migration 0002 applied transactionally to Neon Production `main`; post-apply verification confirms all five tables and both new columns | configure all Production secrets; verify actual backup/PITR facts; complete an approved isolated restore drill |
-| H. Release/runtime | Vercel project identity, deployed SHA, runtime health, HTTPS, responsive/browser/assistive tech | no connected BaZi Vercel project or Production deployment visible through current integration; no verified live URL | owner supplies/identifies the correct existing Production URL and approves read-only runtime verification |
-| I. Product usability and acceptance | controlled usability with adult volunteers, feedback triage, fixes, regression, acceptance | not yet performed | approved hosted URL, volunteer test protocol, feedback round(s), resolved high-severity findings, owner acceptance |
+| R1 | CI repair | **CODE FIX COMMITTED; CI PENDING** | CI #205 failed at `tests/operations-contract.test.js:44`: the assertion expected migration 0002 to be unapplied, contradicting the current runbook. Updated the test to match the applied Production migration and participant-only MVP. Commit `0cb72392fad548d03e9a220d65bd0314b2568bbf`; subsequent header/test commits are on main. Need an exact-HEAD successful Actions run. |
+| R2 | Security & secrets | **CODE REVIEW / HARDENING COMMITTED; LIVE CONFIG BLOCKED** | Reviewed request identity, participant HMAC, AES-256-GCM, origin checks, bounded JSON, rate limits, safe logging, CSP and browser headers. Added HSTS to Vercel response headers and a contract assertion. Production secret values and hosting configuration are not accessible for safe verification and must not be copied into chat or Git. |
+| R3 | BaZi engine QA | **PARTIAL; INDEPENDENT CONFORMANCE BLOCKED** | Existing deterministic engine/version tests exist. Required Li Chun, solar-term month and historical-timezone reference cases still need independently sourced expected values and reviewer sign-off. Do not fabricate golden outputs. |
+| R4 | Zi Wei engine QA | **PARTIAL; INDEPENDENT CONFORMANCE BLOCKED** | Existing engine structure, 12-palace and timeIndex coverage exist. Lunar-year/leap-month, age/decadal and major-star/Four-Transformations fixtures require independently reviewed reference calculations. |
+| R5 | Participant lifecycle | **AUTOMATED COVERAGE EXISTS; EXACT-HEAD REGRESSION PENDING** | Existing synthetic coverage includes encrypted submission, access/export/correction/deletion, draft save/recovery/token rotation/expiry and retention cleanup. Latest CI #205 had these relevant checks passing, but one unrelated stale operations assertion failed the overall suite. Re-run all tests after the repair. |
+| R6 | UX & accessibility | **AUTOMATED CONTRACTS EXIST; MANUAL REVIEW BLOCKED** | Static checks cover language, landmarks, labels, progress/status semantics, focus visibility, reduced motion and browser storage. Prior CI #193 reports keyboard/responsive Chromium journeys. Screen-reader and 200% zoom review remain unverified; do not mark complete. |
+| R7 | Operations | **RUNBOOK DOCUMENTED; EXTERNAL EVIDENCE BLOCKED** | Runbook records required secrets, migration 0002 status, backup/PITR verification, RPO/RTO and isolated restore steps. Actual Neon plan/retention evidence and restore drill remain unverified. No Production mutation or restore is authorized. |
+| R8 | Acceptance | **BLOCKED / NOT RUN** | No verified hosted URL/deployed SHA, no adult-volunteer usability round, and no owner acceptance. Deployment is explicitly prohibited until finalization evidence is reviewed and deployment is separately approved. |
 
-## 3. One-session execution order
+## 3. Latest verified repository facts
 
-The lanes can be prepared and advanced in parallel, but their evidence must converge in this order:
+- Repository default branch is `main`; branch search returned only `main`.
+- CI #205 ran on commit `121ad7e51f917f17d23c2f486c3e2f75a6347fb2`: 70 passed, 1 failed, 0 skipped.
+- The sole failure was the stale runbook contract assertion at `tests/operations-contract.test.js:44`, not an engine calculation or participant lifecycle failure.
+- Commit `0cb72392fad548d03e9a220d65bd0314b2568bbf` corrected that contract.
+- Commit `e7eec8fefccd6d8533037fe7def9fee6e9c28b16` added HSTS to `vercel.json`.
+- Commit `0375afd1c6be0ee7d1811c17fb0df8c153c92e81` added a regression assertion for HSTS and the hosted security-header policy.
+- The GitHub Actions connector has not yet returned a run for the repaired HEAD; therefore no post-fix CI PASS is claimed.
 
-1. **Freeze scope and repository integrity:** verify only `main`, inspect latest commit, ensure no accidental local environment files or secrets, and keep deployment workflows disabled/uninvoked.
-2. **Complete remote automated checks:** unit, engine fixtures, API lifecycle, static privacy/accessibility, browser journeys, and JavaScript syntax. Fix each failure and rerun on the resulting `main` HEAD.
-3. **Close application journeys:** Big Five-only, chart-consented BaZi+Zi Wei, draft save/recover/delete, participant access/correction/export/deletion, validation failures, network failures, and independent engine failure states.
-4. **Close code-level security review:** inspect request validation, consent enforcement, token lifecycle, encryption, rate limiting, CORS/headers, cache policy, logging, error messages, and data minimization. Use synthetic data only.
-5. **Close chart calculation product behavior:** test supported inputs, timezone normalization, missing/uncertain birth time, engine failure isolation, provenance display, and reproducibility. Record unverified convention questions rather than inventing authoritative answers.
-6. **Close operational design:** reconcile runbooks, required secret names, migration inventory, retention/cleanup, monitoring, backup/PITR, incident response, and restore drill prerequisites. Do not execute Production mutations.
-7. **Read-only hosted verification:** only after the owner identifies the existing Production URL and explicitly requests/approves the read-only check. Verify GET endpoints, headers, health/readiness, deployed SHA and browser behavior. No participant submission, deletion, cleanup, migration, deployment, environment-variable edit, or secret rotation.
-8. **Adult-volunteer usability round:** only after product safety/readiness and a hosted URL are approved. Collect product feedback only; do not repurpose it as research data.
-9. **Fix and regression:** triage findings, repair code on `main`, rerun all relevant remote tests, and publish evidence.
-10. **Owner acceptance:** provide a final matrix with PASS / BLOCKED / NOT RUN, links to CI, known limitations, and explicit decision request. The application is not declared final until owner acceptance is recorded.
+## 4. Parallel execution boundaries
 
-## 4. Hard constraints
+The following are safe repository/CI work:
+- R1: align test contracts with current product decisions and rerun exact-HEAD CI.
+- R2: continue source review and add synthetic regression tests; never print secret values.
+- R3/R4: prepare fixture schemas and test harnesses; expected outputs require independent references/reviewer approval.
+- R5: extend isolated synthetic lifecycle failure-path tests where a concrete gap is identified.
+- R6: strengthen automated accessibility checks; manual assistive-technology review remains a separate gate.
+- R7: maintain accurate operational procedures; do not claim a backup or restore drill occurred without evidence.
+- R8: prepare acceptance checklist only; do not deploy or recruit participants before readiness.
 
-- One GitHub branch: `main`. Do not create feature, staging, preview, or temporary branches.
-- One Neon Production branch: `main`. Do not create another branch or disposable database without explicit approval.
-- No tests, build, server, localhost, or npm commands on the owner's laptop. The laptop is only a browser client for an approved hosted HTTPS URL.
-- No Vercel Preview. Do not create or link a Vercel project, deployment, or environment as a workaround.
-- No Production deploy, migration, schema/data mutation, participant submission, participant deletion, cleanup, restore, or secret/environment change without separate explicit approval for that exact action.
-- Automated tests use synthetic/in-memory data and remote GitHub-hosted runners.
-- Never read participant rows or expose secrets, raw answers, birth details, access tokens, or deletion tokens in logs/reports.
-- Do not invite participants before application readiness; product volunteers must be adults (18+).
+## 5. Hard constraints
+
+- One GitHub branch: `main`. No feature, staging, preview, or temporary branches.
+- One Neon Production branch: `main`.
+- No local laptop build, server, localhost, npm commands, or browser automation.
+- No Vercel Preview, Production deployment, project linking, environment-variable change, billing/quota change, or secret rotation.
+- No Production migration, schema/data mutation, participant submission/deletion, cleanup, or restore.
+- Tests use synthetic/in-memory data on GitHub-hosted runners only.
+- Do not read participant rows or expose secrets, raw answers, birth details, access tokens, or deletion tokens.
+- Product volunteers, if later approved, must be adults (18+).
 - Do not claim predictive validity, diagnosis, fortune prediction, or scientific confirmation for BaZi/Zi Wei.
 
-## 5. Current evidence snapshot
+## 6. Remaining acceptance gates
 
-- CI #186: 67 passed, 0 failed, 0 skipped; remote Chromium covered keyboard entry, four viewport widths, full Big Five-only flow, and draft recovery/deletion.  
-  https://github.com/koenbroto25/bazi/actions/runs/52137543120
-- CI #188: success on documentation commit `8fe1cbb3d2d360f430b37242d76f5313ed429f29`.  
-  https://github.com/koenbroto25/bazi/actions/runs/52137760335
-- CI #189: adds a full synthetic browser journey with separate chart consent and BaZi + Zi Wei results; result must be checked before claiming pass.  
-  https://github.com/koenbroto25/bazi/actions/runs/52313478146
-- CI #193: **70 passed, 0 failed, 0 skipped** on exact HEAD `1c52f2d41e213d2b9ba8ea29304c8e7efa10c780`. Includes 4 Chromium journeys: keyboard/responsive, Big Five-only submission, encrypted draft recovery/deletion, and separately consented BaZi + Zi Wei calculation with visible results/provenance. Also adds all-hour Zi Wei timeIndex and 0/5/6-minute boundary tests. https://github.com/koenbroto25/bazi/actions/runs/52313873418
-- CI #196: **SUCCESS** on exact `main` HEAD `0562fec65acc2fa1f1ca30f5d067fe4729294b62`; pinned dependency install, Chromium install, browser script syntax, unit/engine tests, verifier-script syntax and repository safety checks all completed. https://github.com/koenbroto25/bazi/actions/runs/52314426045
-- Existing engine fixtures verify deterministic normal-case output, pinned engine/convention metadata, 12 Zi Wei palaces, and independent engine-failure recording.
-- Neon schema was inspected without reading participant rows. Migration `0002_participant_operations.sql` was then applied transactionally to Production branch `main`; post-apply verification confirms `beta_submission_versions`, `beta_drafts`, `api_rate_limits`, `operational_audit_events`, `access_token_hash` and `updated_at`.
-- No BaZi Vercel Production URL/deployment is currently verified through the connected integration.
+1. Exact-HEAD GitHub Actions success on the final `main` SHA, with no skipped critical tests.
+2. Independently sourced and reviewed BaZi and Zi Wei golden fixtures.
+3. Complete synthetic participant lifecycle regression and failure-path checks.
+4. Automated accessibility checks plus manual keyboard, screen-reader and 200% zoom evidence.
+5. Verified Production secret configuration through the authorized secret manager; values stay private.
+6. Actual Neon backup/PITR policy, retention, RPO/RTO evidence and an explicitly approved isolated restore drill.
+7. After code finalization, separate approval for the hosted environment/deployment, then hosted runtime checks.
+8. Adult-volunteer product usability round, remediation and regression.
+9. Explicit owner acceptance.
 
-## 6. Final acceptance matrix
-
-| Acceptance area | PASS means |
-|---|---|
-| Repository | canonical `main` is the only branch and contains the tested commit |
-| CI | all required remote jobs green on final HEAD; no hidden/skipped critical tests |
-| Participant UX | Big Five-only and separately consented chart flows work in browser |
-| Calculation | both chart engines return structured results or clearly isolated failure status; provenance is visible |
-| Data lifecycle | create/recover/rotate/export/correct/delete behaviors pass with synthetic records |
-| Privacy/security | no raw answers or secrets in browser storage/logs; consent and token controls enforced |
-| Accessibility | automated checks plus keyboard, screen-reader, zoom and responsive review evidence |
-| Operations | migration, backup, retention, monitoring, incident and restore procedures are verified or explicitly blocked |
-| Hosted runtime | approved URL, deployed SHA, health, headers and browser checks verified |
-| Usability | adult-volunteer feedback completed and high-severity findings resolved |
-| Owner acceptance | explicit final approval recorded |
-
-A green CI result alone cannot satisfy hosted-runtime, operational, volunteer-usability, or owner-acceptance rows.
-
-## 7. Open blockers requiring owner action
-
-1. Complete the secure Production environment-variable inventory, including `PARTICIPANT_TOKEN_HMAC_SECRET`; no secret values may be shared in chat.
-2. Verify Neon backup/PITR plan, retention, RPO/RTO and complete an explicitly approved isolated restore drill.
-3. Resolve remaining manual accessibility, independent chart golden-fixture review, hosted runtime and adult-volunteer usability gates after the Vercel project is connected.
-
-Until these actions occur, those rows remain **BLOCKED / NOT RUN**, not silently marked complete.
+Until each gate has evidence, mark it **BLOCKED** or **NOT RUN**, never PASS by assumption.
