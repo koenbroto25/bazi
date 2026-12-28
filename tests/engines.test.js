@@ -28,7 +28,6 @@ test("chart calculation is deterministic for the same civil birth input", () => 
   assert.deepEqual(first, second);
 });
 
-
 test("one chart engine failure does not discard the other engine result", () => {
   const result = calculateCharts(fixture, {
     baziCalculator() { throw new Error("synthetic BaZi failure"); },
@@ -49,4 +48,25 @@ test("both chart engine failures are recorded independently without throwing", (
   assert.deepEqual(result.engineStatus, { bazi: "failed", ziwei: "failed" });
   assert.equal(result.bazi, null);
   assert.equal(result.ziwei, null);
+});
+
+test("BaZi year and month pillars cross the independently documented 2024 Li Chun instant", () => {
+  // Hong Kong Observatory: Li Chun 2024-02-04 16:27 HKT (UTC+08).
+  // Equivalent Asia/Jakarta civil boundary: 15:27.
+  // Independent boundary comparison: Wenbu/lunar-typescript gives Gui Mao / Yi Chou
+  // at 16:27:00 HKT and Jia Chen / Bing Yin at 16:28:00 HKT.
+  const before = calculateCharts({
+    date: "2024-02-04", time: "15:26", timezone: "Asia/Jakarta",
+    gender: "female", timeConfidence: "exact_record"
+  });
+  const after = calculateCharts({
+    date: "2024-02-04", time: "15:28", timezone: "Asia/Jakarta",
+    gender: "female", timeConfidence: "exact_record"
+  });
+  assert.equal(before.engineStatus.bazi, "calculated");
+  assert.equal(after.engineStatus.bazi, "calculated");
+  assert.equal(before.bazi.pillars.year.ganZhi, "癸卯");
+  assert.equal(before.bazi.pillars.month.ganZhi, "乙丑");
+  assert.equal(after.bazi.pillars.year.ganZhi, "甲辰");
+  assert.equal(after.bazi.pillars.month.ganZhi, "丙寅");
 });
