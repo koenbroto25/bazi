@@ -98,7 +98,7 @@ Do not assume BaZi solar-term year/month boundaries and Zi Wei's configured luna
 
 ## 5. Place, longitude, solar time, and historical clock issues
 
-The current application records a timezone selection, but it does not collect birthplace city/country or longitude. It disables BaZi true solar time and does not apply Zi Wei solar-time correction.
+The current application collects birthplace city/country as participant-entered context and records an explicit IANA timezone selection. It does not geocode the location or collect longitude. It disables BaZi true solar time and does not apply Zi Wei solar-time correction.
 
 Before either system adds place-based correction:
 
