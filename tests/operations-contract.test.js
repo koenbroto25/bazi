@@ -48,6 +48,14 @@ test("operations runbook records applied migration and external backup/restore r
   assert.match(doc, /PARTICIPANT_TOKEN_HMAC_SECRET/);
 });
 
+test("hosted responses configure HSTS and restrictive browser security headers", async () => {
+  const config = await read("../vercel.json");
+  assert.match(config, /"key": "Strict-Transport-Security"[\s\S]*?"value": "max-age=31536000"/);
+  assert.match(config, /"key": "X-Content-Type-Options"[\s\S]*?"value": "nosniff"/);
+  assert.match(config, /"key": "X-Frame-Options"[\s\S]*?"value": "DENY"/);
+  assert.match(config, /"key": "Content-Security-Policy"/);
+});
+
 test("rate limiting trusts only Vercel Proxy x-real-ip in production runtime", () => {
   const previous = process.env.VERCEL;
   process.env.VERCEL = "1";
