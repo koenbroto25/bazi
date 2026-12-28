@@ -22,7 +22,7 @@ Research execution is out of scope. Research hypotheses, statistical thresholds,
 | D. Participant data lifecycle | encrypted submission, access/export/correction, deletion, draft recovery/rotation/expiry | synthetic HTTP lifecycle and draft recovery/deletion pass in prior CI; strict delete confirmation implemented | browser failure-path coverage; verify no secret/raw answer leakage; confirm expiry behavior in isolated test |
 | E. Security and privacy | consent integrity, token handling, encryption boundaries, rate limits, headers, no raw PII in logs/storage | static privacy/accessibility checks and API lifecycle tests exist | review all routes and error paths; verify hosting headers/log redaction on approved live URL |
 | F. Chart conformance | pinned engine versions, timezone, Zi Wei 13 time-index mapping, Li Chun/solar-term boundaries, leap/calendar behavior | deterministic normal fixtures and engine independence tests exist | complete independent golden fixtures and reviewer sign-off; distinguish product calculation behavior from scientific validity |
-| G. Database and operations | schema, migration 0002, secrets, backup/PITR, retention, restore, cron, incident response | Neon schema metadata was inspected read-only; migration 0001 applied; migration 0002 not applied | approved remote verification environment, reviewed migration plan, actual backup/PITR facts, isolated restore drill |
+| G. Database and operations | schema, migration 0002, secrets, backup/PITR, retention, restore, cron, incident response | Migration 0002 applied transactionally to Neon Production `main`; post-apply verification confirms all five tables and both new columns | configure all Production secrets; verify actual backup/PITR facts; complete an approved isolated restore drill |
 | H. Release/runtime | Vercel project identity, deployed SHA, runtime health, HTTPS, responsive/browser/assistive tech | no connected BaZi Vercel project or Production deployment visible through current integration; no verified live URL | owner supplies/identifies the correct existing Production URL and approves read-only runtime verification |
 | I. Product usability and acceptance | controlled usability with adult volunteers, feedback triage, fixes, regression, acceptance | not yet performed | approved hosted URL, volunteer test protocol, feedback round(s), resolved high-severity findings, owner acceptance |
 
@@ -62,8 +62,9 @@ The lanes can be prepared and advanced in parallel, but their evidence must conv
 - CI #189: adds a full synthetic browser journey with separate chart consent and BaZi + Zi Wei results; result must be checked before claiming pass.  
   https://github.com/koenbroto25/bazi/actions/runs/52313478146
 - CI #193: **70 passed, 0 failed, 0 skipped** on exact HEAD `1c52f2d41e213d2b9ba8ea29304c8e7efa10c780`. Includes 4 Chromium journeys: keyboard/responsive, Big Five-only submission, encrypted draft recovery/deletion, and separately consented BaZi + Zi Wei calculation with visible results/provenance. Also adds all-hour Zi Wei timeIndex and 0/5/6-minute boundary tests. https://github.com/koenbroto25/bazi/actions/runs/52313873418
+- CI #196: **SUCCESS** on exact `main` HEAD `0562fec65acc2fa1f1ca30f5d067fe4729294b62`; pinned dependency install, Chromium install, browser script syntax, unit/engine tests, verifier-script syntax and repository safety checks all completed. https://github.com/koenbroto25/bazi/actions/runs/52314426045
 - Existing engine fixtures verify deterministic normal-case output, pinned engine/convention metadata, 12 Zi Wei palaces, and independent engine-failure recording.
-- Neon schema inspection was read-only. Migration `0002_participant_operations.sql` remains unapplied to Production.
+- Neon schema was inspected without reading participant rows. Migration `0002_participant_operations.sql` was then applied transactionally to Production branch `main`; post-apply verification confirms `beta_submission_versions`, `beta_drafts`, `api_rate_limits`, `operational_audit_events`, `access_token_hash` and `updated_at`.
 - No BaZi Vercel Production URL/deployment is currently verified through the connected integration.
 
 ## 6. Final acceptance matrix
@@ -86,8 +87,8 @@ A green CI result alone cannot satisfy hosted-runtime, operational, volunteer-us
 
 ## 7. Open blockers requiring owner action
 
-1. Identify the correct existing BaZi Production HTTPS URL for read-only verification. Do not infer or create one.
-2. Explicitly authorize any later Production deployment, migration, write-window test, cleanup, restore drill, or secret/environment change separately.
-3. Approve the hosted adult-volunteer usability round after the application passes technical and security gates.
+1. Complete the secure Production environment-variable inventory, including `PARTICIPANT_TOKEN_HMAC_SECRET`; no secret values may be shared in chat.
+2. Verify Neon backup/PITR plan, retention, RPO/RTO and complete an explicitly approved isolated restore drill.
+3. Resolve remaining manual accessibility, independent chart golden-fixture review, hosted runtime and adult-volunteer usability gates after the Vercel project is connected.
 
 Until these actions occur, those rows remain **BLOCKED / NOT RUN**, not silently marked complete.
