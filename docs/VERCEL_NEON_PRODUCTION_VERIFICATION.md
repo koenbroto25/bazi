@@ -49,7 +49,7 @@ From the approved Production URL:
 1. GET / — expect HTTP 200 and the participant application.
 2. GET /privacy.html — expect HTTP 200.
 3. GET /items.json — expect HTTP 200 and 50 questionnaire items.
-4. GET /api/health — expect HTTP 200, status=ok, readiness=ready, persistence=neon.
+4. GET /api/health — expect HTTP 200, status=ok, readiness=ready, persistence=neon, schema.participantOperationsReady=true and securityConfiguration=ready. The readiness response remains not_ready until all four required runtime secrets are present and correctly shaped.
 5. Check static/API response headers: CSP, X-Frame-Options: DENY, X-Content-Type-Options: nosniff, Referrer-Policy, and Cache-Control: no-store on API responses.
 6. Review Vercel runtime logs for errors without exporting participant payloads, tokens, IP addresses, or sensitive metadata.
 
