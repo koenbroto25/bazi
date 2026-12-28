@@ -44,7 +44,7 @@ test("operations runbook records applied migration and external backup/restore r
   const tick = String.fromCharCode(96);
   assert.ok(doc.includes("Migration " + tick + "0002_participant_operations.sql" + tick + " was applied successfully to Neon Production branch " + tick + "main" + tick));
   assert.ok(doc.includes("runtime secrets, backup/PITR evidence and restore drill remain external release gates"));
-  assert.match(doc, /no administrator accounts, administrator roles/i);
+  assert.match(doc, /no administrator accounts or administrator roles/i);
   assert.match(doc, /PARTICIPANT_TOKEN_HMAC_SECRET/);
 });
 
