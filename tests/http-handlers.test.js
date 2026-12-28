@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { handleAssessment, handleDelete } from "../lib/http-handlers.js";
+import { handleAssessment, handleDelete, isPersistentSecurityConfigurationReady } from "../lib/http-handlers.js";
 
 process.env.ALLOW_IN_MEMORY_DEV = "true";
 delete process.env.DATABASE_URL;
@@ -109,4 +109,19 @@ test("assessment response exposes separate status for both chart engines", async
   }, res);
   assert.equal(res.statusCode, 201);
   assert.deepEqual(res.json().chartEngineStatus, { bazi: "calculated", ziwei: "calculated" });
+});
+
+
+test("persistent runtime readiness requires all correctly shaped production secrets", () => {
+  const valid = {
+    DATA_ENCRYPTION_KEY_HEX: "a".repeat(64),
+    DELETE_TOKEN_HMAC_SECRET: "d".repeat(32),
+    PARTICIPANT_TOKEN_HMAC_SECRET: "p".repeat(32),
+    CRON_SECRET: "c".repeat(32)
+  };
+  assert.equal(isPersistentSecurityConfigurationReady(valid), true);
+  assert.equal(isPersistentSecurityConfigurationReady({ ...valid, DATA_ENCRYPTION_KEY_HEX: "z".repeat(64) }), false);
+  assert.equal(isPersistentSecurityConfigurationReady({ ...valid, DELETE_TOKEN_HMAC_SECRET: "short" }), false);
+  assert.equal(isPersistentSecurityConfigurationReady({ ...valid, PARTICIPANT_TOKEN_HMAC_SECRET: "" }), false);
+  assert.equal(isPersistentSecurityConfigurationReady({ ...valid, CRON_SECRET: "short" }), false);
 });
