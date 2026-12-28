@@ -78,6 +78,7 @@ The app credits the translation and links to the source. The response anchors sh
 The full application requires protected backend compute for Node API handlers, BaZi/Zi Wei calculation, encrypted Neon persistence, participant rights and cleanup. No remote Vercel test deployment is authorized before finalization. Development verification runs in GitHub Actions only. After the product is final, deployment still requires explicit owner approval; do not create/link a replacement project, change environment variables, or consume paid resources before that approval. Do not use GitHub Pages as a substitute for the backend. Never place Neon credentials or encryption secrets in browser code. See `docs/APP_ROADMAP.md` and `docs/COST_MODEL.md`.
 
 ## Project operating documents
+- [Parallel application finalization sprint](docs/FINALIZATION_SPRINT.md)
 
 - [Application roadmap](docs/APP_ROADMAP.md)
 - [Vercel + Neon production verification](docs/VERCEL_NEON_PRODUCTION_VERIFICATION.md)
