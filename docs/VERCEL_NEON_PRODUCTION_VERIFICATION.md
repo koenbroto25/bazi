@@ -33,14 +33,15 @@ In Vercel Project → Settings → Environment Variables, verify that Production
 
 | Variable | Purpose |
 |---|---|
-| DATABASE_URL | Dedicated Neon project, branch main, database neondb |
+| DATABASE_URL | Neon project, branch main, database neondb; use the pooled endpoint for serverless runtime |
 | DATA_ENCRYPTION_KEY_HEX | 32-byte application encryption key, 64 hex characters |
 | DELETE_TOKEN_HMAC_SECRET | Independent high-entropy deletion-token hashing secret |
+| PARTICIPANT_TOKEN_HMAC_SECRET | Independent secret of at least 32 bytes for participant access, draft recovery and rate-limit identity HMACs |
 | CRON_SECRET | Bearer secret protecting expiry cleanup |
 | NODE_ENV | production |
 | ALLOW_IN_MEMORY_DEV | Must not enable in-memory fallback in production |
 
-Confirm Production scope and ensure Preview/Development values do not point to unrelated databases. Do not rotate or edit variables during verification.
+Confirm Production scope and ensure Preview/Development values do not point to unrelated databases. The participant token HMAC secret is mandatory in Production; without it, participant credential creation fails. Do not rotate or edit variables during verification.
 
 ## 4. Read-only live checks
 
@@ -60,12 +61,14 @@ The connected Neon inspection confirmed:
 - Project bazi-intelligence-beta (dark-dew-08749689).
 - Branch main (br-raspy-hall-bsji353u), default branch, state ready.
 - Database neondb; PostgreSQL major version 17.
-- Table public.beta_submissions.
-- 11 expected columns, including encrypted payload fields and deletion-token hash.
-- Four indexes: primary key, unique deletion-token hash, expiry index, descending created-at index.
-- CHECK constraint limits chart_status to not_requested, calculated, or failed.
+- Table `public.beta_submissions` has 13 columns, including encrypted payload fields, deletion-token hash, access-token hash and `updated_at`.
+- Migration `0002_participant_operations.sql` is applied on Production `main`.
+- Additional tables: `beta_submission_versions`, `beta_drafts`, `api_rate_limits`, and `operational_audit_events`.
+- Expected indexes for participant version history, draft expiry, rate-limit expiry, audit chronology and unique participant access-token hashes are present.
+- CHECK constraint limits `chart_status` to `not_requested`, `calculated`, or `failed`.
+- Post-migration catalog verification returned all five expected tables and both new submission columns as present.
 
-The inspection read catalog/schema metadata only. No participant rows were read and no data was changed. No migration, INSERT, UPDATE, DELETE, cleanup, role/grant change, or branch/project setting change was performed.
+No participant rows were read, inserted, updated or deleted. The only Production change was the explicitly requested schema-only migration 0002, applied transactionally. No cleanup, role/grant change, or branch/project setting change was performed.
 
 ## 6. Browser and accessibility verification
 
