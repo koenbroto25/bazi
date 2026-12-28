@@ -13,7 +13,7 @@ test("participant migration contains only participant data operations and metada
   assert.match(sql, /access_token_hash/);
   assert.match(sql, /updated_at TIMESTAMPTZ/);
   assert.match(sql, /resume_token_hash TEXT NOT NULL UNIQUE/);
-  assert.match(sql, /actor_type TEXT NOT NULL CHECK \(actor_type IN \('participant', 'system'\)\)/);
+  assert.match(sql, /actor_type TEXT NOT NULL CHECK \\(actor_type IN \\('participant', 'system'\\)\\)/);
   assert.doesNotMatch(sql, /actor_role|owner|privacy|ops|support_tickets/);
   assert.match(sql, /payload_ciphertext TEXT NOT NULL/);
 });
@@ -34,15 +34,17 @@ test("no admin role credentials or role authorization remain in participant runt
   const [security, handlers, env] = await Promise.all([
     read("../lib/participant-security.js"), read("../lib/participant-handlers.js"), read("../.env.example")
   ]);
-  assert.doesNotMatch(security + handlers + env, /ADMIN_(OWNER|PRIVACY|OPS)_TOKEN|verifyAdminToken|hashAdminToken|owner|privacy\s*,\s*ops/i);
+  assert.doesNotMatch(security + handlers + env, /ADMIN_(OWNER|PRIVACY|OPS)_TOKEN|verifyAdminToken|hashAdminToken|owner|privacy\\s*,\\s*ops/i);
 });
 
-test("operations runbook records external backup and restore evidence as open gates", async () => {
+test("operations runbook records applied migration and external backup/restore release gates", async () => {
   const doc = await read("../docs/OPERATIONS_SECURITY_RUNBOOK.md");
   assert.match(doc, /Restore drill — not executed/);
-  assert.match(doc, /RPO and RTO/);
-  assert.match(doc, /Migration is committed but \*\*not applied\*\*/);
+  assert.match(doc, /actual RPO and RTO/);
+  assert.match(doc, /Migration \\x60\\w+\\x60 was applied successfully to Neon Production branch \\x60main\\x60/);
+  assert.match(doc, /runtime secrets, backup\\/PITR evidence and restore drill remain external release gates/);
   assert.match(doc, /no administrator accounts, administrator roles/i);
+  assert.match(doc, /PARTICIPANT_TOKEN_HMAC_SECRET/);
 });
 
 test("rate limiting trusts only Vercel Proxy x-real-ip in production runtime", () => {
