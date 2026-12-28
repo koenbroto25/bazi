@@ -99,13 +99,11 @@ Do not assume BaZi solar-term year/month boundaries and Zi Wei's configured luna
 
 ### 4.1 Implemented reference fixture — 2024 Li Chun
 
-The Hong Kong Observatory's 2024 almanac records Spring Commences (立春) on 4 February at 16:27 Hong Kong Time (UTC+08:00). This corresponds to 15:27 in `Asia/Jakarta`.
+The Hong Kong Observatory's 2024 almanac records Spring Commences (立春) on 4 February at 16:27 Hong Kong Time (UTC+08:00), corresponding to 15:27 in `Asia/Jakarta`.
 
-A separate public boundary comparison based on `lunar-typescript` 1.8.6 reports:
-- 16:27:00 HKT: year Gui Mao (癸卯), month Yi Chou (乙丑);
-- 16:28:00 HKT: year Jia Chen (甲辰), month Bing Yin (丙寅).
+CI #214 tested 4 February 2024 at 15:26 and 15:28 in `Asia/Jakarta`. The engine returned the expected pre-boundary year/month at 15:26 but still returned year `癸卯` at 15:28, rather than the comparator's post-boundary `甲辰`. The minute-level test therefore failed and is not accepted as proof of exact Li Chun conformance.
 
-The automated regression fixture therefore compares 4 February 2024 at 15:26 and 15:28 in `Asia/Jakarta`. Expected pillars are recorded in `tests/engines.test.js`. This is a differential test against a separately published comparator, not final specialist sign-off. The exact timestamp is minute-granularity in the HKO almanac; the comparison's second-level boundary comes from the separate calculator and must be reviewed before confirmatory use.
+The current regression fixture was narrowed to clearly separated dates (3 February and 5 February 2024) to check the broad year/month transition without overstating minute precision. This date-level fixture does not close the exact boundary issue. A dedicated investigation must determine the engine's effective time basis, solar-term timestamp/rounding behavior, and timezone handling before any code or expected result is changed to claim minute-level agreement.
 
 References:
 - Hong Kong Observatory, 2024 Almanac, solar terms: https://www.hko.gov.hk/en/gts/astron2024/files/HKO_almanac_2024.pdf
@@ -176,8 +174,8 @@ Fixtures must be selected before viewing any Big Five outcome data. A fixture is
 |---|---|---|
 | BaZi normal-case fixtures | Base reproducibility | Partial; current engine test fixture exists |
 | Zi Wei normal-case fixtures | 12-palace and primary metadata reproducibility | Partial; current engine test fixture exists |
-| Iztro timeIndex full coverage | All 13 mappings and complete 12-palace output | Automated engine test added on 29 December 2026; CI result pending |
-| Li Chun boundary fixtures | BaZi year/month transition | 2024 independent timestamp comparator added; CI and specialist review pending |
+| Iztro timeIndex full coverage | All 13 mappings and complete 12-palace output | Automated end-to-end adapter test added; CI #215 pending |
+| Li Chun date-level fixtures | Broad BaZi year/month transition | Date-level regression added; minute-level boundary test failed in CI #214 and remains open |
 | Solar-term month fixtures | BaZi month boundaries | Required |
 | Zi Wei lunar-year/leap fixtures | Zi Wei calendar conventions | Required |
 | Historical timezone fixtures | Civil-time correctness | Required |
