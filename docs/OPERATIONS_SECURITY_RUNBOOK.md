@@ -2,7 +2,7 @@
 
 **Runtime:** hosted serverless API + isolated PostgreSQL for test; Production configuration remains separately gated  
 **Product scope:** participant-only beta. No administrator accounts, administrator roles, admin workspace, or admin API are part of the current MVP.  
-**Status:** repository controls are prepared; production configuration and restore evidence remain external release gates.
+**Status:** migration 0002 is applied to Neon Production `main`; runtime secrets, backup/PITR evidence and restore drill remain external release gates.
 
 ## 1. Required runtime secrets
 
@@ -92,6 +92,6 @@ Evidence must exclude raw IPs, credentials, birth data, raw answers and decrypte
 ## 6. Migration and release gates
 
 - Migration `db/migrations/0002_participant_operations.sql` contains participant access hashes, encrypted drafts, encrypted correction versions, HMACed rate-limit buckets and metadata-only audit events.
-- Migration is committed but **not applied** to Neon Production.
-- Production requires the listed runtime secrets and the approved Neon connection string before participant persistence can become ready.
-- Vercel deployment and environment changes remain postponed until product finalization, comprehensive testing and explicit owner approval.
+- Migration `0002_participant_operations.sql` was applied successfully to Neon Production branch `main` on 28 December 2026. Post-apply catalog verification confirmed both new columns and all four new tables.
+- Production still requires all listed runtime secrets, including `PARTICIPANT_TOKEN_HMAC_SECRET`, and the approved Neon connection string before participant persistence can become ready.
+- Vercel deployment and environment changes remain gated on the final code/CI review, secure Production environment configuration and explicit release approval.
