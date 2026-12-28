@@ -96,6 +96,26 @@ The following must be tested with independently sourced reference cases and revi
 
 Do not assume BaZi solar-term year/month boundaries and Zi Wei's configured lunar-year behavior are identical. They are separate conventions and must be recorded separately.
 
+
+### 4.1 Implemented reference fixture — 2024 Li Chun
+
+The Hong Kong Observatory's 2024 almanac records Spring Commences (立春) on 4 February at 16:27 Hong Kong Time (UTC+08:00). This corresponds to 15:27 in `Asia/Jakarta`.
+
+A separate public boundary comparison based on `lunar-typescript` 1.8.6 reports:
+- 16:27:00 HKT: year Gui Mao (癸卯), month Yi Chou (乙丑);
+- 16:28:00 HKT: year Jia Chen (甲辰), month Bing Yin (丙寅).
+
+The automated regression fixture therefore compares 4 February 2024 at 15:26 and 15:28 in `Asia/Jakarta`. Expected pillars are recorded in `tests/engines.test.js`. This is a differential test against a separately published comparator, not final specialist sign-off. The exact timestamp is minute-granularity in the HKO almanac; the comparison's second-level boundary comes from the separate calculator and must be reviewed before confirmatory use.
+
+References:
+- Hong Kong Observatory, 2024 Almanac, solar terms: https://www.hko.gov.hk/en/gts/astron2024/files/HKO_almanac_2024.pdf
+- Hong Kong Observatory, 2024 calendar: https://www.hko.gov.hk/en/gts/astron2024/files/2024cal02.pdf
+- Independent boundary comparison: https://wenbu.app/en/learn/bazi-solar-term-boundary/
+
+### 4.2 Zi Wei time-index end-to-end coverage
+
+A CI regression test now sends synthetic inputs for all 13 mapped local time indices through the actual chart adapter and asserts a calculated Zi Wei result with 12 unique palace indices for each input. This verifies adapter integration and structural completeness; it does not replace lunar-calendar, leap-month, age/decadal, or star-placement reference fixtures.
+
 ## 5. Place, longitude, solar time, and historical clock issues
 
 The current application collects birthplace city/country as participant-entered context and records an explicit IANA timezone selection. It does not geocode the location or collect longitude. It disables BaZi true solar time and does not apply Zi Wei solar-time correction.
@@ -156,8 +176,8 @@ Fixtures must be selected before viewing any Big Five outcome data. A fixture is
 |---|---|---|
 | BaZi normal-case fixtures | Base reproducibility | Partial; current engine test fixture exists |
 | Zi Wei normal-case fixtures | 12-palace and primary metadata reproducibility | Partial; current engine test fixture exists |
-| Iztro timeIndex full coverage | All 13 mappings | Not yet established by current test list |
-| Li Chun boundary fixtures | BaZi year boundary | Required |
+| Iztro timeIndex full coverage | All 13 mappings and complete 12-palace output | Automated engine test added on 29 December 2026; CI result pending |
+| Li Chun boundary fixtures | BaZi year/month transition | 2024 independent timestamp comparator added; CI and specialist review pending |
 | Solar-term month fixtures | BaZi month boundaries | Required |
 | Zi Wei lunar-year/leap fixtures | Zi Wei calendar conventions | Required |
 | Historical timezone fixtures | Civil-time correctness | Required |
