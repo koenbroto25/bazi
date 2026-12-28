@@ -23,6 +23,16 @@ test("Vercel uses the CI-tested Node major and Singapore function region", async
   assert.equal(config.crons.length, 1);
   assert.equal(config.crons[0].path, "/api/cleanup");
   assert.equal(config.crons[0].schedule, "0 17 * * *");
+  const securityRule = config.headers?.find((entry) => entry.source === "/(.*)");
+  assert.ok(securityRule, "static and routed responses need a global security-header rule");
+  const responseHeaders = Object.fromEntries(securityRule.headers.map(({ key, value }) => [key.toLowerCase(), value]));
+  assert.equal(responseHeaders["x-content-type-options"], "nosniff");
+  assert.equal(responseHeaders["x-frame-options"], "DENY");
+  assert.equal(responseHeaders["referrer-policy"], "strict-origin-when-cross-origin");
+  assert.match(responseHeaders["content-security-policy"], /default-src 'self'/);
+  assert.match(responseHeaders["content-security-policy"], /frame-ancestors 'none'/);
+  assert.match(responseHeaders["content-security-policy"], /object-src 'none'/);
+  assert.ok(responseHeaders["permissions-policy"]);
 });
 
 test("privacy page uses current hero layout and communicates pre-deployment cleanup status", async () => {
