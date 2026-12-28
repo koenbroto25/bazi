@@ -70,3 +70,21 @@ test("BaZi year and month pillars cross the independently documented 2024 Li Chu
   assert.equal(after.bazi.pillars.year.ganZhi, "甲辰");
   assert.equal(after.bazi.pillars.month.ganZhi, "丙寅");
 });
+
+
+test("Zi Wei engine produces a complete 12-palace chart for all 13 mapped time indices", () => {
+  const times = [
+    "00:30", "01:30", "03:30", "05:30", "07:30", "09:30", "11:30",
+    "13:30", "15:30", "17:30", "19:30", "21:30", "23:30"
+  ];
+  for (const time of times) {
+    const result = calculateCharts({
+      date: "1991-10-18", time, timezone: "Asia/Jakarta",
+      gender: "female", timeConfidence: "exact_record"
+    });
+    assert.equal(result.engineStatus.ziwei, "calculated", "Zi Wei should calculate for " + time);
+    assert.equal(result.ziwei.palaces.length, 12, "12 palaces expected for " + time);
+    assert.equal(new Set(result.ziwei.palaces.map((palace) => palace.index)).size, 12,
+      "palace indices must be unique for " + time);
+  }
+});
