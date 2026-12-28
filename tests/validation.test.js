@@ -95,3 +95,28 @@ test("normalizes known Indonesian city names and rejects a mismatched time zone"
     ...base, birthData: { ...base.birthData, timezone: "Asia/Jakarta" }
   }, new Date("2026-12-27T00:00:00Z")), /Zona waktu tidak cocok/);
 });
+
+
+test("covers every Zi Wei timeIndex hour and minute position", () => {
+  for (let hour = 0; hour < 24; hour += 1) {
+    const expected = hour === 0 ? 0 : hour === 23 ? 12 : Math.floor((hour + 1) / 2);
+    for (const minute of ["00", "30", "59"]) {
+      const time = String(hour).padStart(2, "0") + ":" + minute;
+      assert.equal(getIztroTimeIndex(time), expected, `unexpected timeIndex for ${time}`);
+    }
+  }
+});
+
+test("checks exact, five-minute and six-minute shichen boundary distances", () => {
+  for (const boundaryHour of [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23]) {
+    const boundary = boundaryHour * 60;
+    const asTime = (minutes) => {
+      const normalized = (minutes + 1440) % 1440;
+      return String(Math.floor(normalized / 60)).padStart(2, "0") + ":" +
+        String(normalized % 60).padStart(2, "0");
+    };
+    assert.equal(getBoundaryWarning(asTime(boundary)).boundarySensitive, true);
+    assert.equal(getBoundaryWarning(asTime(boundary - 5)).boundarySensitive, true);
+    assert.equal(getBoundaryWarning(asTime(boundary - 6)).boundarySensitive, false);
+  }
+});
