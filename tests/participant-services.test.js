@@ -110,3 +110,19 @@ test("assessment endpoint returns independent participant access credential", as
   assert.equal(res.statusCode, 201);
   assert.equal(typeof res.json().accessToken, "string");
 });
+
+test("invalid participant and draft credentials fail closed without exposing records", async () => {
+  const participant = response();
+  await handleParticipantRights(req({
+    action: "export", accessToken: "x".repeat(32)
+  }), participant);
+  assert.equal(participant.statusCode, 404);
+  assert.equal("record" in participant.json(), false);
+
+  const draft = response();
+  await handleDraft(req({
+    action: "recover", resumeToken: "y".repeat(32)
+  }), draft);
+  assert.equal(draft.statusCode, 404);
+  assert.equal("draft" in draft.json(), false);
+});
