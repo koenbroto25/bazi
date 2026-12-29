@@ -8,7 +8,7 @@
 
 ## 1. Decision
 
-**NOT READY FOR RELEASE.** The exact current main HEAD (20c7826e624f7dd9d5866591da6b6441ab0252cf) passed CI #216. R3/R4 still lack independent convention conformance and qualified review. R6 automated checks pass but manual assistive-technology/zoom evidence is outstanding. R7 requires owner-controlled Neon plan/backup evidence and an approved isolated restore target. R8 requires a separately approved hosted runtime, adult-volunteer usability evidence, remediation, and explicit owner acceptance.
+**NOT READY FOR RELEASE.** CI #216 passed on 20c7826e624f7dd9d5866591da6b6441ab0252cf. The next regression extension exposed an overstrict timezone assertion in CI #217 and is being corrected. R3/R4 still lack independent convention conformance and qualified review. R6 automated checks pass but manual assistive-technology/zoom evidence is outstanding. R7 requires owner-controlled Neon plan/backup evidence and an approved isolated restore target. R8 requires a separately approved hosted runtime, adult-volunteer usability evidence, remediation, and explicit owner acceptance.
 
 Do not equate a green CI run with product acceptance.
 
@@ -28,12 +28,12 @@ Do not equate a green CI run with product acceptance.
 ## 3. Latest verified repository facts
 
 - Repository default branch is `main`; branch search returned only `main`.
-- CI #216 ran on `20c7826e624f7dd9d5866591da6b6441ab0252cf`: completed successfully; all 10 substantive job steps passed, including dependency install, browser runtime, unit/engine fixtures, local Neon script validation, environment-file guard, and required app-file checks.
+- CI #216 ran on `20c7826e624f7dd9d5866591da6b6441ab0252cf`: completed successfully; all 10 substantive job steps passed. CI #217 on the next test candidate failed one newly added timezone assertion because it compared the local-hour-dependent hour pillar; all other 76 tests passed. The assertion is being narrowed to date pillars and Day Master.
 - CI #214 exposed a separate minute-level Li Chun mismatch; the test was narrowed to date-level assertions rather than hiding the discrepancy.
 - Commit `0cb72392fad548d03e9a220d65bd0314b2568bbf` corrected that contract.
 - Commit `e7eec8fefccd6d8533037fe7def9fee6e9c28b16` added HSTS to `vercel.json`.
 - Commit `0375afd1c6be0ee7d1811c17fb0df8c153c92e81` added a regression assertion for HSTS and the hosted security-header policy.
-- Commit `20c7826e624f7dd9d5866591da6b6441ab0252cf` updated the evidence matrix. CI #216 (run ID `52354050557`) passed on that exact HEAD.
+- Commit `20c7826e624f7dd9d5866591da6b6441ab0252cf` updated the evidence matrix. CI #216 (run ID `52354050557`) passed on that exact HEAD. CI #217 (run ID `52521120376`) identified the new test expectation issue; no PASS is claimed for that candidate.
 
 ## 4. Parallel execution boundaries
 
@@ -76,7 +76,7 @@ Until each gate has evidence, mark it **BLOCKED** or **NOT RUN**, never PASS by 
 
 ## 7. Current exact-HEAD evidence (29 December 2026)
 
-- Candidate SHA: 20c7826e624f7dd9d5866591da6b6441ab0252cf.
+- Previously green candidate SHA: 20c7826e624f7dd9d5866591da6b6441ab0252cf. Current main is under regression-test correction.
 - GitHub Actions run #216 / ID 52354050557: completed / success; all 10 substantive job steps passed.
 - This verifies repository tests and a local Neon verification-script contract check only. It does not connect to Neon Production or prove backup/restore, live secrets, hosted runtime, manual accessibility, or user acceptance.
 - Regression extensions in the next commit remain pending until their own exact-HEAD CI result is green.

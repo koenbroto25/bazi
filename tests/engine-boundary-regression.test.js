@@ -13,11 +13,15 @@ test("BaZi pillars are invariant for the same UTC instant across supported Indon
   ];
   const results = cases.map((item) => calculateCharts({ ...base, ...item }));
   for (const result of results) assert.equal(result.engineStatus.bazi, "calculated");
-  const reference = results[0].bazi.pillars;
+  const datePillars = ["year", "month", "day"];
   for (const result of results.slice(1)) {
-    assert.deepEqual(result.bazi.pillars, reference);
+    for (const pillar of datePillars) {
+      assert.deepEqual(result.bazi.pillars[pillar], results[0].bazi.pillars[pillar]);
+    }
     assert.deepEqual(result.bazi.dayMaster, results[0].bazi.dayMaster);
   }
+  // Hour pillar intentionally follows local civil wall-clock time in this profile.
+  assert.equal(new Set(results.map((result) => result.bazi.pillars.hour.ganZhi)).size, 3);
 });
 
 test("Zi Wei output preserves complete palace and transformation structure across all 13 time indices", () => {
