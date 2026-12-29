@@ -110,7 +110,17 @@ References:
 - Hong Kong Observatory, 2024 calendar: https://www.hko.gov.hk/en/gts/astron2024/files/2024cal02.pdf
 - Independent boundary comparison: https://wenbu.app/en/learn/bazi-solar-term-boundary/
 
-### 4.2 Zi Wei time-index end-to-end coverage
+### 4.2 Supported Indonesian timezone equivalence
+
+The engine QA suite adds a same-instant comparison for 18 October 1991 01:30 UTC represented as 08:30 in Asia/Jakarta, 09:30 in Asia/Makassar, and 10:30 in Asia/Jayapura. The assertion compares BaZi pillars and Day Master only. It deliberately does not compare Zi Wei outputs because the current Zi Wei profile maps local civil wall-clock time to a timeIndex rather than normalizing to UTC.
+
+This is a synthetic equivalence regression for the three currently supported Indonesian zones, not a historical-timezone golden fixture and not proof of Li Chun minute-level correctness.
+
+### 4.3 Zi Wei structural consistency
+
+The automated adapter suite checks all 13 timeIndex values for 12 unique palace indices and names, populated palace branch/stem metadata, the three star-group arrays, and consistency between palace star mutagen values and the extracted birth-transformation list. These are structural invariants only; they do not verify placements against an independent Zi Wei reference.
+
+### 4.4 Zi Wei time-index end-to-end coverage
 
 A CI regression test now sends synthetic inputs for all 13 mapped local time indices through the actual chart adapter and asserts a calculated Zi Wei result with 12 unique palace indices for each input. This verifies adapter integration and structural completeness; it does not replace lunar-calendar, leap-month, age/decadal, or star-placement reference fixtures.
 

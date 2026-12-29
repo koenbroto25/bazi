@@ -8,7 +8,7 @@
 
 ## 1. Decision
 
-**NOT READY FOR RELEASE.** Repository work is progressing, but R1's test-contract repair is committed; the exact-head run for the current candidate is pending. CI #214 exposed a separate minute-level Li Chun mismatch; the replacement date-level fixture is being checked in CI #215. R3/R4 require independent convention references and qualified review. R6 has manual accessibility checks outstanding. R7 requires owner-controlled Neon plan/backup evidence and an approved isolated restore target. R8 requires an approved hosted runtime, adult-volunteer usability evidence, and explicit owner acceptance.
+**NOT READY FOR RELEASE.** The exact current main HEAD (20c7826e624f7dd9d5866591da6b6441ab0252cf) passed CI #216. R3/R4 still lack independent convention conformance and qualified review. R6 automated checks pass but manual assistive-technology/zoom evidence is outstanding. R7 requires owner-controlled Neon plan/backup evidence and an approved isolated restore target. R8 requires a separately approved hosted runtime, adult-volunteer usability evidence, remediation, and explicit owner acceptance.
 
 Do not equate a green CI run with product acceptance.
 
@@ -18,7 +18,7 @@ Do not equate a green CI run with product acceptance.
 |---|---|---|---|
 | R1 | CI repair | **CODE FIX COMMITTED; CI PENDING** | CI #205 failed at `tests/operations-contract.test.js:44`: the assertion expected migration 0002 to be unapplied, contradicting the current runbook. Updated the test to match the applied Production migration and participant-only MVP. Commit `0cb72392fad548d03e9a220d65bd0314b2568bbf`; subsequent header/test commits are on main. Need an exact-HEAD successful Actions run. |
 | R2 | Security & secrets | **CODE REVIEW / HARDENING COMMITTED; LIVE CONFIG BLOCKED** | Reviewed request identity, participant HMAC, AES-256-GCM, origin checks, bounded JSON, rate limits, safe logging, CSP and browser headers. Added HSTS to Vercel response headers and a contract assertion. Production secret values and hosting configuration are not accessible for safe verification and must not be copied into chat or Git. |
-| R3 | BaZi engine QA | **DATE-LEVEL REGRESSION ADDED; MINUTE-LEVEL CONFORMANCE OPEN** | CI #214 failed the 15:28 Asia/Jakarta Li Chun 2024 fixture: engine still returned `癸卯` instead of comparator `甲辰`. The test now uses clearly separated dates (3 and 5 February) and explicitly does not claim minute precision. CI #215 pending. Investigate engine time basis/rounding/timezone before asserting exact boundary; solar-term month and historical-timezone reference fixtures and specialist sign-off remain open. |
+| R3 | BaZi engine QA | **DATE-LEVEL + CROSS-TIMEZONE REGRESSION; SOLAR-TERM CONFORMANCE OPEN** | CI #216 confirms date-level Li Chun fixtures. A same-UTC cross-zone BaZi invariant test and expanded Zi Wei structural checks are added in the next commit. Minute-level 2024 Li Chun mismatch remains unresolved; solar-term month golden fixtures and specialist sign-off remain open. |
 | R4 | Zi Wei engine QA | **13 TIME-INDEX ADAPTER REGRESSION ADDED; REFERENCE CONFORMANCE OPEN** | A new synthetic test sends all 13 mapped time indices through the actual adapter and asserts 12 unique palace indices per chart. CI #215 pending. Lunar-year/leap-month, age/decadal and major-star/Four-Transformations fixtures still need independently reviewed reference calculations. |
 | R5 | Participant lifecycle | **SYNTHETIC LIFECYCLE COVERAGE PRESENT; CURRENT CI PENDING** | Existing tests cover encrypted submission, access/export/correction/withdrawal, draft consent/save/recovery/token rotation/deletion, token invalidation and retention cleanup. In CI #214 these lifecycle tests passed; the sole failure was the Li Chun fixture. CI #215 reruns the complete suite. |
 | R6 | UX & accessibility | **AUTOMATED CONTRACTS AND BROWSER JOURNEYS PRESENT; MANUAL REVIEW BLOCKED** | Static checks cover language, landmarks, labels, progress/status semantics, focus visibility, reduced motion and browser storage. Playwright covers keyboard entry, 320/390/768/1280px overflow, Big Five-only journey, draft recovery/deletion and chart journey. Screen-reader, real-device and 200% zoom review remain unverified. |
@@ -28,12 +28,12 @@ Do not equate a green CI run with product acceptance.
 ## 3. Latest verified repository facts
 
 - Repository default branch is `main`; branch search returned only `main`.
-- CI #214 ran on `5a782ba968efa88097cd50e5bca2cad24e09b65d`: 73 passed, 1 failed, 0 skipped; sole failure was the minute-level Li Chun assertion (`15:28 Asia/Jakarta` still returned `癸卯`).
-- The sole failure was the stale runbook contract assertion at `tests/operations-contract.test.js:44`, not an engine calculation or participant lifecycle failure.
+- CI #216 ran on `20c7826e624f7dd9d5866591da6b6441ab0252cf`: completed successfully; all 10 substantive job steps passed, including dependency install, browser runtime, unit/engine fixtures, local Neon script validation, environment-file guard, and required app-file checks.
+- CI #214 exposed a separate minute-level Li Chun mismatch; the test was narrowed to date-level assertions rather than hiding the discrepancy.
 - Commit `0cb72392fad548d03e9a220d65bd0314b2568bbf` corrected that contract.
 - Commit `e7eec8fefccd6d8533037fe7def9fee6e9c28b16` added HSTS to `vercel.json`.
 - Commit `0375afd1c6be0ee7d1811c17fb0df8c153c92e81` added a regression assertion for HSTS and the hosted security-header policy.
-- Commit `ad85a964dee68b5999ab6aec098238a5c405fc2d` replaced the unsupported minute-level assertion with a date-level Li Chun regression. CI #215 (run ID `52353787088`) is testing this exact HEAD; no PASS is claimed until it completes.
+- Commit `20c7826e624f7dd9d5866591da6b6441ab0252cf` updated the evidence matrix. CI #216 (run ID `52354050557`) passed on that exact HEAD.
 
 ## 4. Parallel execution boundaries
 
@@ -60,9 +60,9 @@ The following are safe repository/CI work:
 
 ## 6. Remaining acceptance gates
 
-1. Exact-HEAD GitHub Actions success on the final `main` SHA, with no skipped critical tests.
+1. Exact-HEAD GitHub Actions success on the final main SHA, with no skipped critical tests.
 2. Diagnose and resolve the minute-level Li Chun mismatch before claiming exact solar-term boundary conformance.
-2. Independently sourced and reviewed BaZi and Zi Wei golden fixtures.
+3. Independently sourced and reviewed BaZi and Zi Wei golden fixtures.
 3. Complete synthetic participant lifecycle regression and failure-path checks.
 4. Automated accessibility checks plus manual keyboard, screen-reader and 200% zoom evidence.
 5. Verified Production secret configuration through the authorized secret manager; values stay private.
@@ -72,3 +72,12 @@ The following are safe repository/CI work:
 9. Explicit owner acceptance.
 
 Until each gate has evidence, mark it **BLOCKED** or **NOT RUN**, never PASS by assumption.
+
+
+## 7. Current exact-HEAD evidence (29 December 2026)
+
+- Candidate SHA: 20c7826e624f7dd9d5866591da6b6441ab0252cf.
+- GitHub Actions run #216 / ID 52354050557: completed / success; all 10 substantive job steps passed.
+- This verifies repository tests and a local Neon verification-script contract check only. It does not connect to Neon Production or prove backup/restore, live secrets, hosted runtime, manual accessibility, or user acceptance.
+- Regression extensions in the next commit remain pending until their own exact-HEAD CI result is green.
+- No Vercel deployment or Production mutation is part of this sprint.
