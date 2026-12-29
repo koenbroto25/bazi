@@ -112,7 +112,7 @@ References:
 
 ### 4.2 Supported Indonesian timezone equivalence
 
-The engine QA suite adds a same-instant comparison for 18 October 1991 01:30 UTC represented as 08:30 in Asia/Jakarta, 09:30 in Asia/Makassar, and 10:30 in Asia/Jayapura. The assertion compares BaZi year, month, and day pillars plus Day Master. It deliberately excludes the hour pillar because this profile derives it from local civil wall-clock time, so the hour pillar is expected to differ between the three local representations. It also does not compare Zi Wei outputs because the current Zi Wei profile maps local civil wall-clock time to a timeIndex rather than normalizing to UTC.
+The engine QA suite adds a same-instant comparison for 18 October 1991 01:30 UTC represented as 08:30 in Asia/Jakarta, 09:30 in Asia/Makassar, and 10:30 in Asia/Jayapura. The assertion compares BaZi year, month, and day pillars plus Day Master. It deliberately excludes the hour pillar because this profile derives it from local civil wall-clock time, so the hour pillar may differ between local representations; in this fixture 09:30 and 10:30 both fall within the same two-hour shichen interval. It also does not compare Zi Wei outputs because the current Zi Wei profile maps local civil wall-clock time to a timeIndex rather than normalizing to UTC.
 
 This is a synthetic equivalence regression for the three currently supported Indonesian zones, not a historical-timezone golden fixture and not proof of Li Chun minute-level correctness.
 

@@ -21,7 +21,8 @@ test("BaZi pillars are invariant for the same UTC instant across supported Indon
     assert.deepEqual(result.bazi.dayMaster, results[0].bazi.dayMaster);
   }
   // Hour pillar intentionally follows local civil wall-clock time in this profile.
-  assert.equal(new Set(results.map((result) => result.bazi.pillars.hour.ganZhi)).size, 3);
+  assert.notEqual(results[0].bazi.pillars.hour.ganZhi, results[1].bazi.pillars.hour.ganZhi);
+  assert.equal(results[1].bazi.pillars.hour.ganZhi, results[2].bazi.pillars.hour.ganZhi);
 });
 
 test("Zi Wei output preserves complete palace and transformation structure across all 13 time indices", () => {
